@@ -132,6 +132,7 @@ const deleteContent = {
 function DeleteAccountPage() {
   const [lang, setLang] = useState(() => { const saved = localStorage.getItem('onebill-site-language'); return ['en', 'hi', 'te'].includes(saved) ? saved : 'en'; });
   const [session, setSession] = useState(null);
+  const [verificationActive, setVerificationActive] = useState(false);
   const [email, setEmail] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [acknowledged, setAcknowledged] = useState(false);
@@ -152,12 +153,30 @@ function DeleteAccountPage() {
   useEffect(() => {
     if (!supabase) { setStatus('configuration-error'); setMessage(copy.config); return; }
     let active = true;
-    supabase.auth.getSession().then(({ data, error }) => {
+    // A Supabase session can remain in browser storage after the email link
+    // was used. It must not by itself unlock account deletion on a later page
+    // visit. Only a fresh callback from the one-time email link does that.
+    const callbackUrl = `${window.location.search}${window.location.hash}`;
+    const hasVerificationCallback = /(?:[?&#](?:code|access_token|refresh_token)=)/i.test(callbackUrl);
+    supabase.auth.getSession().then(async ({ data, error }) => {
       if (!active) return;
       if (error) { setStatus('error'); setMessage(copy.sessionError); return; }
-      setSession(data.session ?? null); setStatus(data.session ? 'verified' : 'ready'); setMessage(data.session ? copy.verified : copy.ready);
+      if (data.session && hasVerificationCallback) {
+        setSession(data.session); setVerificationActive(true); setStatus('verified'); setMessage(copy.verified);
+        window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash.includes('lang=') ? window.location.hash : ''}`);
+      } else {
+        if (data.session) await supabase.auth.signOut();
+        setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copy.ready);
+      }
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => { if (active) { setSession(nextSession); setStatus(nextSession ? 'verified' : 'ready'); setMessage(nextSession ? copy.verified : copy.ready); } });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!active) return;
+      if (nextSession && event === 'SIGNED_IN' && hasVerificationCallback) {
+        setSession(nextSession); setVerificationActive(true); setStatus('verified'); setMessage(copy.verified);
+      } else if (!nextSession) {
+        setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copy.ready);
+      }
+    });
     return () => { active = false; subscription.unsubscribe(); };
   }, []);
 
@@ -185,11 +204,238 @@ function DeleteAccountPage() {
       <section className="delete-card"><h2>{copy.howTitle}</h2><ol className="delete-steps"><li>{copy.step1}</li><li>{copy.step2}</li><li>{copy.step3}</li></ol><p className="delete-time">{copy.processing}</p></section>
       <section className="delete-card delete-action-card"><h2>{copy.requestTitle}</h2><p className={statusClass} role="status" aria-live="polite">{message}</p>
         {status !== 'success' && !session && <form className="delete-form" onSubmit={sendVerification}><label htmlFor="account-email">{copy.emailLabel}<input id="account-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required disabled={submitting || status === 'configuration-error'} placeholder={copy.emailPlaceholder}/></label><button className="button button-primary" type="submit" disabled={submitting || status === 'configuration-error'}>{submitting ? copy.wait : requested ? copy.resend : copy.send} <span>→</span></button></form>}
-        {status !== 'success' && session && <form className="delete-form" onSubmit={deleteAccount}><p className="verified-account">{copy.verifiedAccount} <strong>{session.user.email || copy.signedIn}</strong></p><label htmlFor="delete-confirmation">{copy.confirmLabel}<input id="delete-confirmation" value={confirmation} onChange={e=>setConfirmation(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck="false" disabled={submitting} placeholder="DELETE"/></label><label className="delete-check"><input type="checkbox" checked={acknowledged} onChange={e=>setAcknowledged(e.target.checked)} disabled={submitting}/><span>{copy.understand}</span></label><div className="delete-actions"><button className="button button-outline" type="button" onClick={()=>{ setConfirmation(''); setAcknowledged(false); setStatus('verified'); setMessage(copy.cancelled); }} disabled={submitting}>{copy.cancel}</button><button className="button delete-button" type="submit" disabled={!canDelete}>{submitting ? copy.deletingButton : copy.deleteButton}</button></div></form>}
+        {status !== 'success' && session && verificationActive && <form className="delete-form" onSubmit={deleteAccount}><p className="verified-account">{copy.verifiedAccount} <strong>{session.user.email || copy.signedIn}</strong></p><label htmlFor="delete-confirmation">{copy.confirmLabel}<input id="delete-confirmation" value={confirmation} onChange={e=>setConfirmation(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck="false" disabled={submitting} placeholder="DELETE"/></label><label className="delete-check"><input type="checkbox" checked={acknowledged} onChange={e=>setAcknowledged(e.target.checked)} disabled={submitting}/><span>{copy.understand}</span></label><div className="delete-actions"><button className="button button-outline" type="button" onClick={async()=>{ setConfirmation(''); setAcknowledged(false); await supabase.auth.signOut(); setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copy.cancelled); }} disabled={submitting}>{copy.cancel}</button><button className="button delete-button" type="submit" disabled={!canDelete}>{submitting ? copy.deletingButton : copy.deleteButton}</button></div></form>}
         <p className="delete-help">{copy.help} <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
       </section>
     </div></main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{copy.footer}</p><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{copy.footer}</p><a href="/privacy-policy">Privacy policy</a><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
+  </>;
+}
+
+
+const policyContent = {
+  en: {
+    title: 'Privacy Policy — OneBill',
+    eyebrow: 'LEGAL & PRIVACY DISCLOSURE',
+    heading: <>OneBill <em>Privacy Policy.</em></>,
+    lastUpdated: 'Last updated: November 2026',
+    intro: 'OneBill is built around a simple principle: your financial and customer data belongs to you. This Privacy Policy explains how our mobile application and website handle information when you manage invoices, customer balances, income, and expenses.',
+    sections: [
+      {
+        title: '1. Offline-First Architecture & Data Storage',
+        text: 'OneBill is an offline-first smart billing application. By default, your business details, customer information, invoices, receipts, items, and transactions are stored directly in a private SQLite database residing on your local device. We cannot access, view, or sell your local data.'
+      },
+      {
+        title: '2. Cloud Synchronization (Optional)',
+        text: 'When you choose to sign in with Google or an authorized email magic link, your business data can synchronize with our secure Supabase cloud backend (hosted on PostgreSQL). Cloud synchronization uses industry-standard TLS encryption in transit and AES encryption at rest, secured by strict tenant-isolated Row Level Security (RLS) policies. Only your authenticated credentials can read or write your business records.'
+      },
+      {
+        title: '3. Device Permissions & How They Are Used',
+        items: [
+          ['Contact Picker (READ_CONTACTS)', "OneBill never reads, gathers, or transmits your device address book. We only invoke the standard Android Contact Picker when you explicitly tap the address book button to choose a single contact's name and phone number to autofill customer details."],
+          ['Camera & Storage (RECEIPTS)', 'Permission to access the camera or media library is requested only when you choose to take a photo of a physical bill/receipt or attach an image to an invoice or expense. OneBill does not access any other personal media.'],
+          ['Biometric Hardware (USE_BIOMETRIC)', "App lock biometric authentication is performed exclusively on your device through the Android BiometricPrompt API. Your biometric samples (fingerprints/face scans) never leave your device's hardware security module (Secure Element/TEE) and are never accessible to OneBill."]
+        ]
+      },
+      {
+        title: '4. No Advertisements or Third-Party Tracking',
+        text: 'OneBill does not integrate third-party advertising networks, behavioral analytics trackers, or commercial data brokers. The app does not currently send analytics or crash-reporting events. We do not sell, rent, or monetize your business or personal information under any circumstances.'
+      },
+      {
+        title: '5. Data Retention, Backups & Complete Account Deletion',
+        text: 'You have total ownership and control over your data:',
+        subItems: [
+          'Manual Backups: You can export a comprehensive, schema-validated JSON backup of your business records at any time from the app Settings.',
+          'Account Deletion in App: You can delete your account and all associated cloud data at any time under Settings -> Delete Account.',
+          'Online Deletion Portal: If you uninstalled the app or lost your device, you can permanently delete your account and all associated cloud records via our self-service portal at https://onebill.pages.dev/delete-account.'
+        ]
+      },
+      {
+        title: '6. Children\'s Privacy',
+        text: 'OneBill is designed for merchants, shopkeepers, and business owners. It is not intended for or directed toward children under 13 years of age.'
+      },
+      {
+        title: '7. Policy Updates & Support Contact',
+        text: 'OneBill is maintained by the OneBill developer team. If we make changes to this policy, we will update the date above and post the revised version on this page. If you have questions regarding this Privacy Policy or your data protection, contact our privacy team at:'
+      }
+    ],
+    back: 'Back to website',
+    deleteLink: 'Account deletion portal',
+    footer: 'Privacy policy and security documentation.'
+  },
+  hi: {
+    title: 'गोपनीयता नीति — OneBill',
+    eyebrow: 'कानूनी और गोपनीयता विवरण',
+    heading: <>OneBill <em>गोपनीयता नीति।</em></>,
+    lastUpdated: 'अंतिम अपडेट: नवंबर 2026',
+    intro: 'OneBill एक सरल सिद्धांत पर आधारित है: आपका वित्तीय और ग्राहक डेटा केवल आपका है। यह गोपनीयता नीति बताती है कि जब आप इनवॉइस, ग्राहक बकाया और आय-व्यय का प्रबंधन करते हैं तो हमारा ऐप और वेबसाइट आपकी जानकारी को कैसे सुरक्षित रखते हैं।',
+    sections: [
+      {
+        title: '1. ऑफ़लाइन-प्रथम संरचना और डेटा सुरक्षा',
+        text: 'OneBill एक ऑफ़लाइन-प्रथम बिलिंग ऐप है। डिफ़ॉल्ट रूप से आपके व्यवसाय का विवरण, ग्राहक, बिल, रसीदें और लेनदेन आपके डिवाइस के स्थानीय SQLite डेटाबेस में सुरक्षित रहते हैं। हम आपके स्थानीय डेटा को न तो देख सकते हैं और न ही बेच सकते हैं।'
+      },
+      {
+        title: '2. क्लाउड सिंक (वैकल्पिक)',
+        text: 'जब आप Google या ईमेल मैजिक लिंक से साइन इन करते हैं, तो आपका डेटा सुरक्षित Supabase क्लाउड से सिंक हो सकता है। यह सिंक TLS एन्क्रिप्शन और रो-लेवल सिक्योरिटी (RLS) द्वारा सुरक्षित रहता है, जिससे केवल आपका प्रमाणित खाता ही आपके डेटा को एक्सेस कर सकता है।'
+      },
+      {
+        title: '3. डिवाइस अनुमतियाँ और उनका उपयोग',
+        items: [
+          ['संपर्क पिकर (READ_CONTACTS)', 'OneBill आपकी संपर्क सूची को कभी स्कैन, एकत्र या अपलोड नहीं करता। जब आप किसी ग्राहक का विवरण जोड़ने के लिए संपर्क आइकन पर टैप करते हैं, केवल तभी सिस्टम पिकर से चुना गया एक नंबर उपयोग होता है।'],
+          ['कैमरा और स्टोरेज (रसीदें)', 'कैमरा या गैलरी अनुमति केवल तभी ली जाती है जब आप इनवॉइस या खर्च के साथ रसीद की तस्वीर जोड़ना चाहते हैं।'],
+          ['बायोमेट्रिक हार्डवेयर', 'ऐप लॉक के लिए बायोमेट्रिक सत्यापन पूरी तरह से आपके फ़ोन के हार्डवेयर (Android BiometricPrompt) द्वारा होता है। आपका बायोमेट्रिक डेटा फ़ोन से बाहर कभी नहीं जाता।']
+        ]
+      },
+      {
+        title: '4. कोई विज्ञापन या ट्रैकिंग नहीं',
+        text: 'OneBill में कोई तीसरे पक्ष के विज्ञापन SDK, व्यवहारिक एनालिटिक्स या क्रैश-रिपोर्टिंग इवेंट नहीं हैं। हम आपके डेटा को किसी तीसरे पक्ष को कभी नहीं बेचते हैं।'
+      },
+      {
+        title: '5. डेटा बैकअप और खाता हटाना',
+        text: 'आपका अपने डेटा पर पूरा नियंत्रण है:',
+        subItems: [
+          'मैन्युअल बैकअप: आप सेटिंग्स से कभी भी अपने डेटा का सुरक्षित JSON बैकअप एक्सपोर्ट कर सकते हैं।',
+          'ऐप में खाता हटाना: आप सेटिंग्स -> खाता हटाएं से अपना खाता और क्लाउड डेटा कभी भी स्थायी रूप से हटा सकते हैं।',
+          'ऑनलाइन खाता हटाना: यदि ऐप इंस्टॉल नहीं है, तो आप https://onebill.pages.dev/delete-account पर जाकर सीधे अपना खाता हटा सकते हैं।'
+        ]
+      },
+      {
+        title: '6. बच्चों की गोपनीयता',
+        text: 'OneBill व्यावसायिक उपयोग और दुकानदारों के लिए है और 13 वर्ष से कम उम्र के बच्चों के लिए निर्देशित नहीं है।'
+      },
+      {
+        title: '7. संपर्क',
+        text: 'OneBill का रखरखाव OneBill डेवलपर टीम करती है। गोपनीयता नीति या डेटा सुरक्षा से संबंधित किसी भी प्रश्न के लिए हमारी सहायता टीम से संपर्क करें:'
+      }
+    ],
+    back: 'वेबसाइट पर वापस जाएं',
+    deleteLink: 'खाता हटाने का पोर्टल',
+    footer: 'गोपनीयता नीति और सुरक्षा विवरण।'
+  },
+  te: {
+    title: 'గోప్యతా విధానం — OneBill',
+    eyebrow: 'చట్టపరమైన మరియు గోప్యతా వివరాలు',
+    heading: <>OneBill <em>గోప్యతా విధానం.</em></>,
+    lastUpdated: 'చివరి నవీకరణ: నవంబర్ 2026',
+    intro: 'OneBill ఒక స్పష్టమైన సూత్రంపై నిర్మించబడింది: మీ ఆర్థిక మరియు కస్టమర్ డేటా పూర్తిగా మీదే. మీరు ఇన్‌వాయిస్‌లు, బకాయిలు మరియు ఆదాయ-ఖర్చులను నిర్వహించేటప్పుడు మా యాప్ మరియు వెబ్‌సైట్ సమాచారాన్ని ఎలా భద్రపరుస్తాయో ఈ విధానం వివరిస్తుంది.',
+    sections: [
+      {
+        title: '1. ఆఫ్‌లైన్-ఫస్ట్ విధానం & డేటా నిల్వ',
+        text: 'OneBill ఒక ఆఫ్‌లైన్-ఫస్ట్ బిల్లింగ్ యాప్. మీ వ్యాపార వివరాలు, కస్టమర్లు, బిల్లులు మరియు లావాదేవీలు మీ పరికరంలోని స్థానిక SQLite డేటాబేస్‌లో సురక్షితంగా నిల్వ చేయబడతాయి. మేము మీ స్థానిక డేటాను చూడలేము లేదా విక్రయించలేము.'
+      },
+      {
+        title: '2. క్లౌడ్ సింక్ (ఐచ్ఛికం)',
+        text: 'మీరు Google లేదా ఇమెయిల్ లింక్‌తో సైన్ ఇన్ చేసినప్పుడు, మీ డేటా సురక్షితమైన Supabase క్లౌడ్‌తో సింక్ అవుతుంది. ఇది TLS ఎన్‌క్రిప్షన్ మరియు రో-లెవల్ సెక్యూరిటీ (RLS) ద్వారా రక్షించబడుతుంది, తద్వారా మీ అధీకృత ఖాతా మాత్రమే మీ రికార్డులను పొందగలదు.'
+      },
+      {
+        title: '3. పరికర అనుమతులు మరియు వాటి ఉపయోగం',
+        items: [
+          ['కాంటాక్ట్ పికర్ (READ_CONTACTS)', 'OneBill మీ పరిచయాల జాబితాను ఎప్పుడూ స్కాన్ చేయదు లేదా సేకరించదు. కస్టమర్ వివరాలను సులభంగా నింపడానికి మీరు కాంటాక్ట్ బటన్‌ను నొక్కినప్పుడు మాత్రమే సిస్టమ్ పికర్ నుండి ఎంచుకున్న ఒక్క నంబర్ ఉపయోగించబడుతుంది.'],
+          ['కెమెరా & స్టోరేజ్ (రసీదులు)', 'ఇన్‌వాయిస్ లేదా ఖర్చులకు పేపర్ రసీదుల ఫోటోలను జోడించడానికి ఎంచుకున్నప్పుడు మాత్రమే కెమెరా లేదా మీడియా అనుమతి కోరబడుతుంది.'],
+          ['బయోమెట్రిక్ హార్డ్‌వేర్', 'యాప్ లాక్ బయోమెట్రిక్ అన్‌లాక్ పూర్తిగా మీ ఫోన్ హార్డ్‌వేర్ (Android BiometricPrompt) ద్వారా నిర్వహించబడుతుంది. బయోమెట్రిక్ సమాచారం మీ పరికరం వెలుపలకు ఎప్పటికీ వెళ్లదు.']
+        ]
+      },
+      {
+        title: '4. ఎటువంటి ప్రకటనలు లేదా ట్రాకింగ్ లేవు',
+        text: 'OneBill థర్డ్-పార్టీ అడ్వర్టైజింగ్ నెట్‌వర్క్‌లు, ప్రవర్తనా అనలిటిక్స్ లేదా క్రాష్-రిపోర్టింగ్ ఈవెంట్‌లను ఉపయోగించదు. మేము మీ వ్యాపార సమాచారాన్ని విక్రయించము.'
+      },
+      {
+        title: '5. డేటా బ్యాకప్ మరియు ఖాతా తొలగింపు',
+        text: 'మీ డేటాపై మీకు పూర్తి యాజమాన్యం మరియు నియంత్రణ ఉన్నాయి:',
+        subItems: [
+          'మాన్యువల్ బ్యాకప్‌లు: యాప్ సెట్టింగ్‌ల నుండి మీరు ఎప్పుడైనా JSON బ్యాకప్‌ను ఎగుమతి చేసుకోవచ్చు.',
+          'యాప్‌లో ఖాతా తొలగింపు: సెట్టింగ్‌లు -> ఖాతాను తొలగించండి ద్వారా మీ క్లౌడ్ డేటాను ఎప్పుడైనా శాశ్వతంగా తొలగించవచ్చు.',
+          'ఆన్‌లైన్ తొలగింపు పోర్టల్: యాప్ అన్‌ఇన్‌స్టాల్ చేసిన సందర్భంలో https://onebill.pages.dev/delete-account ద్వారా మీ ఖాతాను నేరుగా తొలగించవచ్చు.'
+        ]
+      },
+      {
+        title: '6. పిల్లల గోప్యత',
+        text: 'OneBill వ్యాపారులు మరియు దుకాణదారుల కోసం రూపొందించబడింది మరియు 13 సంవత్సరాల లోపు పిల్లల కోసం ఉద్దేశించినది కాదు.'
+      },
+      {
+        title: '7. సంప్రదింపు వివరాలు',
+        text: 'OneBill‌ను OneBill డెవలపర్ బృందం నిర్వహిస్తుంది. గోప్యతా విధానం లేదా డేటా రక్షణకు సంబంధించి ఏవైనా ప్రశ్నలు ఉంటే మా మద్దతు బృందాన్ని సంప్రదించండి:'
+      }
+    ],
+    back: 'వెబ్‌సైట్‌కు తిరిగి',
+    deleteLink: 'ఖాతా తొలగింపు పోర్టల్',
+    footer: 'గోప్యతా విధానం మరియు భద్రతా సమాచారం.'
+  }
+};
+
+function PrivacyPolicyPage() {
+  const [lang, setLang] = useState(() => {
+    const saved = localStorage.getItem('onebill-site-language');
+    return ['en', 'hi', 'te'].includes(saved) ? saved : 'en';
+  });
+  const copy = policyContent[lang] || policyContent.en;
+  function changePolicyLanguage(value) {
+    setLang(value);
+    localStorage.setItem('onebill-site-language', value);
+  }
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = copy.title;
+  }, [lang]);
+
+  return <>
+    <header className="header"><div className="nav wrap">
+      <a className="brand" href="/" aria-label="OneBill home"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
+      <div className="delete-header-actions">
+        <WebsiteLanguageControl lang={lang} onChange={changePolicyLanguage}/>
+        <a className="button button-dark" href="/">{copy.back}</a>
+      </div>
+    </div></header>
+    <main className="delete-page"><div className="wrap delete-wrap">
+      <div className="delete-hero">
+        <div className="eyebrow"><i/> {copy.eyebrow}</div>
+        <h1>{copy.heading}</h1>
+        <p style={{ fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.05em', marginBottom: '14px' }}>{copy.lastUpdated}</p>
+        <p>{copy.intro}</p>
+      </div>
+      {copy.sections.map((sec, i) => (
+        <section className="delete-card" key={i}>
+          <h2>{sec.title}</h2>
+          {sec.text && <p>{sec.text}</p>}
+          {sec.items && (
+            <ul style={{ margin: '14px 0', paddingLeft: '20px', display: 'grid', gap: '10px', fontSize: '13px', color: '#566a61', lineHeight: '1.7' }}>
+              {sec.items.map(([subhead, desc], j) => (
+                <li key={j}><strong>{subhead}:</strong> {desc}</li>
+              ))}
+            </ul>
+          )}
+          {sec.subItems && (
+            <ul style={{ margin: '14px 0', paddingLeft: '20px', display: 'grid', gap: '10px', fontSize: '13px', color: '#566a61', lineHeight: '1.7' }}>
+              {sec.subItems.map((item, k) => (
+                <li key={k}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {i === copy.sections.length - 1 && (
+            <div style={{ marginTop: '14px' }}>
+              <a className="support-email" href={`mailto:${supportEmail}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: '700', color: 'var(--green)', fontSize: '14px' }}>
+                ✉ {supportEmail}
+              </a>
+            </div>
+          )}
+        </section>
+      ))}
+      <section className="delete-card" style={{ borderLeft: '3px solid var(--green)' }}>
+        <h2>{lang === 'hi' ? 'महत्वपूर्ण लिंक्स' : lang === 'te' ? 'ముఖ్యమైన లింకులు' : 'Helpful Privacy Links'}</h2>
+        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '12px' }}>
+          <a className="button button-outline" href="/delete-account">{copy.deleteLink} ↗</a>
+          <a className="button button-outline" href="/">{copy.back} ↗</a>
+        </div>
+      </section>
+    </div></main>
+    <footer className="footer"><div className="wrap footer-inner">
+      <a className="brand" href="/"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
+      <p>{copy.footer}</p>
+      <a href="/delete-account">Delete account</a>
+      <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+      <small>© {new Date().getFullYear()} OneBill</small>
+    </div></footer>
   </>;
 }
 
@@ -226,7 +472,7 @@ function App() {
   return <>
     <header className="header"><div className="nav wrap">
       <a className="brand" href="#top" aria-label="OneBill"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
-      <nav className={menu?'nav-links show':'nav-links'}>{t.nav.map((label,i)=><a key={navIds[i]} href={navIds[i]} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-delete-link" href="/delete-account" onClick={()=>setMenu(false)}>Delete account</a></nav>
+      <nav className={menu?'nav-links show':'nav-links'}>{t.nav.map((label,i)=><a key={navIds[i]} href={navIds[i]} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-delete-link" href="/privacy-policy" onClick={()=>setMenu(false)}>Privacy policy</a><a className="nav-delete-link" href="/delete-account" onClick={()=>setMenu(false)}>Delete account</a></nav>
       <div className="nav-actions"><div className="language-control" ref={languageMenuRef}><button className="language-trigger" type="button" aria-label="Choose website language" aria-haspopup="listbox" aria-expanded={languageMenuOpen} onClick={()=>setLanguageMenuOpen(!languageMenuOpen)}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>{lang==='en'?'English':lang==='hi'?'हिन्दी':'తెలుగు'}</span><svg className="language-caret" aria-hidden="true" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>{languageMenuOpen&&<div className="language-popover" role="listbox" aria-label="Website language"><div className="language-popover-title">{lang==='en'?'Website language':lang==='hi'?'वेबसाइट की भाषा':'వెబ్‌సైట్ భాష'}</div>{[['en','English','EN'],['hi','हिन्दी','HI'],['te','తెలుగు','TE']].map(([code,label,short])=><button type="button" role="option" aria-selected={lang===code} className={lang===code?'language-option selected':'language-option'} key={code} onClick={()=>changeLanguage(code)}><span className="language-option-name"><b>{label}</b><small>{short}</small></span><span className="language-check">{lang===code?'✓':''}</span></button>)}</div>}</div><DownloadLink label={t.download} className="button button-dark"/><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label={lang==='en'?'Toggle navigation':lang==='hi'?'मेन्यू खोलें':'మెనూ తెరవండి'}>{menu?'×':'☰'}</button></div>
     </div></header>
     <main id="top">
@@ -240,11 +486,19 @@ function App() {
       <section className="faq-section wrap" id="faq"><div className="section-heading"><div><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div><p>{t.faqIntro}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setFaq(faq===i?-1:i)}><b>{q}</b><span>{faq===i?'−':'+'}</span></button>{faq===i&&<p>{a}</p>}</div>)}</div></section>
       <section className="download-section" id="download"><div className="wrap download-inner"><div><div className="eyebrow">{t.ready}</div><h2>{t.readyTitle}</h2><p>{t.readyText}</p></div><div className="download-action"><DownloadLink label={t.download}/><small>{t.installNote}</small><span>{t.waiting}</span></div></div></section>
     </main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{t.footer}</p><a href="/delete-account">Delete account</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{t.footer}</p><a href="/privacy-policy">Privacy policy</a><a href="/delete-account">Delete account</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
   </>;
 }
 
-createRoot(document.getElementById('root')).render(window.location.pathname.replace(/\/$/, '') === '/delete-account' ? <DeleteAccountPage/> : <App/>);
+const currentPath = window.location.pathname.replace(/\/$/, '');
+const isDeleteRoute = currentPath === '/delete-account';
+const isPrivacyRoute = currentPath === '/privacy-policy' || currentPath === '/privacy';
+
+createRoot(document.getElementById('root')).render(
+  isDeleteRoute ? <DeleteAccountPage/> :
+  isPrivacyRoute ? <PrivacyPolicyPage/> :
+  <App/>
+);
 
 
 
