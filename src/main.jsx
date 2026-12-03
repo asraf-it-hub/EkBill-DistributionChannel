@@ -490,13 +490,80 @@ function App() {
   </>;
 }
 
+function ResetPasswordRedirectPage() {
+  const [lang, setLang] = useState(() => {
+    const saved = localStorage.getItem('onebill_lang');
+    return saved === 'hi' || saved === 'te' ? saved : 'en';
+  });
+  const appDeepLink = `onebill://reset-password${window.location.search}${window.location.hash}`;
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.location.href = appDeepLink;
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [appDeepLink]);
+
+  const copy = {
+    en: {
+      title: 'Open OneBill to Reset Password',
+      desc: 'Opening the OneBill app to complete your password reset. If it does not open automatically, tap the button below.',
+      btn: 'Open in OneBill App',
+      back: 'Back to Home',
+    },
+    hi: {
+      title: 'पासवर्ड रीसेट करने के लिए OneBill खोलें',
+      desc: 'आपका पासवर्ड रीसेट पूरा करने के लिए OneBill ऐप खुल रहा है। यदि ऐप अपने आप नहीं खुलता है, तो नीचे दिए गए बटन पर टैप करें।',
+      btn: 'OneBill ऐप में खोलें',
+      back: 'होम पर वापस जाएं',
+    },
+    te: {
+      title: 'పాస్‌వర్డ్ రీసెట్ చేయడానికి OneBill తెరవండి',
+      desc: 'మీ పాస్‌వర్డ్ రీసెట్ పూర్తి చేయడానికి OneBill యాప్ తెరవబడుతోంది. ఆటోమేటిక్‌గా తెరవబడకపోతే క్రింది బటన్‌పై నొక్కండి.',
+      btn: 'OneBill యాప్‌లో తెరవండి',
+      back: 'హోమ్‌కు తిరిగి వెళ్ళండి',
+    },
+  }[lang];
+
+  return (
+    <main className="wrap" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+      <div style={{ maxWidth: 440, width: '100%', textAlign: 'center', padding: 28, borderRadius: 16, border: '1px solid rgba(0,0,0,0.08)', background: '#fff' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 20 }}>
+          {['en', 'hi', 'te'].map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => { localStorage.setItem('onebill_lang', l); setLang(l); }}
+              className={lang === l ? 'button' : 'button button-outline'}
+              style={{ padding: '6px 12px', fontSize: 13 }}
+            >
+              {l === 'en' ? 'English' : l === 'hi' ? 'हिन्दी' : 'తెలుగు'}
+            </button>
+          ))}
+        </div>
+        <img src="/assets/onebill-logo.png" alt="OneBill" style={{ width: 56, height: 56, margin: '0 auto 16px' }} />
+        <h1 style={{ fontSize: 22, marginBottom: 10 }}>{copy.title}</h1>
+        <p style={{ opacity: 0.8, lineHeight: 1.5, marginBottom: 22 }}>{copy.desc}</p>
+        <a className="button" href={appDeepLink} style={{ display: 'inline-block', marginBottom: 14 }}>
+          {copy.btn}
+        </a>
+        <div>
+          <a href="/" style={{ fontSize: 14, opacity: 0.7 }}>{copy.back}</a>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 const currentPath = window.location.pathname.replace(/\/$/, '');
 const isDeleteRoute = currentPath === '/delete-account';
 const isPrivacyRoute = currentPath === '/privacy-policy' || currentPath === '/privacy';
+const isResetPasswordRoute = currentPath === '/reset-password';
 
 createRoot(document.getElementById('root')).render(
   isDeleteRoute ? <DeleteAccountPage/> :
   isPrivacyRoute ? <PrivacyPolicyPage/> :
+  isResetPasswordRoute ? <ResetPasswordRedirectPage/> :
   <App/>
 );
 
