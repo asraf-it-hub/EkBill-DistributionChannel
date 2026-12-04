@@ -555,14 +555,75 @@ function ResetPasswordRedirectPage() {
   );
 }
 
+function TermsOfServicePage() {
+  const [lang, setLang] = useState(() => {
+    const saved = localStorage.getItem('onebill_lang');
+    return saved === 'hi' || saved === 'te' ? saved : 'en';
+  });
+  const copy = {
+    en: {
+      title: 'Terms of Service',
+      updated: 'Last updated: December 2026',
+      p1: 'OneBill is a billing, customer ledger, and business record-keeping app. By using OneBill, you agree to use the app lawfully and maintain accurate backups of your business records.',
+      p2: 'You retain full ownership of your business data. Cloud sync and backup features are provided on a best-effort basis; you are responsible for keeping your account credentials secure.',
+      p3: 'For questions or support, contact onebill.support@gmail.com.',
+      back: 'Back to Home',
+    },
+    hi: {
+      title: 'सेवा की शर्तें',
+      updated: 'अंतिम अपडेट: दिसंबर 2026',
+      p1: 'OneBill एक बिलिंग, ग्राहक खाता और व्यापार रिकॉर्ड ऐप है। OneBill का उपयोग करके, आप ऐप का वैध उपयोग करने और अपने व्यापार रिकॉर्ड का बैकअप रखने के लिए सहमत होते हैं।',
+      p2: 'आपके व्यापार डेटा का पूर्ण स्वामित्व आपका है। क्लाउड सिंक और बैकअप सुविधाएं सर्वोत्तम प्रयास के आधार पर दी जाती हैं; अपने खाते की सुरक्षा की जिम्मेदारी आपकी है।',
+      p3: 'सहायता या प्रश्नों के लिए onebill.support@gmail.com पर संपर्क करें।',
+      back: 'होम पर वापस जाएं',
+    },
+    te: {
+      title: 'సేవా నిబంధనలు',
+      updated: 'చివరిగా నవీకరించబడింది: డిసెంబర్ 2026',
+      p1: 'OneBill ఒక బిల్లింగ్, కస్టమర్ లెడ్జర్ మరియు వ్యాపార రికార్డుల యాప్. OneBill ఉపయోగించడం ద్వారా, మీరు యాప్‌ను చట్టబద్ధంగా ఉపయోగించడానికి మరియు మీ వ్యాపార రికార్డుల బ్యాకప్ ఉంచుకోవడానికి అంగీకరిస్తున్నారు.',
+      p2: 'మీ వ్యాపార డేటాపై పూర్తి యాజమాన్యం మీదే. క్లౌడ్ సింక్ మరియు బ్యాకప్ ఫీచర్లు ఉత్తమ ప్రయత్న ప్రాతిపదికన అందించబడతాయి; మీ ఖాతా భద్రతకు మీరే బాధ్యత వహిస్తారు.',
+      p3: 'సహాయం లేదా ప్రశ్నల కోసం onebill.support@gmail.com కు సంప్రదించండి.',
+      back: 'హోమ్‌కు తిరిగి వెళ్ళండి',
+    },
+  }[lang];
+
+  return (
+    <main className="wrap" style={{ maxWidth: 760, margin: '48px auto', padding: '0 24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+        <a href="/" style={{ fontWeight: 600 }}>← {copy.back}</a>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {['en', 'hi', 'te'].map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => { localStorage.setItem('onebill_lang', l); setLang(l); }}
+              className={lang === l ? 'button' : 'button button-outline'}
+              style={{ padding: '6px 12px', fontSize: 13 }}
+            >
+              {l === 'en' ? 'English' : l === 'hi' ? 'हिन्दी' : 'తెలుగు'}
+            </button>
+          ))}
+        </div>
+      </div>
+      <h1 style={{ fontSize: 28, marginBottom: 8 }}>{copy.title}</h1>
+      <p style={{ opacity: 0.65, marginBottom: 24 }}>{copy.updated}</p>
+      <p style={{ lineHeight: 1.7, marginBottom: 16 }}>{copy.p1}</p>
+      <p style={{ lineHeight: 1.7, marginBottom: 16 }}>{copy.p2}</p>
+      <p style={{ lineHeight: 1.7 }}>{copy.p3}</p>
+    </main>
+  );
+}
+
 const currentPath = window.location.pathname.replace(/\/$/, '');
 const isDeleteRoute = currentPath === '/delete-account';
 const isPrivacyRoute = currentPath === '/privacy-policy' || currentPath === '/privacy';
+const isTermsRoute = currentPath === '/terms-of-service' || currentPath === '/terms';
 const isResetPasswordRoute = currentPath === '/reset-password';
 
 createRoot(document.getElementById('root')).render(
   isDeleteRoute ? <DeleteAccountPage/> :
   isPrivacyRoute ? <PrivacyPolicyPage/> :
+  isTermsRoute ? <TermsOfServicePage/> :
   isResetPasswordRoute ? <ResetPasswordRedirectPage/> :
   <App/>
 );
