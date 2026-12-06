@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
-import { enableAnalytics, getAnalyticsConsent, recordAnalyticsConsent, trackPageView } from './analytics';
+import { enableAnalytics, getAnalyticsConsent, recordAnalyticsConsent, trackDownloadClick, trackPageView } from './analytics';
 import './styles.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
@@ -171,7 +171,7 @@ const customers = [
   ['A', 'Ananya Pandey', '8653256899', '₹2,580'], ['K', 'Khaja Hussain', '9080705060', ''],
   ['R', 'Ramesh kumar', '9876543210', '₹1,500'], ['S', 'Suraj', '9638692558', ''],
 ];
-function DownloadLink({ label, className = 'button button-primary' }) { return <a className={className} href={apkFile} download="OneBill.apk"><span>↓</span> {label}</a>; }
+function DownloadLink({ label, className = 'button button-primary' }) { return <a className={className} href={apkFile} download="OneBill.apk" onClick={() => trackDownloadClick(label, apkFile)}><span>↓</span> {label}</a>; }
 
 function WebsiteLanguageControl({ lang, onChange }) {
   const [open, setOpen] = useState(false);

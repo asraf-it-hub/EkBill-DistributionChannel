@@ -66,3 +66,13 @@ export function trackPageView() {
     page_path: pagePath,
   });
 }
+
+export function trackDownloadClick(buttonText, downloadDestination) {
+  if (getAnalyticsConsent() !== 'granted' || typeof window.gtag !== 'function') return;
+  const pagePath = window.location.pathname.replace(/\/$/, '') || '/';
+  window.gtag('event', 'download_click', {
+    button_text: buttonText,
+    download_destination: downloadDestination,
+    page_location: `${window.location.origin}${pagePath}`,
+  });
+}
