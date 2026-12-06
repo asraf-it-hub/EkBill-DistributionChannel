@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './styles.css';
 
-const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-release.apk';
+const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
 // These are Supabase's browser-safe publishable settings. They are not
 // service-role credentials and are safe to include in a public Pages bundle.
@@ -50,7 +50,7 @@ const content = {
       ['Which languages are available?', 'English, Hindi and Telugu.'],
       ['How do I install the app?', 'Tap Download app to download the Android installation file. Open it on your Android device and confirm installation when prompted.'],
     ],
-    ready: 'READY WHEN YOU ARE', readyTitle: <>Bring your billing<br/>into <em>one place.</em></>, readyText: 'OneBill for Android. Download the app and install it on your device.', installNote: 'On Android, open the downloaded file and confirm installation when prompted.', waiting: 'The release app will download here when available.', footer: 'Practical billing and customer account tools for everyday business.', getApp: 'Get the app',
+    ready: 'READY WHEN YOU ARE', readyTitle: <>Bring your billing<br/>into <em>one place.</em></>, readyText: 'OneBill for Android. Download the app and install it on your device.', installNote: 'On Android, open the downloaded file and confirm installation when prompted.', waiting: 'Android APK · Version 1.0.0', footer: 'Practical billing and customer account tools for everyday business.', getApp: 'Get the app',
   },
   hi: {
     nav: ['सुविधाएँ', 'कैसे काम करता है', 'बिल का नमूना', 'ग्राहक सहायता', 'सामान्य प्रश्न'], download: 'ऐप डाउनलोड करें',
@@ -74,7 +74,7 @@ const content = {
       ['कौन सी भाषाएँ उपलब्ध हैं?', 'अंग्रेज़ी, हिन्दी और तेलुगु।'],
       ['ऐप कैसे इंस्टॉल करूँ?', 'Android ऐप डाउनलोड करें पर टैप करें। डाउनलोड की गई फ़ाइल खोलें और Android के निर्देश पर इंस्टॉलेशन की पुष्टि करें।'],
     ],
-    ready: 'जब आप तैयार हों', readyTitle: <>अपनी बिलिंग को<br/><em>एक जगह रखें।</em></>, readyText: 'Android के लिए OneBill ऐप डाउनलोड करें और अपने डिवाइस पर इंस्टॉल करें।', installNote: 'Android पर डाउनलोड की गई फ़ाइल खोलें और इंस्टॉलेशन की पुष्टि करें।', waiting: 'रिलीज़ ऐप उपलब्ध होने पर यहाँ से डाउनलोड करें।', footer: 'रोज़मर्रा के व्यवसाय के लिए आसान बिलिंग और ग्राहक खाता टूल।', getApp: 'ऐप डाउनलोड करें',
+    ready: 'जब आप तैयार हों', readyTitle: <>अपनी बिलिंग को<br/><em>एक जगह रखें।</em></>, readyText: 'Android के लिए OneBill ऐप डाउनलोड करें और अपने डिवाइस पर इंस्टॉल करें।', installNote: 'Android पर डाउनलोड की गई फ़ाइल खोलें और इंस्टॉलेशन की पुष्टि करें।', waiting: 'Android APK · संस्करण 1.0.0', footer: 'रोज़मर्रा के व्यवसाय के लिए आसान बिलिंग और ग्राहक खाता टूल।', getApp: 'ऐप डाउनलोड करें',
   },
   te: {
     nav: ['ఫీచర్లు', 'ఎలా పని చేస్తుంది', 'బిల్ నమూనా', 'కస్టమర్ సహాయం', 'ప్రశ్నలు'], download: 'యాప్ డౌన్‌లోడ్',
@@ -98,7 +98,7 @@ const content = {
       ['ఏ భాషలు అందుబాటులో ఉన్నాయి?', 'English, Hindi మరియు Telugu.'],
       ['యాప్‌ను ఎలా ఇన్‌స్టాల్ చేయాలి?', 'యాప్ డౌన్‌లోడ్ నొక్కండి. డౌన్‌లోడ్ చేసిన ఫైల్‌ను Androidలో తెరిచి, సూచించినప్పుడు ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.'],
     ],
-    ready: 'మీరు సిద్ధమైనప్పుడు', readyTitle: <>మీ బిల్లింగ్‌ను<br/><em>ఒకచోట ఉంచండి.</em></>, readyText: 'Android కోసం OneBill యాప్‌ను డౌన్‌లోడ్ చేసి మీ పరికరంలో ఇన్‌స్టాల్ చేయండి.', installNote: 'Androidలో డౌన్‌లోడ్ చేసిన ఫైల్‌ను తెరిచి ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.', waiting: 'రిలీజ్ యాప్ అందుబాటులోకి వచ్చినప్పుడు ఇక్కడ డౌన్‌లోడ్ చేయండి.', footer: 'రోజువారీ వ్యాపారం కోసం సులభమైన బిల్లింగ్ మరియు కస్టమర్ ఖాతా సాధనాలు.', getApp: 'యాప్ పొందండి',
+    ready: 'మీరు సిద్ధమైనప్పుడు', readyTitle: <>మీ బిల్లింగ్‌ను<br/><em>ఒకచోట ఉంచండి.</em></>, readyText: 'Android కోసం OneBill యాప్‌ను డౌన్‌లోడ్ చేసి మీ పరికరంలో ఇన్‌స్టాల్ చేయండి.', installNote: 'Androidలో డౌన్‌లోడ్ చేసిన ఫైల్‌ను తెరిచి ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.', waiting: 'Android APK · వెర్షన్ 1.0.0', footer: 'రోజువారీ వ్యాపారం కోసం సులభమైన బిల్లింగ్ మరియు కస్టమర్ ఖాతా సాధనాలు.', getApp: 'యాప్ పొందండి',
   },
 };
 const customers = [
