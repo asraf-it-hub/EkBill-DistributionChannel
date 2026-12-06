@@ -1,11 +1,43 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
+import { enableAnalytics, getAnalyticsConsent, recordAnalyticsConsent, trackPageView } from './analytics';
 import './styles.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
 const siteUrl = 'https://onebill.pages.dev';
+
+const consentCopy = {
+  en: { message: 'We use Google Analytics to understand visits and improve this website. It does not receive form contents, customer details, invoices, or other business records.', accept: 'Allow analytics', decline: 'Decline', privacy: 'Privacy policy' },
+  hi: { message: 'हम वेबसाइट को बेहतर बनाने के लिए Google Analytics का उपयोग करते हैं। इसे फ़ॉर्म की सामग्री, ग्राहक विवरण, इनवॉइस या अन्य व्यापार रिकॉर्ड नहीं भेजे जाते।', accept: 'एनालिटिक्स की अनुमति दें', decline: 'मना करें', privacy: 'गोपनीयता नीति' },
+  te: { message: 'ఈ వెబ్‌సైట్‌ను మెరుగుపరచడానికి Google Analytics ఉపయోగిస్తాము. ఫారమ్ విషయాలు, కస్టమర్ వివరాలు, ఇన్‌వాయిస్‌లు లేదా ఇతర వ్యాపార రికార్డులు దీనికి పంపబడవు.', accept: 'అనలిటిక్స్ అనుమతించండి', decline: 'వద్దు', privacy: 'గోప్యతా విధానం' },
+};
+
+function AnalyticsConsent() {
+  const [consent, setConsent] = useState(() => getAnalyticsConsent());
+  const savedLanguage = localStorage.getItem('onebill-site-language');
+  const lang = ['en', 'hi', 'te'].includes(savedLanguage) ? savedLanguage : 'en';
+  const copy = consentCopy[lang];
+
+  useEffect(() => {
+    if (consent === 'granted') {
+      enableAnalytics();
+      const timer = window.setTimeout(trackPageView, 0);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [consent]);
+
+  if (consent) return null;
+  return <aside className="analytics-consent" role="dialog" aria-label="Analytics consent">
+    <p>{copy.message} <a href="/privacy-policy">{copy.privacy}</a></p>
+    <div className="analytics-consent-actions">
+      <button className="button button-primary" type="button" onClick={() => { recordAnalyticsConsent('granted'); setConsent('granted'); }}>{copy.accept}</button>
+      <button className="button button-outline" type="button" onClick={() => { recordAnalyticsConsent('denied'); setConsent('denied'); }}>{copy.decline}</button>
+    </div>
+  </aside>;
+}
 
 function setPageSEO({ title, description, path, schema }) {
   const url = `${siteUrl}${path}`;
@@ -271,8 +303,8 @@ const policyContent = {
         ]
       },
       {
-        title: '4. No Advertisements or Third-Party Tracking',
-        text: 'OneBill does not integrate advertising networks, behavioral analytics trackers, or commercial data brokers. The Android app uses Firebase Crashlytics to receive crash and technical diagnostic reports so we can identify and fix failures. Crashlytics is not used to sell data or show advertising. We do not sell, rent, or monetize your business or personal information.'
+        title: '4. Website Analytics and Third-Party Services',
+        text: 'The website uses Google Analytics 4 only after you allow analytics in the consent notice. It receives limited website-usage data such as page views; we configure it without advertising features and do not send form contents, customer details, invoices, business records, names, email addresses, or other personally identifiable information. The Android app uses Firebase Crashlytics for crash and technical diagnostic reports. We do not sell, rent, or monetize your business or personal information.'
       },
       {
         title: '5. Data Retention, Backups & Complete Account Deletion',
@@ -320,8 +352,8 @@ const policyContent = {
         ]
       },
       {
-        title: '4. कोई विज्ञापन या ट्रैकिंग नहीं',
-        text: 'OneBill में कोई विज्ञापन नेटवर्क या व्यवहारिक एनालिटिक्स ट्रैकर नहीं है। Android ऐप Firebase Crashlytics का उपयोग क्रैश और तकनीकी डायग्नोस्टिक रिपोर्ट प्राप्त करने के लिए करता है, ताकि हम समस्याओं को ठीक कर सकें। हम आपके डेटा को बेचते या विज्ञापन के लिए उपयोग नहीं करते।'
+        title: '4. वेबसाइट एनालिटिक्स और थर्ड-पार्टी सेवाएँ',
+        text: 'वेबसाइट Google Analytics 4 का उपयोग केवल आपकी अनुमति के बाद करती है। इसमें केवल पेज व्यू जैसी सीमित वेबसाइट उपयोग जानकारी जाती है; विज्ञापन सुविधाएँ बंद हैं और फ़ॉर्म की सामग्री, ग्राहक विवरण, इनवॉइस, व्यापार रिकॉर्ड, नाम, ईमेल या अन्य व्यक्तिगत पहचान योग्य जानकारी नहीं भेजी जाती। Android ऐप क्रैश और तकनीकी रिपोर्ट के लिए Firebase Crashlytics का उपयोग करता है। हम आपका डेटा बेचते या किराए पर नहीं देते।'
       },
       {
         title: '5. डेटा बैकअप और खाता हटाना',
@@ -369,8 +401,8 @@ const policyContent = {
         ]
       },
       {
-        title: '4. ఎటువంటి ప్రకటనలు లేదా ట్రాకింగ్ లేవు',
-        text: 'OneBill థర్డ్-పార్టీ అడ్వర్టైజింగ్ నెట్‌వర్క్‌లు లేదా ప్రవర్తనా అనలిటిక్స్ ట్రాకర్లను ఉపయోగించదు. సమస్యలను గుర్తించి పరిష్కరించడానికి Android యాప్ Firebase Crashlytics ద్వారా క్రాష్ మరియు సాంకేతిక డయాగ్నస్టిక్ నివేదికలను స్వీకరిస్తుంది. మేము మీ వ్యాపార సమాచారాన్ని విక్రయించము.'
+        title: '4. వెబ్‌సైట్ అనలిటిక్స్ మరియు థర్డ్-పార్టీ సేవలు',
+        text: 'మీ అనుమతి ఇచ్చిన తర్వాత మాత్రమే వెబ్‌సైట్ Google Analytics 4 ను ఉపయోగిస్తుంది. పేజ్ వ్యూల వంటి పరిమిత వెబ్‌సైట్ వినియోగ సమాచారం మాత్రమే పంపబడుతుంది; ఫారమ్ విషయాలు, కస్టమర్ వివరాలు, ఇన్‌వాయిస్‌లు, వ్యాపార రికార్డులు, పేర్లు, ఇమెయిల్‌లు లేదా ఇతర వ్యక్తిగత గుర్తింపు సమాచారాన్ని మేము పంపము. Android యాప్ క్రాష్ మరియు సాంకేతిక నివేదికల కోసం Firebase Crashlytics ను ఉపయోగిస్తుంది. మేము మీ వ్యాపార సమాచారాన్ని విక్రయించము.'
       },
       {
         title: '5. డేటా బ్యాకప్ మరియు ఖాతా తొలగింపు',
@@ -657,11 +689,14 @@ const isTermsRoute = currentPath === '/terms-of-service' || currentPath === '/te
 const isResetPasswordRoute = currentPath === '/reset-password';
 
 createRoot(document.getElementById('root')).render(
-  isDeleteRoute ? <DeleteAccountPage/> :
-  isPrivacyRoute ? <PrivacyPolicyPage/> :
-  isTermsRoute ? <TermsOfServicePage/> :
-  isResetPasswordRoute ? <ResetPasswordRedirectPage/> :
-  <App/>
+  <>
+    {isDeleteRoute ? <DeleteAccountPage/> :
+      isPrivacyRoute ? <PrivacyPolicyPage/> :
+      isTermsRoute ? <TermsOfServicePage/> :
+      isResetPasswordRoute ? <ResetPasswordRedirectPage/> :
+      <App/>}
+    <AnalyticsConsent />
+  </>
 );
 
 
