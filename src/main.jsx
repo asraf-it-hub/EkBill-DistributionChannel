@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './styles.css';
 
-const apkFile = '/onebill.apk';
+const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
 // These are Supabase's browser-safe publishable settings. They are not
 // service-role credentials and are safe to include in a public Pages bundle.
