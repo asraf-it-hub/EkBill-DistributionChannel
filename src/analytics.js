@@ -74,5 +74,6 @@ export function trackDownloadClick(buttonText, downloadDestination) {
     button_text: buttonText,
     download_destination: downloadDestination,
     page_location: `${window.location.origin}${pagePath}`,
+    transport_type: 'beacon',
   });
 }
