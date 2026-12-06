@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://onebill.pages.dev/sitemap.xml

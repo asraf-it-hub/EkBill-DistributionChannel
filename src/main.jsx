@@ -5,6 +5,39 @@ import './styles.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
+const siteUrl = 'https://onebill.pages.dev';
+
+function setPageSEO({ title, description, path, schema }) {
+  const url = `${siteUrl}${path}`;
+  document.title = title;
+  const setMeta = (attribute, key, content) => {
+    let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+    if (!element) {
+      element = document.createElement('meta');
+      element.setAttribute(attribute, key);
+      document.head.appendChild(element);
+    }
+    element.setAttribute('content', content);
+  };
+  setMeta('name', 'description', description);
+  setMeta('property', 'og:title', title);
+  setMeta('property', 'og:description', description);
+  setMeta('property', 'og:url', url);
+  setMeta('property', 'og:type', 'website');
+  setMeta('name', 'twitter:title', title);
+  setMeta('name', 'twitter:description', description);
+  let canonical = document.head.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.appendChild(canonical);
+  }
+  canonical.href = url;
+  if (schema) {
+    const schemaElement = document.getElementById('onebill-structured-data');
+    if (schemaElement) schemaElement.textContent = JSON.stringify(schema);
+  }
+}
 // These are Supabase's browser-safe publishable settings. They are not
 // service-role credentials and are safe to include in a public Pages bundle.
 // Keep the environment-variable override for previews and other deployments,
@@ -25,7 +58,7 @@ const content = {
     nav: ['Features', 'How it works', 'Sample invoice', 'Customer care', 'FAQ'],
     download: 'Download app',
     heroEyebrow: 'BILLING THAT KEEPS BUSINESS MOVING', heroTitle: <>Make every bill<br/><em>clear and simple.</em></>,
-    heroText: 'Create invoices, follow customer balances and record daily income and expenses—all from one Android app that works offline.',
+    heroText: 'Create invoices, follow customer balances and record daily income and expenses for shops, retailers, wholesalers and service businesses—all from one Android app that works offline.',
     explore: 'See what’s inside', heroNotes: ['Offline billing', 'Customer balances', 'UPI QR on bills'],
     strip: ['BUILT AROUND THE DAILY WORK', 'Invoices', 'Customers', 'Income', 'Expenses', 'Inventory'],
     featureEyebrow: 'ONE APP, THE ESSENTIALS', featureTitle: <>Less time chasing details.<br/><em>More time for your business.</em></>, featureIntro: 'Start with the everyday work. Open each item to see what OneBill helps you manage.', featureLink: 'See how it works',
@@ -54,7 +87,7 @@ const content = {
   },
   hi: {
     nav: ['सुविधाएँ', 'कैसे काम करता है', 'बिल का नमूना', 'ग्राहक सहायता', 'सामान्य प्रश्न'], download: 'ऐप डाउनलोड करें',
-    heroEyebrow: 'व्यवसाय को आसान बनाने वाली बिलिंग', heroTitle: <>हर बिल बनाएँ<br/><em>साफ़ और आसान।</em></>, heroText: 'इनवॉइस बनाएँ, ग्राहक की बकाया राशि देखें और रोज़ की आय-व्यय दर्ज करें—एक ऐसे Android ऐप में जो ऑफ़लाइन भी काम करता है।', explore: 'ऐप की सुविधाएँ देखें', heroNotes: ['ऑफ़लाइन बिलिंग', 'ग्राहक बकाया', 'बिल पर UPI QR'],
+    heroEyebrow: 'व्यवसाय को आसान बनाने वाली बिलिंग', heroTitle: <>हर बिल बनाएँ<br/><em>साफ़ और आसान।</em></>, heroText: 'दुकान, रिटेल, थोक और सेवा व्यवसाय के लिए इनवॉइस बनाएँ, ग्राहक की बकाया राशि देखें और रोज़ की आय-व्यय दर्ज करें—एक ऐसे Android ऐप में जो ऑफ़लाइन भी काम करता है।', explore: 'ऐप की सुविधाएँ देखें', heroNotes: ['ऑफ़लाइन बिलिंग', 'ग्राहक बकाया', 'बिल पर UPI QR'],
     strip: ['रोज़मर्रा के काम के लिए', 'इनवॉइस', 'ग्राहक', 'आय', 'खर्च', 'इन्वेंटरी'], featureEyebrow: 'एक ऐप, ज़रूरी सुविधाएँ', featureTitle: <>विवरणों के पीछे कम समय।<br/><em>व्यवसाय के लिए ज़्यादा समय।</em></>, featureIntro: 'रोज़ के काम से शुरुआत करें। OneBill आपकी किन चीज़ों को संभालने में मदद करता है, जानने के लिए सुविधा चुनें।', featureLink: 'काम करने का तरीका देखें',
     features: [
       ['आसान और स्पष्ट इनवॉइस', 'आइटम, छूट, ब्याज और भुगतान तिथि के साथ इनवॉइस बनाएँ।', 'ग्राहक और व्यवसाय का विवरण जोड़ें, फिर इनवॉइस PDF देखें, प्रिंट करें या साझा करें। व्यवसाय के भुगतान विवरण से UPI QR जोड़ा जा सकता है।'],
@@ -78,7 +111,7 @@ const content = {
   },
   te: {
     nav: ['ఫీచర్లు', 'ఎలా పని చేస్తుంది', 'బిల్ నమూనా', 'కస్టమర్ సహాయం', 'ప్రశ్నలు'], download: 'యాప్ డౌన్‌లోడ్',
-    heroEyebrow: 'వ్యాపారాన్ని సులభం చేసే బిల్లింగ్', heroTitle: <>ప్రతి బిల్లును<br/><em>స్పష్టంగా, సులభంగా.</em></>, heroText: 'ఇన్‌వాయిస్‌లు సృష్టించండి, కస్టమర్ బకాయిలను చూడండి, రోజువారీ ఆదాయం మరియు ఖర్చులను నమోదు చేయండి—ఆఫ్‌లైన్‌లో కూడా పనిచేసే ఒక Android యాప్‌లో.', explore: 'యాప్‌లో ఏముందో చూడండి', heroNotes: ['ఆఫ్‌లైన్ బిల్లింగ్', 'కస్టమర్ బకాయిలు', 'బిల్లులపై UPI QR'],
+    heroEyebrow: 'వ్యాపారాన్ని సులభం చేసే బిల్లింగ్', heroTitle: <>ప్రతి బిల్లును<br/><em>స్పష్టంగా, సులభంగా.</em></>, heroText: 'దుకాణాలు, రిటైల్, హోల్‌సేల్ మరియు సేవా వ్యాపారాల కోసం ఇన్‌వాయిస్‌లు సృష్టించండి, కస్టమర్ బకాయిలను చూడండి, రోజువారీ ఆదాయం మరియు ఖర్చులను నమోదు చేయండి—ఆఫ్‌లైన్‌లో కూడా పనిచేసే ఒక Android యాప్‌లో.', explore: 'యాప్‌లో ఏముందో చూడండి', heroNotes: ['ఆఫ్‌లైన్ బిల్లింగ్', 'కస్టమర్ బకాయిలు', 'బిల్లులపై UPI QR'],
     strip: ['రోజువారీ పనుల కోసం', 'ఇన్‌వాయిస్‌లు', 'కస్టమర్లు', 'ఆదాయం', 'ఖర్చులు', 'ఇన్వెంటరీ'], featureEyebrow: 'ఒక యాప్, అవసరమైనవి', featureTitle: <>వివరాల కోసం తక్కువ సమయం.<br/><em>వ్యాపారం కోసం ఎక్కువ సమయం.</em></>, featureIntro: 'రోజువారీ పనితో ప్రారంభించండి. OneBill నిర్వహించడంలో సహాయపడే అంశాలను చూడటానికి ఎంచుకోండి.', featureLink: 'ఎలా పని చేస్తుందో చూడండి',
     features: [
       ['సులభమైన ఇన్‌వాయిస్‌లు', 'వస్తువులు, డిస్కౌంట్, వడ్డీ, గడువు తేదీతో ఇన్‌వాయిస్‌లను సృష్టించండి.', 'కస్టమర్ మరియు వ్యాపార వివరాలను జోడించి, PDF ఇన్‌వాయిస్‌ను ప్రివ్యూ, ప్రింట్ లేదా షేర్ చేయండి. వ్యాపార చెల్లింపు వివరాలతో UPI QR జోడించవచ్చు.'],
@@ -145,7 +178,7 @@ function DeleteAccountPage() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = copy.title;
+    setPageSEO({ title: copy.title, description: copy.intro, path: '/delete-account', schema: { '@context': 'https://schema.org', '@type': 'WebPage', name: copy.title, url: `${siteUrl}/delete-account`, description: copy.intro, inLanguage: lang === 'hi' ? 'hi-IN' : lang === 'te' ? 'te-IN' : 'en-IN' } });
     if (status === 'loading') setMessage(copy.loading);
     if (status === 'ready') setMessage(copy.ready);
     if (status === 'verified') setMessage(copy.verified);
@@ -218,7 +251,7 @@ const policyContent = {
     title: 'Privacy Policy — OneBill',
     eyebrow: 'LEGAL & PRIVACY DISCLOSURE',
     heading: <>OneBill <em>Privacy Policy.</em></>,
-    lastUpdated: 'Last updated: November 2026',
+    lastUpdated: 'Last updated: December 2026',
     intro: 'OneBill is built around a simple principle: your financial and customer data belongs to you. This Privacy Policy explains how our mobile application and website handle information when you manage invoices, customer balances, income, and expenses.',
     sections: [
       {
@@ -227,25 +260,25 @@ const policyContent = {
       },
       {
         title: '2. Cloud Synchronization (Optional)',
-        text: 'When you choose to sign in with Google or an authorized email magic link, your business data can synchronize with our secure Supabase cloud backend (hosted on PostgreSQL). Cloud synchronization uses industry-standard TLS encryption in transit and AES encryption at rest, secured by strict tenant-isolated Row Level Security (RLS) policies. Only your authenticated credentials can read or write your business records.'
+        text: 'When you choose to sign in with Google or your email address and password, your business data can synchronize with our secure Supabase cloud backend (hosted on PostgreSQL). Cloud synchronization uses TLS encryption in transit and Supabase security controls including tenant-isolated Row Level Security (RLS) policies. Only your authenticated account can read or write your business records.'
       },
       {
         title: '3. Device Permissions & How They Are Used',
         items: [
-          ['Contact Picker (READ_CONTACTS)', "OneBill never reads, gathers, or transmits your device address book. We only invoke the standard Android Contact Picker when you explicitly tap the address book button to choose a single contact's name and phone number to autofill customer details."],
+          ['Android Contact Picker', "OneBill does not scan, read, gather, or transmit your device address book. We invoke the standard Android Contact Picker only when you explicitly tap the contact button and choose a single contact's name and phone number to autofill customer details."],
           ['Camera & Storage (RECEIPTS)', 'Permission to access the camera or media library is requested only when you choose to take a photo of a physical bill/receipt or attach an image to an invoice or expense. OneBill does not access any other personal media.'],
           ['Biometric Hardware (USE_BIOMETRIC)', "App lock biometric authentication is performed exclusively on your device through the Android BiometricPrompt API. Your biometric samples (fingerprints/face scans) never leave your device's hardware security module (Secure Element/TEE) and are never accessible to OneBill."]
         ]
       },
       {
         title: '4. No Advertisements or Third-Party Tracking',
-        text: 'OneBill does not integrate third-party advertising networks, behavioral analytics trackers, or commercial data brokers. The app does not currently send analytics or crash-reporting events. We do not sell, rent, or monetize your business or personal information under any circumstances.'
+        text: 'OneBill does not integrate advertising networks, behavioral analytics trackers, or commercial data brokers. The Android app uses Firebase Crashlytics to receive crash and technical diagnostic reports so we can identify and fix failures. Crashlytics is not used to sell data or show advertising. We do not sell, rent, or monetize your business or personal information.'
       },
       {
         title: '5. Data Retention, Backups & Complete Account Deletion',
         text: 'You have total ownership and control over your data:',
         subItems: [
-          'Manual Backups: You can export a comprehensive, schema-validated JSON backup of your business records at any time from the app Settings.',
+          'Manual Backups: You can export a comprehensive, schema-validated JSON backup of your business records at any time from the app Settings. The exported file can contain sensitive business and customer information and is not encrypted by OneBill; protect it when storing or sharing it.',
           'Account Deletion in App: You can delete your account and all associated cloud data at any time under Settings -> Delete Account.',
           'Online Deletion Portal: If you uninstalled the app or lost your device, you can permanently delete your account and all associated cloud records via our self-service portal at https://onebill.pages.dev/delete-account.'
         ]
@@ -267,7 +300,7 @@ const policyContent = {
     title: 'गोपनीयता नीति — OneBill',
     eyebrow: 'कानूनी और गोपनीयता विवरण',
     heading: <>OneBill <em>गोपनीयता नीति।</em></>,
-    lastUpdated: 'अंतिम अपडेट: नवंबर 2026',
+    lastUpdated: 'अंतिम अपडेट: दिसंबर 2026',
     intro: 'OneBill एक सरल सिद्धांत पर आधारित है: आपका वित्तीय और ग्राहक डेटा केवल आपका है। यह गोपनीयता नीति बताती है कि जब आप इनवॉइस, ग्राहक बकाया और आय-व्यय का प्रबंधन करते हैं तो हमारा ऐप और वेबसाइट आपकी जानकारी को कैसे सुरक्षित रखते हैं।',
     sections: [
       {
@@ -276,25 +309,25 @@ const policyContent = {
       },
       {
         title: '2. क्लाउड सिंक (वैकल्पिक)',
-        text: 'जब आप Google या ईमेल मैजिक लिंक से साइन इन करते हैं, तो आपका डेटा सुरक्षित Supabase क्लाउड से सिंक हो सकता है। यह सिंक TLS एन्क्रिप्शन और रो-लेवल सिक्योरिटी (RLS) द्वारा सुरक्षित रहता है, जिससे केवल आपका प्रमाणित खाता ही आपके डेटा को एक्सेस कर सकता है।'
+        text: 'जब आप Google या ईमेल और पासवर्ड से साइन इन करते हैं, तो आपका डेटा सुरक्षित Supabase क्लाउड से सिंक हो सकता है। यह सिंक TLS एन्क्रिप्शन और रो-लेवल सिक्योरिटी (RLS) द्वारा सुरक्षित रहता है, जिससे केवल आपका प्रमाणित खाता ही आपके डेटा को एक्सेस कर सकता है।'
       },
       {
         title: '3. डिवाइस अनुमतियाँ और उनका उपयोग',
         items: [
-          ['संपर्क पिकर (READ_CONTACTS)', 'OneBill आपकी संपर्क सूची को कभी स्कैन, एकत्र या अपलोड नहीं करता। जब आप किसी ग्राहक का विवरण जोड़ने के लिए संपर्क आइकन पर टैप करते हैं, केवल तभी सिस्टम पिकर से चुना गया एक नंबर उपयोग होता है।'],
+          ['Android संपर्क पिकर', 'OneBill आपकी संपर्क सूची को कभी स्कैन, एकत्र या अपलोड नहीं करता। जब आप किसी ग्राहक का विवरण जोड़ने के लिए संपर्क आइकन पर टैप करते हैं, केवल तभी सिस्टम पिकर से चुना गया एक नाम और नंबर उपयोग होता है।'],
           ['कैमरा और स्टोरेज (रसीदें)', 'कैमरा या गैलरी अनुमति केवल तभी ली जाती है जब आप इनवॉइस या खर्च के साथ रसीद की तस्वीर जोड़ना चाहते हैं।'],
           ['बायोमेट्रिक हार्डवेयर', 'ऐप लॉक के लिए बायोमेट्रिक सत्यापन पूरी तरह से आपके फ़ोन के हार्डवेयर (Android BiometricPrompt) द्वारा होता है। आपका बायोमेट्रिक डेटा फ़ोन से बाहर कभी नहीं जाता।']
         ]
       },
       {
         title: '4. कोई विज्ञापन या ट्रैकिंग नहीं',
-        text: 'OneBill में कोई तीसरे पक्ष के विज्ञापन SDK, व्यवहारिक एनालिटिक्स या क्रैश-रिपोर्टिंग इवेंट नहीं हैं। हम आपके डेटा को किसी तीसरे पक्ष को कभी नहीं बेचते हैं।'
+        text: 'OneBill में कोई विज्ञापन नेटवर्क या व्यवहारिक एनालिटिक्स ट्रैकर नहीं है। Android ऐप Firebase Crashlytics का उपयोग क्रैश और तकनीकी डायग्नोस्टिक रिपोर्ट प्राप्त करने के लिए करता है, ताकि हम समस्याओं को ठीक कर सकें। हम आपके डेटा को बेचते या विज्ञापन के लिए उपयोग नहीं करते।'
       },
       {
         title: '5. डेटा बैकअप और खाता हटाना',
         text: 'आपका अपने डेटा पर पूरा नियंत्रण है:',
         subItems: [
-          'मैन्युअल बैकअप: आप सेटिंग्स से कभी भी अपने डेटा का सुरक्षित JSON बैकअप एक्सपोर्ट कर सकते हैं।',
+          'मैन्युअल बैकअप: आप सेटिंग्स से JSON बैकअप एक्सपोर्ट कर सकते हैं। इसमें संवेदनशील जानकारी हो सकती है और OneBill इसे एन्क्रिप्ट नहीं करता; इसे सुरक्षित रखें।',
           'ऐप में खाता हटाना: आप सेटिंग्स -> खाता हटाएं से अपना खाता और क्लाउड डेटा कभी भी स्थायी रूप से हटा सकते हैं।',
           'ऑनलाइन खाता हटाना: यदि ऐप इंस्टॉल नहीं है, तो आप https://onebill.pages.dev/delete-account पर जाकर सीधे अपना खाता हटा सकते हैं।'
         ]
@@ -316,7 +349,7 @@ const policyContent = {
     title: 'గోప్యతా విధానం — OneBill',
     eyebrow: 'చట్టపరమైన మరియు గోప్యతా వివరాలు',
     heading: <>OneBill <em>గోప్యతా విధానం.</em></>,
-    lastUpdated: 'చివరి నవీకరణ: నవంబర్ 2026',
+    lastUpdated: 'చివరి నవీకరణ: డిసెంబర్ 2026',
     intro: 'OneBill ఒక స్పష్టమైన సూత్రంపై నిర్మించబడింది: మీ ఆర్థిక మరియు కస్టమర్ డేటా పూర్తిగా మీదే. మీరు ఇన్‌వాయిస్‌లు, బకాయిలు మరియు ఆదాయ-ఖర్చులను నిర్వహించేటప్పుడు మా యాప్ మరియు వెబ్‌సైట్ సమాచారాన్ని ఎలా భద్రపరుస్తాయో ఈ విధానం వివరిస్తుంది.',
     sections: [
       {
@@ -325,25 +358,25 @@ const policyContent = {
       },
       {
         title: '2. క్లౌడ్ సింక్ (ఐచ్ఛికం)',
-        text: 'మీరు Google లేదా ఇమెయిల్ లింక్‌తో సైన్ ఇన్ చేసినప్పుడు, మీ డేటా సురక్షితమైన Supabase క్లౌడ్‌తో సింక్ అవుతుంది. ఇది TLS ఎన్‌క్రిప్షన్ మరియు రో-లెవల్ సెక్యూరిటీ (RLS) ద్వారా రక్షించబడుతుంది, తద్వారా మీ అధీకృత ఖాతా మాత్రమే మీ రికార్డులను పొందగలదు.'
+        text: 'మీరు Google లేదా ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేసినప్పుడు, మీ డేటా సురక్షితమైన Supabase క్లౌడ్‌తో సింక్ అవుతుంది. ఇది TLS ఎన్‌క్రిప్షన్ మరియు రో-లెవల్ సెక్యూరిటీ (RLS) ద్వారా రక్షించబడుతుంది, తద్వారా మీ అధీకృత ఖాతా మాత్రమే మీ రికార్డులను పొందగలదు.'
       },
       {
         title: '3. పరికర అనుమతులు మరియు వాటి ఉపయోగం',
         items: [
-          ['కాంటాక్ట్ పికర్ (READ_CONTACTS)', 'OneBill మీ పరిచయాల జాబితాను ఎప్పుడూ స్కాన్ చేయదు లేదా సేకరించదు. కస్టమర్ వివరాలను సులభంగా నింపడానికి మీరు కాంటాక్ట్ బటన్‌ను నొక్కినప్పుడు మాత్రమే సిస్టమ్ పికర్ నుండి ఎంచుకున్న ఒక్క నంబర్ ఉపయోగించబడుతుంది.'],
+          ['Android కాంటాక్ట్ పికర్', 'OneBill మీ పరిచయాల జాబితాను ఎప్పుడూ స్కాన్ చేయదు లేదా సేకరించదు. కస్టమర్ వివరాలను నింపడానికి మీరు కాంటాక్ట్ బటన్‌ను నొక్కి ఒక కాంటాక్ట్‌ను ఎంచుకున్నప్పుడు మాత్రమే ఆ పేరు మరియు నంబర్ ఉపయోగించబడుతుంది.'],
           ['కెమెరా & స్టోరేజ్ (రసీదులు)', 'ఇన్‌వాయిస్ లేదా ఖర్చులకు పేపర్ రసీదుల ఫోటోలను జోడించడానికి ఎంచుకున్నప్పుడు మాత్రమే కెమెరా లేదా మీడియా అనుమతి కోరబడుతుంది.'],
           ['బయోమెట్రిక్ హార్డ్‌వేర్', 'యాప్ లాక్ బయోమెట్రిక్ అన్‌లాక్ పూర్తిగా మీ ఫోన్ హార్డ్‌వేర్ (Android BiometricPrompt) ద్వారా నిర్వహించబడుతుంది. బయోమెట్రిక్ సమాచారం మీ పరికరం వెలుపలకు ఎప్పటికీ వెళ్లదు.']
         ]
       },
       {
         title: '4. ఎటువంటి ప్రకటనలు లేదా ట్రాకింగ్ లేవు',
-        text: 'OneBill థర్డ్-పార్టీ అడ్వర్టైజింగ్ నెట్‌వర్క్‌లు, ప్రవర్తనా అనలిటిక్స్ లేదా క్రాష్-రిపోర్టింగ్ ఈవెంట్‌లను ఉపయోగించదు. మేము మీ వ్యాపార సమాచారాన్ని విక్రయించము.'
+        text: 'OneBill థర్డ్-పార్టీ అడ్వర్టైజింగ్ నెట్‌వర్క్‌లు లేదా ప్రవర్తనా అనలిటిక్స్ ట్రాకర్లను ఉపయోగించదు. సమస్యలను గుర్తించి పరిష్కరించడానికి Android యాప్ Firebase Crashlytics ద్వారా క్రాష్ మరియు సాంకేతిక డయాగ్నస్టిక్ నివేదికలను స్వీకరిస్తుంది. మేము మీ వ్యాపార సమాచారాన్ని విక్రయించము.'
       },
       {
         title: '5. డేటా బ్యాకప్ మరియు ఖాతా తొలగింపు',
         text: 'మీ డేటాపై మీకు పూర్తి యాజమాన్యం మరియు నియంత్రణ ఉన్నాయి:',
         subItems: [
-          'మాన్యువల్ బ్యాకప్‌లు: యాప్ సెట్టింగ్‌ల నుండి మీరు ఎప్పుడైనా JSON బ్యాకప్‌ను ఎగుమతి చేసుకోవచ్చు.',
+          'మాన్యువల్ బ్యాకప్‌లు: యాప్ సెట్టింగ్‌ల నుండి మీరు JSON బ్యాకప్‌ను ఎగుమతి చేసుకోవచ్చు. ఇందులో సున్నితమైన సమాచారం ఉండవచ్చు; OneBill దీన్ని ఎన్‌క్రిప్ట్ చేయదు కాబట్టి సురక్షితంగా ఉంచండి.',
           'యాప్‌లో ఖాతా తొలగింపు: సెట్టింగ్‌లు -> ఖాతాను తొలగించండి ద్వారా మీ క్లౌడ్ డేటాను ఎప్పుడైనా శాశ్వతంగా తొలగించవచ్చు.',
           'ఆన్‌లైన్ తొలగింపు పోర్టల్: యాప్ అన్‌ఇన్‌స్టాల్ చేసిన సందర్భంలో https://onebill.pages.dev/delete-account ద్వారా మీ ఖాతాను నేరుగా తొలగించవచ్చు.'
         ]
@@ -376,7 +409,7 @@ function PrivacyPolicyPage() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = copy.title;
+    setPageSEO({ title: copy.title, description: copy.intro, path: '/privacy-policy', schema: { '@context': 'https://schema.org', '@type': 'WebPage', name: copy.title, url: `${siteUrl}/privacy-policy`, description: copy.intro, inLanguage: lang === 'hi' ? 'hi-IN' : lang === 'te' ? 'te-IN' : 'en-IN' } });
   }, [lang]);
 
   return <>
@@ -449,7 +482,10 @@ function App() {
   const [faq, setFaq] = useState(-1);
   const [contactNotice, setContactNotice] = useState('');
   const t = content[lang] || content.en;
-  useEffect(() => { document.documentElement.lang = lang; document.title = lang==='hi' ? 'OneBill — आसान बिलिंग' : lang==='te' ? 'OneBill — సులభమైన బిల్లింగ్' : 'OneBill — Clear billing for everyday business'; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    setPageSEO({ title: lang === 'hi' ? 'OneBill — आसान बिलिंग' : lang === 'te' ? 'OneBill — సులభమైన బిల్లింగ్' : 'OneBill — Clear billing for everyday business', description: lang === 'hi' ? 'OneBill एक ऑफ़लाइन Android बिलिंग ऐप है जो इनवॉइस, ग्राहक बकाया, भुगतान, आय और खर्च संभालने में मदद करता है।' : lang === 'te' ? 'OneBill ఆఫ్‌లైన్ Android బిల్లింగ్ యాప్. ఇన్‌వాయిస్‌లు, కస్టమర్ బకాయిలు, చెల్లింపులు, ఆదాయం మరియు ఖర్చులను నిర్వహించండి.' : 'OneBill is an offline Android billing app for invoice management, customer balances, payment tracking, income, expenses, and everyday small-business management.', path: '/' });
+  }, [lang]);
   useEffect(() => {
     function closeLanguageMenu(event) { if (languageMenuRef.current && !languageMenuRef.current.contains(event.target)) setLanguageMenuOpen(false); }
     function closeOnEscape(event) { if (event.key === 'Escape') setLanguageMenuOpen(false); }
