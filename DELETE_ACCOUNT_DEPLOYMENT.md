@@ -6,7 +6,7 @@ The `/delete-account` page uses a one-time Supabase email verification link, the
 
 Set these build-time environment variables in the Cloudflare Pages project (Preview and Production), then redeploy:
 
-- `VITE_SUPABASE_URL` — the OneBill Supabase project URL.
+- `VITE_SUPABASE_URL` — the EkBill Supabase project URL.
 - `VITE_SUPABASE_ANON_KEY` — the project's public anon key.
 - `VITE_DELETE_REDIRECT_URL` — optional; the exact public deletion-page URL,
   for example `https://your-domain.com/delete-account`. If omitted, the page
@@ -18,7 +18,7 @@ Do **not** set `SUPABASE_SERVICE_ROLE_KEY`, a database password, or any other pr
 ## Supabase configuration
 
 1. Ensure the Email provider is enabled and can send magic-link emails.
-2. Add `https://onebill.app/delete-account` to Supabase Auth's allowed Redirect URLs. Add the corresponding Cloudflare preview URL only if testing there.
+2. Add `https://ekbill.app/delete-account` to Supabase Auth's allowed Redirect URLs. Add the corresponding Cloudflare preview URL only if testing there.
 3. Deploy the already-audited function and its migration if they are not deployed:
 
    ```sh

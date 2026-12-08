@@ -6,7 +6,7 @@ import './styles.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
-const siteUrl = 'https://onebill.pages.dev';
+const siteUrl = 'https://ekbill.pages.dev';
 
 const consentCopy = {
   en: { message: 'We use Google Analytics to understand visits and improve this website. It does not receive form contents, customer details, invoices, or other business records.', accept: 'Allow analytics', decline: 'Decline', privacy: 'Privacy policy' },
@@ -66,7 +66,7 @@ function setPageSEO({ title, description, path, schema }) {
   }
   canonical.href = url;
   if (schema) {
-    const schemaElement = document.getElementById('onebill-structured-data');
+    const schemaElement = document.getElementById('ekbill-structured-data');
     if (schemaElement) schemaElement.textContent = JSON.stringify(schema);
   }
 }
@@ -87,19 +87,19 @@ const supabase = supabaseUrl && supabaseAnonKey
   : null;
 const content = {
   en: {
-    nav: ['Features', 'How it works', 'Sample invoice', 'Customer care', 'FAQ'],
+    nav: ['Features', 'How it works', 'Sample invoice', 'Customer care', 'Privacy policy', 'FAQ'],
     download: 'Download app',
     heroEyebrow: 'BILLING THAT KEEPS BUSINESS MOVING', heroTitle: <>Make every bill<br/><em>clear and simple.</em></>,
     heroText: 'Create invoices, follow customer balances and record daily income and expenses for shops, retailers, wholesalers and service businesses—all from one Android app that works offline.',
     explore: 'See what’s inside', heroNotes: ['Offline billing', 'Customer balances', 'UPI QR on bills'],
     strip: ['BUILT AROUND THE DAILY WORK', 'Invoices', 'Customers', 'Income', 'Expenses', 'Inventory'],
-    featureEyebrow: 'ONE APP, THE ESSENTIALS', featureTitle: <>Less time chasing details.<br/><em>More time for your business.</em></>, featureIntro: 'Start with the everyday work. Open each item to see what OneBill helps you manage.', featureLink: 'See how it works',
+    featureEyebrow: 'ONE APP, THE ESSENTIALS', featureTitle: <>Less time chasing details.<br/><em>More time for your business.</em></>, featureIntro: 'Start with the everyday work. Open each item to see what EkBill helps you manage.', featureLink: 'See how it works',
     features: [
       ['Invoices that do the math', 'Create invoices with line items, discounts, interest, due dates and a balance that is easy to understand.', 'Add customer and business details, then preview, print or share the invoice PDF. A UPI QR can be included using the payment details saved for the business.'],
       ['Customer khata, at a glance', 'See what each customer has been billed, what they have paid and what is still due.', 'Open a customer to review invoices and payment history. Record a payment against an invoice to update the remaining balance.'],
       ['Income & expenses', 'Keep customer payments, other income and day-to-day expenses together.', 'Income can include customer payments and manual owner entries. Expenses can be added and reviewed from their own section.'],
       ['Work offline', 'Your business records are stored in a local database on your device, so core billing works without a connection.', 'The app uses Drift and SQLite locally. Cloud sign-in and sync are available when the app is configured for Supabase.'],
-      ['Use your language', 'Choose English, हिन्दी or తెలుగు in the app.', 'OneBill includes localized interface strings and font support for all three languages.'],
+      ['Use your language', 'Choose English, हिन्दी or తెలుగు in the app.', 'EkBill includes localized interface strings and font support for all three languages.'],
       ['Useful business tools', 'Manage inventory, suppliers, reports and activity alongside billing.', 'The app also includes invoice reminders, a recycle bin, app lock and optional biometric unlock.'],
     ],
     flowEyebrow: 'A SIMPLE DAILY FLOW', flowTitle: <>From customer<br/>to <em>paid invoice.</em></>, flowText: 'Keep the whole process close at hand: build a bill, share it, then record payment when it arrives.',
@@ -108,62 +108,62 @@ const content = {
     invoiceEyebrow: 'A BILL YOUR CUSTOMER CAN READ', invoiceTitle: <>Every number,<br/><em>in its place.</em></>, invoiceIntro: 'A good invoice answers the important questions quickly: what was supplied, what it cost, and what remains to pay.', invoicePoints: ['Itemized products', 'Discount and interest', 'Balance due', 'UPI payment details'], showDetails: 'Explore invoice details', hideDetails: 'Hide invoice details', invoiceExplain: 'The sample below is based on the invoice layout and fields shown in your app screenshot. Shop, customer, item and payment values are illustrative examples from the supplied sample.',
     quality: 'Quality groceries', billTo: 'BILL TO', note: 'NOTE:', thankYou: 'Thank you', date: 'Date', dueDate: 'Due', unpaid: 'UNPAID', item: 'Item', qty: 'Qty', unitPrice: 'Unit price', amount: 'Amount', subtotal: 'Subtotal', discount: 'Discount', interest: 'Interest', total: 'Total', balance: 'BALANCE DUE', payUpi: 'PAY VIA UPI', scan: 'Scan with any UPI app to pay', account: 'Account holder',
     customerEyebrow: 'CUSTOMER LEDGER', customerTitle: <>Know who’s clear<br/>and who’s <em>due.</em></>, customerIntro: 'The customer list makes outstanding balances easy to spot. Open a customer to review their bills and payment history.', customerLink: 'Explore the daily flow', customerList: 'Customers', customerSubtitle: 'Your customer list', clear: 'Clear',
-    careEyebrow: 'HERE TO HELP', careTitle: <>Talk to <em>OneBill.</em></>, careText: 'Questions, feedback or a problem with the app? Send our customer care team a message. We’ll open a ready-to-send email addressed to our support inbox.', careNote: 'Your email app will ask you to send the message. Nothing is sent until you confirm.', name: 'Your name', email: 'Email address', topic: 'What can we help with?', topics: ['App question', 'Billing or invoice issue', 'Customer account issue', 'Feedback or suggestion', 'Other'], message: 'Message', namePlaceholder: 'Name', emailPlaceholder: 'you@example.com', messagePlaceholder: 'Tell us a little about what you need…', continueEmail: 'Continue to email', contactNotice: 'Your email app should open with the message ready. Review it and tap Send to contact OneBill support.',
-    faqEyebrow: 'GOOD TO KNOW', faqTitle: <>Questions, <em>answered.</em></>, faqIntro: 'A few useful details about using OneBill on your Android phone.', faqs: [
-      ['Can I use OneBill without internet?', 'Yes. Billing data is stored locally with SQLite, so core workflows work offline. Cloud sync depends on the app’s Supabase configuration and an internet connection.'],
+    careEyebrow: 'HERE TO HELP', careTitle: <>Talk to <em>EkBill.</em></>, careText: 'Questions, feedback or a problem with the app? Send our customer care team a message. We’ll open a ready-to-send email addressed to our support inbox.', careNote: 'Your email app will ask you to send the message. Nothing is sent until you confirm.', name: 'Your name', email: 'Email address', topic: 'What can we help with?', topics: ['App question', 'Billing or invoice issue', 'Customer account issue', 'Feedback or suggestion', 'Other'], message: 'Message', namePlaceholder: 'Name', emailPlaceholder: 'you@example.com', messagePlaceholder: 'Tell us a little about what you need…', continueEmail: 'Continue to email', contactNotice: 'Your email app should open with the message ready. Review it and tap Send to contact EkBill support.',
+    faqEyebrow: 'GOOD TO KNOW', faqTitle: <>Questions, <em>answered.</em></>, faqIntro: 'A few useful details about using EkBill on your Android phone.', faqs: [
+      ['Can I use EkBill without internet?', 'Yes. Billing data is stored locally with SQLite, so core workflows work offline. Cloud sync depends on the app’s Supabase configuration and an internet connection.'],
       ['Can I share an invoice with a customer?', 'Invoices can be previewed or exported as PDF and shared from the app. The invoice can also show a UPI QR when payment details are set up.'],
       ['Which languages are available?', 'English, Hindi and Telugu.'],
       ['How do I install the app?', 'Tap Download app to download the Android installation file. Open it on your Android device and confirm installation when prompted.'],
     ],
-    ready: 'READY WHEN YOU ARE', readyTitle: <>Bring your billing<br/>into <em>one place.</em></>, readyText: 'OneBill for Android. Download the app and install it on your device.', installNote: 'On Android, open the downloaded file and confirm installation when prompted.', waiting: 'Android APK · Version 1.0.0', footer: 'Practical billing and customer account tools for everyday business.', getApp: 'Get the app',
+    ready: 'READY WHEN YOU ARE', readyTitle: <>Bring your billing<br/>into <em>one place.</em></>, readyText: 'EkBill for Android. Download the app and install it on your device.', installNote: 'On Android, open the downloaded file and confirm installation when prompted.', waiting: 'Android APK · Version 1.0.0', footer: 'Practical billing and customer account tools for everyday business.', getApp: 'Get the app',
   },
   hi: {
-    nav: ['सुविधाएँ', 'कैसे काम करता है', 'बिल का नमूना', 'ग्राहक सहायता', 'सामान्य प्रश्न'], download: 'ऐप डाउनलोड करें',
+    nav: ['सुविधाएँ', 'कैसे काम करता है', 'बिल का नमूना', 'ग्राहक सहायता', 'गोपनीयता नीति', 'सामान्य प्रश्न'], download: 'ऐप डाउनलोड करें',
     heroEyebrow: 'व्यवसाय को आसान बनाने वाली बिलिंग', heroTitle: <>हर बिल बनाएँ<br/><em>साफ़ और आसान।</em></>, heroText: 'दुकान, रिटेल, थोक और सेवा व्यवसाय के लिए इनवॉइस बनाएँ, ग्राहक की बकाया राशि देखें और रोज़ की आय-व्यय दर्ज करें—एक ऐसे Android ऐप में जो ऑफ़लाइन भी काम करता है।', explore: 'ऐप की सुविधाएँ देखें', heroNotes: ['ऑफ़लाइन बिलिंग', 'ग्राहक बकाया', 'बिल पर UPI QR'],
-    strip: ['रोज़मर्रा के काम के लिए', 'इनवॉइस', 'ग्राहक', 'आय', 'खर्च', 'इन्वेंटरी'], featureEyebrow: 'एक ऐप, ज़रूरी सुविधाएँ', featureTitle: <>विवरणों के पीछे कम समय।<br/><em>व्यवसाय के लिए ज़्यादा समय।</em></>, featureIntro: 'रोज़ के काम से शुरुआत करें। OneBill आपकी किन चीज़ों को संभालने में मदद करता है, जानने के लिए सुविधा चुनें।', featureLink: 'काम करने का तरीका देखें',
+    strip: ['रोज़मर्रा के काम के लिए', 'इनवॉइस', 'ग्राहक', 'आय', 'खर्च', 'इन्वेंटरी'], featureEyebrow: 'एक ऐप, ज़रूरी सुविधाएँ', featureTitle: <>विवरणों के पीछे कम समय।<br/><em>व्यवसाय के लिए ज़्यादा समय।</em></>, featureIntro: 'रोज़ के काम से शुरुआत करें। EkBill आपकी किन चीज़ों को संभालने में मदद करता है, जानने के लिए सुविधा चुनें।', featureLink: 'काम करने का तरीका देखें',
     features: [
       ['आसान और स्पष्ट इनवॉइस', 'आइटम, छूट, ब्याज और भुगतान तिथि के साथ इनवॉइस बनाएँ।', 'ग्राहक और व्यवसाय का विवरण जोड़ें, फिर इनवॉइस PDF देखें, प्रिंट करें या साझा करें। व्यवसाय के भुगतान विवरण से UPI QR जोड़ा जा सकता है।'],
       ['एक नज़र में ग्राहक खाता', 'हर ग्राहक का बिल, भुगतान और बाकी बकाया देखें।', 'इनवॉइस और भुगतान इतिहास देखने के लिए ग्राहक खोलें। भुगतान दर्ज करने पर बाकी राशि अपडेट होती है।'],
       ['आय और खर्च', 'ग्राहक भुगतान, अन्य आय और रोज़ के खर्च एक साथ रखें।', 'आय में ग्राहक भुगतान और मालिक द्वारा दर्ज की गई आय शामिल हो सकती है। खर्च अलग अनुभाग में जोड़े और देखे जा सकते हैं।'],
       ['ऑफ़लाइन काम करें', 'आपका व्यवसाय डेटा डिवाइस पर रहता है, इसलिए मुख्य बिलिंग सुविधाएँ बिना इंटरनेट चलती हैं।', 'ऐप डिवाइस पर Drift और SQLite का उपयोग करता है। Supabase कॉन्फ़िगर होने पर क्लाउड साइन-इन और सिंक उपलब्ध हैं।'],
-      ['अपनी भाषा में इस्तेमाल करें', 'ऐप में अंग्रेज़ी, हिन्दी या తెలుగు चुनें।', 'OneBill में तीनों भाषाओं के लिए स्थानीयकृत इंटरफ़ेस और फ़ॉन्ट हैं।'],
+      ['अपनी भाषा में इस्तेमाल करें', 'ऐप में अंग्रेज़ी, हिन्दी या తెలుగు चुनें।', 'EkBill में तीनों भाषाओं के लिए स्थानीयकृत इंटरफ़ेस और फ़ॉन्ट हैं।'],
       ['काम के अन्य टूल', 'बिलिंग के साथ इन्वेंटरी, सप्लायर, रिपोर्ट और गतिविधि संभालें।', 'ऐप में इनवॉइस रिमाइंडर, रीसायकल बिन, ऐप लॉक और वैकल्पिक बायोमेट्रिक अनलॉक भी हैं।'],
     ],
     flowEyebrow: 'रोज़ का आसान तरीका', flowTitle: <>ग्राहक से लेकर<br/><em>भुगतान तक।</em></>, flowText: 'पूरा काम एक ही जगह रखें: बिल बनाएँ, साझा करें और भुगतान मिलने पर दर्ज करें।', steps: [['ग्राहक जोड़ें', 'संपर्क जानकारी और बकाया साथ रखें।'], ['बिल बनाएँ और साझा करें', 'स्पष्ट कुल राशि वाला PDF देखें या साझा करें।'], ['भुगतान दर्ज करें', 'ग्राहक खाते में बची राशि देखें।']], phoneSearch: 'ग्राहक खोजें', phoneCustomers: 'ग्राहक', phoneCaption: 'ग्राहक सूची · ऐप का नमूना', tabs: ['डैशबोर्ड', 'ग्राहक', 'आय', 'खर्च'],
     invoiceEyebrow: 'ग्राहक के लिए स्पष्ट बिल', invoiceTitle: <>हर राशि,<br/><em>साफ़-साफ़।</em></>, invoiceIntro: 'अच्छा इनवॉइस तुरंत बताता है कि क्या दिया गया, उसकी कीमत क्या है और कितना भुगतान बाकी है।', invoicePoints: ['आइटम का विवरण', 'छूट और ब्याज', 'बाकी राशि', 'UPI भुगतान विवरण'], showDetails: 'इनवॉइस विवरण देखें', hideDetails: 'विवरण छिपाएँ', invoiceExplain: 'यह नमूना आपके ऐप स्क्रीनशॉट के इनवॉइस लेआउट पर आधारित है। दुकान, ग्राहक, आइटम और भुगतान की जानकारी दिए गए उदाहरण से ली गई है।', quality: 'अच्छी किराना सामग्री', billTo: 'ग्राहक', note: 'नोट:', thankYou: 'धन्यवाद', date: 'तारीख', dueDate: 'देय तिथि', unpaid: 'बकाया', item: 'आइटम', qty: 'मात्रा', unitPrice: 'प्रति इकाई मूल्य', amount: 'राशि', subtotal: 'उप-योग', discount: 'छूट', interest: 'ब्याज', total: 'कुल', balance: 'बाकी राशि', payUpi: 'UPI से भुगतान करें', scan: 'किसी भी UPI ऐप से स्कैन करें', account: 'खाताधारक',
     customerEyebrow: 'ग्राहक खाता', customerTitle: <>जानें किसका खाता<br/><em>साफ़ है, किसका बाकी।</em></>, customerIntro: 'ग्राहक सूची में बकाया राशि आसानी से देखें। बिल और भुगतान इतिहास देखने के लिए ग्राहक खोलें।', customerLink: 'रोज़ का तरीका देखें', customerList: 'ग्राहक', customerSubtitle: 'आपकी ग्राहक सूची', clear: 'बाकी नहीं',
-    careEyebrow: 'हम मदद के लिए हैं', careTitle: <><em>OneBill से</em> बात करें।</>, careText: 'ऐप के बारे में सवाल, सुझाव या कोई समस्या है? हमारी ग्राहक सहायता टीम को संदेश भेजें। आपके ईमेल ऐप में सहायता पते के साथ तैयार ईमेल खुलेगा।', careNote: 'ईमेल भेजने के लिए आपके ईमेल ऐप में पुष्टि करनी होगी। आपकी पुष्टि के बिना कुछ नहीं भेजा जाएगा।', name: 'आपका नाम', email: 'ईमेल पता', topic: 'हम किसमें मदद करें?', topics: ['ऐप से जुड़ा सवाल', 'बिलिंग या इनवॉइस समस्या', 'ग्राहक खाते की समस्या', 'सुझाव या प्रतिक्रिया', 'अन्य'], message: 'संदेश', namePlaceholder: 'नाम', emailPlaceholder: 'you@example.com', messagePlaceholder: 'बताएँ कि आपको किस चीज़ में मदद चाहिए…', continueEmail: 'ईमेल पर आगे बढ़ें', contactNotice: 'आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। OneBill सहायता से संपर्क करने के लिए संदेश देखें और भेजें पर टैप करें।',
-    faqEyebrow: 'जानने योग्य बातें', faqTitle: <><em>सवालों के जवाब।</em></>, faqIntro: 'Android पर OneBill इस्तेमाल करने की कुछ उपयोगी जानकारी।', faqs: [
-      ['क्या OneBill बिना इंटरनेट चलता है?', 'हाँ। बिलिंग डेटा SQLite के साथ डिवाइस पर रहता है, इसलिए मुख्य सुविधाएँ ऑफ़लाइन काम करती हैं। क्लाउड सिंक के लिए Supabase कॉन्फ़िगरेशन और इंटरनेट कनेक्शन ज़रूरी है।'],
+    careEyebrow: 'हम मदद के लिए हैं', careTitle: <><em>EkBill से</em> बात करें।</>, careText: 'ऐप के बारे में सवाल, सुझाव या कोई समस्या है? हमारी ग्राहक सहायता टीम को संदेश भेजें। आपके ईमेल ऐप में सहायता पते के साथ तैयार ईमेल खुलेगा।', careNote: 'ईमेल भेजने के लिए आपके ईमेल ऐप में पुष्टि करनी होगी। आपकी पुष्टि के बिना कुछ नहीं भेजा जाएगा।', name: 'आपका नाम', email: 'ईमेल पता', topic: 'हम किसमें मदद करें?', topics: ['ऐप से जुड़ा सवाल', 'बिलिंग या इनवॉइस समस्या', 'ग्राहक खाते की समस्या', 'सुझाव या प्रतिक्रिया', 'अन्य'], message: 'संदेश', namePlaceholder: 'नाम', emailPlaceholder: 'you@example.com', messagePlaceholder: 'बताएँ कि आपको किस चीज़ में मदद चाहिए…', continueEmail: 'ईमेल पर आगे बढ़ें', contactNotice: 'आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। EkBill सहायता से संपर्क करने के लिए संदेश देखें और भेजें पर टैप करें।',
+    faqEyebrow: 'जानने योग्य बातें', faqTitle: <><em>सवालों के जवाब।</em></>, faqIntro: 'Android पर EkBill इस्तेमाल करने की कुछ उपयोगी जानकारी।', faqs: [
+      ['क्या EkBill बिना इंटरनेट चलता है?', 'हाँ। बिलिंग डेटा SQLite के साथ डिवाइस पर रहता है, इसलिए मुख्य सुविधाएँ ऑफ़लाइन काम करती हैं। क्लाउड सिंक के लिए Supabase कॉन्फ़िगरेशन और इंटरनेट कनेक्शन ज़रूरी है।'],
       ['क्या मैं ग्राहक को इनवॉइस भेज सकता हूँ?', 'ऐप से इनवॉइस का PDF प्रीव्यू, एक्सपोर्ट और साझा किया जा सकता है। भुगतान विवरण सेट होने पर इनवॉइस में UPI QR भी दिख सकता है।'],
       ['कौन सी भाषाएँ उपलब्ध हैं?', 'अंग्रेज़ी, हिन्दी और तेलुगु।'],
       ['ऐप कैसे इंस्टॉल करूँ?', 'Android ऐप डाउनलोड करें पर टैप करें। डाउनलोड की गई फ़ाइल खोलें और Android के निर्देश पर इंस्टॉलेशन की पुष्टि करें।'],
     ],
-    ready: 'जब आप तैयार हों', readyTitle: <>अपनी बिलिंग को<br/><em>एक जगह रखें।</em></>, readyText: 'Android के लिए OneBill ऐप डाउनलोड करें और अपने डिवाइस पर इंस्टॉल करें।', installNote: 'Android पर डाउनलोड की गई फ़ाइल खोलें और इंस्टॉलेशन की पुष्टि करें।', waiting: 'Android APK · संस्करण 1.0.0', footer: 'रोज़मर्रा के व्यवसाय के लिए आसान बिलिंग और ग्राहक खाता टूल।', getApp: 'ऐप डाउनलोड करें',
+    ready: 'जब आप तैयार हों', readyTitle: <>अपनी बिलिंग को<br/><em>एक जगह रखें।</em></>, readyText: 'Android के लिए EkBill ऐप डाउनलोड करें और अपने डिवाइस पर इंस्टॉल करें।', installNote: 'Android पर डाउनलोड की गई फ़ाइल खोलें और इंस्टॉलेशन की पुष्टि करें।', waiting: 'Android APK · संस्करण 1.0.0', footer: 'रोज़मर्रा के व्यवसाय के लिए आसान बिलिंग और ग्राहक खाता टूल।', getApp: 'ऐप डाउनलोड करें',
   },
   te: {
-    nav: ['ఫీచర్లు', 'ఎలా పని చేస్తుంది', 'బిల్ నమూనా', 'కస్టమర్ సహాయం', 'ప్రశ్నలు'], download: 'యాప్ డౌన్‌లోడ్',
+    nav: ['ఫీచర్లు', 'ఎలా పని చేస్తుంది', 'బిల్ నమూనా', 'కస్టమర్ సహాయం', 'గోప్యతా విధానం', 'ప్రశ్నలు'], download: 'యాప్ డౌన్‌లోడ్',
     heroEyebrow: 'వ్యాపారాన్ని సులభం చేసే బిల్లింగ్', heroTitle: <>ప్రతి బిల్లును<br/><em>స్పష్టంగా, సులభంగా.</em></>, heroText: 'దుకాణాలు, రిటైల్, హోల్‌సేల్ మరియు సేవా వ్యాపారాల కోసం ఇన్‌వాయిస్‌లు సృష్టించండి, కస్టమర్ బకాయిలను చూడండి, రోజువారీ ఆదాయం మరియు ఖర్చులను నమోదు చేయండి—ఆఫ్‌లైన్‌లో కూడా పనిచేసే ఒక Android యాప్‌లో.', explore: 'యాప్‌లో ఏముందో చూడండి', heroNotes: ['ఆఫ్‌లైన్ బిల్లింగ్', 'కస్టమర్ బకాయిలు', 'బిల్లులపై UPI QR'],
-    strip: ['రోజువారీ పనుల కోసం', 'ఇన్‌వాయిస్‌లు', 'కస్టమర్లు', 'ఆదాయం', 'ఖర్చులు', 'ఇన్వెంటరీ'], featureEyebrow: 'ఒక యాప్, అవసరమైనవి', featureTitle: <>వివరాల కోసం తక్కువ సమయం.<br/><em>వ్యాపారం కోసం ఎక్కువ సమయం.</em></>, featureIntro: 'రోజువారీ పనితో ప్రారంభించండి. OneBill నిర్వహించడంలో సహాయపడే అంశాలను చూడటానికి ఎంచుకోండి.', featureLink: 'ఎలా పని చేస్తుందో చూడండి',
+    strip: ['రోజువారీ పనుల కోసం', 'ఇన్‌వాయిస్‌లు', 'కస్టమర్లు', 'ఆదాయం', 'ఖర్చులు', 'ఇన్వెంటరీ'], featureEyebrow: 'ఒక యాప్, అవసరమైనవి', featureTitle: <>వివరాల కోసం తక్కువ సమయం.<br/><em>వ్యాపారం కోసం ఎక్కువ సమయం.</em></>, featureIntro: 'రోజువారీ పనితో ప్రారంభించండి. EkBill నిర్వహించడంలో సహాయపడే అంశాలను చూడటానికి ఎంచుకోండి.', featureLink: 'ఎలా పని చేస్తుందో చూడండి',
     features: [
       ['సులభమైన ఇన్‌వాయిస్‌లు', 'వస్తువులు, డిస్కౌంట్, వడ్డీ, గడువు తేదీతో ఇన్‌వాయిస్‌లను సృష్టించండి.', 'కస్టమర్ మరియు వ్యాపార వివరాలను జోడించి, PDF ఇన్‌వాయిస్‌ను ప్రివ్యూ, ప్రింట్ లేదా షేర్ చేయండి. వ్యాపార చెల్లింపు వివరాలతో UPI QR జోడించవచ్చు.'],
       ['కస్టమర్ ఖాతా ఒక చూపులో', 'ప్రతి కస్టమర్‌కు బిల్ చేసిన మొత్తం, చెల్లించినది, ఇంకా బాకీ ఉన్నది చూడండి.', 'ఇన్‌వాయిస్‌లు, చెల్లింపు చరిత్ర కోసం కస్టమర్‌ను తెరవండి. చెల్లింపును నమోదు చేస్తే మిగిలిన బాకీ అప్‌డేట్ అవుతుంది.'],
       ['ఆదాయం & ఖర్చులు', 'కస్టమర్ చెల్లింపులు, ఇతర ఆదాయం, రోజువారీ ఖర్చులను ఒకచోట ఉంచండి.', 'ఆదాయంలో కస్టమర్ చెల్లింపులు మరియు యజమాని నమోదు చేసిన ఆదాయం ఉండవచ్చు. ఖర్చులను ప్రత్యేక విభాగంలో జోడించి చూడవచ్చు.'],
       ['ఆఫ్‌లైన్‌లో పని చేయండి', 'వ్యాపార రికార్డులు మీ పరికరంలోనే ఉంటాయి, కాబట్టి ముఖ్యమైన బిల్లింగ్ ఇంటర్నెట్ లేకుండానే పనిచేస్తుంది.', 'యాప్ పరికరంలో Drift మరియు SQLite ఉపయోగిస్తుంది. Supabase సెటప్ ఉన్నప్పుడు క్లౌడ్ సైన్-ఇన్, సింక్ అందుబాటులో ఉంటాయి.'],
-      ['మీ భాషలో వాడండి', 'యాప్‌లో English, हिन्दी లేదా తెలుగు ఎంచుకోండి.', 'OneBill ఈ మూడు భాషలకు స్థానికీకరించిన ఇంటర్‌ఫేస్, ఫాంట్‌లను కలిగి ఉంది.'],
+      ['మీ భాషలో వాడండి', 'యాప్‌లో English, हिन्दी లేదా తెలుగు ఎంచుకోండి.', 'EkBill ఈ మూడు భాషలకు స్థానికీకరించిన ఇంటర్‌ఫేస్, ఫాంట్‌లను కలిగి ఉంది.'],
       ['ఉపయోగకరమైన వ్యాపార సాధనాలు', 'బిల్లింగ్‌తో పాటు ఇన్వెంటరీ, సరఫరాదారులు, రిపోర్టులు, కార్యకలాపాలను నిర్వహించండి.', 'యాప్‌లో ఇన్‌వాయిస్ రిమైండర్‌లు, రీసైకిల్ బిన్, యాప్ లాక్, ఐచ్ఛిక బయోమెట్రిక్ అన్‌లాక్ కూడా ఉన్నాయి.'],
     ],
     flowEyebrow: 'సులభమైన రోజువారీ విధానం', flowTitle: <>కస్టమర్ నుంచి<br/><em>చెల్లింపు వరకు.</em></>, flowText: 'పూర్తి ప్రక్రియను దగ్గరగా ఉంచండి: బిల్ తయారు చేసి, షేర్ చేసి, చెల్లింపు వచ్చినప్పుడు నమోదు చేయండి.', steps: [['కస్టమర్‌ను జోడించండి', 'సంప్రదింపు వివరాలు, బకాయిలను కలిపి ఉంచండి.'], ['బిల్ తయారు చేసి షేర్ చేయండి', 'స్పష్టమైన మొత్తాలతో PDF ఇన్‌వాయిస్‌ను ప్రివ్యూ లేదా షేర్ చేయండి.'], ['చెల్లింపును నమోదు చేయండి', 'కస్టమర్ ఖాతాలో మిగిలిన మొత్తాన్ని చూడండి.']], phoneSearch: 'కస్టమర్లను వెతకండి', phoneCustomers: 'కస్టమర్లు', phoneCaption: 'కస్టమర్ జాబితా · యాప్ నమూనా', tabs: ['డాష్‌బోర్డ్', 'కస్టమర్లు', 'ఆదాయం', 'ఖర్చులు'],
     invoiceEyebrow: 'కస్టమర్‌కు అర్థమయ్యే బిల్', invoiceTitle: <>ప్రతి మొత్తం,<br/><em>స్పష్టంగా.</em></>, invoiceIntro: 'మంచి ఇన్‌వాయిస్‌లో ఏమి ఇచ్చారు, దాని ధర ఎంత, ఇంకా ఎంత చెల్లించాలో వెంటనే తెలుస్తుంది.', invoicePoints: ['వస్తువుల వివరాలు', 'డిస్కౌంట్ & వడ్డీ', 'బాకీ మొత్తం', 'UPI చెల్లింపు వివరాలు'], showDetails: 'ఇన్‌వాయిస్ వివరాలు చూడండి', hideDetails: 'వివరాలు దాచండి', invoiceExplain: 'ఈ నమూనా మీ యాప్ స్క్రీన్‌షాట్‌లోని ఇన్‌వాయిస్ రూపకల్పన ఆధారంగా ఉంది. దుకాణం, కస్టమర్, వస్తువులు, చెల్లింపు వివరాలు అందించిన నమూనా నుంచి తీసుకున్నవి.', quality: 'నాణ్యమైన కిరాణా సరుకులు', billTo: 'వీరికి బిల్', note: 'గమనిక:', thankYou: 'ధన్యవాదాలు', date: 'తేదీ', dueDate: 'గడువు తేదీ', unpaid: 'చెల్లించలేదు', item: 'వస్తువు', qty: 'పరిమాణం', unitPrice: 'యూనిట్ ధర', amount: 'మొత్తం', subtotal: 'ఉపమొత్తం', discount: 'డిస్కౌంట్', interest: 'వడ్డీ', total: 'మొత్తం', balance: 'చెల్లించాల్సిన బాకీ', payUpi: 'UPI ద్వారా చెల్లించండి', scan: 'ఏదైనా UPI యాప్‌తో స్కాన్ చేయండి', account: 'ఖాతాదారు',
     customerEyebrow: 'కస్టమర్ ఖాతా', customerTitle: <>ఎవరి ఖాతా క్లియర్,<br/><em>ఎవరిది బాకీ తెలుసుకోండి.</em></>, customerIntro: 'కస్టమర్ జాబితాలో బకాయిలను సులభంగా గుర్తించండి. బిల్లులు, చెల్లింపు చరిత్రను చూడటానికి కస్టమర్‌ను తెరవండి.', customerLink: 'రోజువారీ విధానం చూడండి', customerList: 'కస్టమర్లు', customerSubtitle: 'మీ కస్టమర్ జాబితా', clear: 'బాకీ లేదు',
-    careEyebrow: 'సహాయం కోసం మేమున్నాం', careTitle: <><em>OneBill‌తో</em> మాట్లాడండి.</>, careText: 'యాప్ గురించి ప్రశ్నలు, సూచనలు లేదా సమస్య ఉందా? మా కస్టమర్ సహాయ బృందానికి సందేశం పంపండి. మా ఇమెయిల్ చిరునామాకు సిద్ధంగా ఉన్న మెయిల్ మీ ఇమెయిల్ యాప్‌లో తెరుచుకుంటుంది.', careNote: 'మెయిల్ పంపడానికి మీ ఇమెయిల్ యాప్‌లో నిర్ధారించాలి. మీ అనుమతి లేకుండా ఏదీ పంపబడదు.', name: 'మీ పేరు', email: 'ఇమెయిల్ చిరునామా', topic: 'మేము ఎలా సహాయం చేయగలం?', topics: ['యాప్ గురించి ప్రశ్న', 'బిల్లింగ్ లేదా ఇన్‌వాయిస్ సమస్య', 'కస్టమర్ ఖాతా సమస్య', 'సూచన లేదా అభిప్రాయం', 'ఇతర'], message: 'సందేశం', namePlaceholder: 'పేరు', emailPlaceholder: 'you@example.com', messagePlaceholder: 'మీకు ఏ సహాయం కావాలో వివరించండి…', continueEmail: 'ఇమెయిల్‌కు కొనసాగండి', contactNotice: 'మీ ఇమెయిల్ యాప్ సిద్ధంగా ఉన్న సందేశంతో తెరుచుకుంటుంది. OneBill సహాయానికి పంపడానికి సందేశాన్ని చూసి Send నొక్కండి.',
-    faqEyebrow: 'తెలుసుకోవాల్సినవి', faqTitle: <><em>ప్రశ్నలకు సమాధానాలు.</em></>, faqIntro: 'Androidలో OneBill వాడకానికి కొన్ని ఉపయోగకరమైన వివరాలు.', faqs: [
-      ['OneBill ఇంటర్నెట్ లేకుండా పనిచేస్తుందా?', 'అవును. బిల్లింగ్ డేటా SQLiteతో పరికరంలోనే ఉంటుంది, కాబట్టి ముఖ్యమైన పనులు ఆఫ్‌లైన్‌లో పనిచేస్తాయి. క్లౌడ్ సింక్‌కు Supabase సెటప్, ఇంటర్నెట్ అవసరం.'],
+    careEyebrow: 'సహాయం కోసం మేమున్నాం', careTitle: <><em>EkBill‌తో</em> మాట్లాడండి.</>, careText: 'యాప్ గురించి ప్రశ్నలు, సూచనలు లేదా సమస్య ఉందా? మా కస్టమర్ సహాయ బృందానికి సందేశం పంపండి. మా ఇమెయిల్ చిరునామాకు సిద్ధంగా ఉన్న మెయిల్ మీ ఇమెయిల్ యాప్‌లో తెరుచుకుంటుంది.', careNote: 'మెయిల్ పంపడానికి మీ ఇమెయిల్ యాప్‌లో నిర్ధారించాలి. మీ అనుమతి లేకుండా ఏదీ పంపబడదు.', name: 'మీ పేరు', email: 'ఇమెయిల్ చిరునామా', topic: 'మేము ఎలా సహాయం చేయగలం?', topics: ['యాప్ గురించి ప్రశ్న', 'బిల్లింగ్ లేదా ఇన్‌వాయిస్ సమస్య', 'కస్టమర్ ఖాతా సమస్య', 'సూచన లేదా అభిప్రాయం', 'ఇతర'], message: 'సందేశం', namePlaceholder: 'పేరు', emailPlaceholder: 'you@example.com', messagePlaceholder: 'మీకు ఏ సహాయం కావాలో వివరించండి…', continueEmail: 'ఇమెయిల్‌కు కొనసాగండి', contactNotice: 'మీ ఇమెయిల్ యాప్ సిద్ధంగా ఉన్న సందేశంతో తెరుచుకుంటుంది. EkBill సహాయానికి పంపడానికి సందేశాన్ని చూసి Send నొక్కండి.',
+    faqEyebrow: 'తెలుసుకోవాల్సినవి', faqTitle: <><em>ప్రశ్నలకు సమాధానాలు.</em></>, faqIntro: 'Androidలో EkBill వాడకానికి కొన్ని ఉపయోగకరమైన వివరాలు.', faqs: [
+      ['EkBill ఇంటర్నెట్ లేకుండా పనిచేస్తుందా?', 'అవును. బిల్లింగ్ డేటా SQLiteతో పరికరంలోనే ఉంటుంది, కాబట్టి ముఖ్యమైన పనులు ఆఫ్‌లైన్‌లో పనిచేస్తాయి. క్లౌడ్ సింక్‌కు Supabase సెటప్, ఇంటర్నెట్ అవసరం.'],
       ['కస్టమర్‌కు ఇన్‌వాయిస్ షేర్ చేయవచ్చా?', 'యాప్ నుంచి ఇన్‌వాయిస్‌ను ప్రివ్యూ, PDFగా ఎగుమతి చేసి షేర్ చేయవచ్చు. చెల్లింపు వివరాలు సెటప్ చేసినప్పుడు UPI QR కూడా చూపవచ్చు.'],
       ['ఏ భాషలు అందుబాటులో ఉన్నాయి?', 'English, Hindi మరియు Telugu.'],
       ['యాప్‌ను ఎలా ఇన్‌స్టాల్ చేయాలి?', 'యాప్ డౌన్‌లోడ్ నొక్కండి. డౌన్‌లోడ్ చేసిన ఫైల్‌ను Androidలో తెరిచి, సూచించినప్పుడు ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.'],
     ],
-    ready: 'మీరు సిద్ధమైనప్పుడు', readyTitle: <>మీ బిల్లింగ్‌ను<br/><em>ఒకచోట ఉంచండి.</em></>, readyText: 'Android కోసం OneBill యాప్‌ను డౌన్‌లోడ్ చేసి మీ పరికరంలో ఇన్‌స్టాల్ చేయండి.', installNote: 'Androidలో డౌన్‌లోడ్ చేసిన ఫైల్‌ను తెరిచి ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.', waiting: 'Android APK · వెర్షన్ 1.0.0', footer: 'రోజువారీ వ్యాపారం కోసం సులభమైన బిల్లింగ్ మరియు కస్టమర్ ఖాతా సాధనాలు.', getApp: 'యాప్ పొందండి',
+    ready: 'మీరు సిద్ధమైనప్పుడు', readyTitle: <>మీ బిల్లింగ్‌ను<br/><em>ఒకచోట ఉంచండి.</em></>, readyText: 'Android కోసం EkBill యాప్‌ను డౌన్‌లోడ్ చేసి మీ పరికరంలో ఇన్‌స్టాల్ చేయండి.', installNote: 'Androidలో డౌన్‌లోడ్ చేసిన ఫైల్‌ను తెరిచి ఇన్‌స్టాలేషన్‌ను నిర్ధారించండి.', waiting: 'Android APK · వెర్షన్ 1.0.0', footer: 'రోజువారీ వ్యాపారం కోసం సులభమైన బిల్లింగ్ మరియు కస్టమర్ ఖాతా సాధనాలు.', getApp: 'యాప్ పొందండి',
   },
 };
 const customers = [
@@ -171,7 +171,7 @@ const customers = [
   ['A', 'Ananya Pandey', '8653256899', '₹2,580'], ['K', 'Khaja Hussain', '9080705060', ''],
   ['R', 'Ramesh kumar', '9876543210', '₹1,500'], ['S', 'Suraj', '9638692558', ''],
 ];
-function DownloadLink({ label, className = 'button button-primary' }) { return <a className={className} href={apkFile} download="OneBill.apk" onClick={() => trackDownloadClick(label, apkFile)}><span>↓</span> {label}</a>; }
+function DownloadLink({ label, className = 'button button-primary' }) { return <a className={className} href={apkFile} download="EkBill.apk" onClick={() => trackDownloadClick(label, apkFile)}><span>↓</span> {label}</a>; }
 
 function WebsiteLanguageControl({ lang, onChange }) {
   const [open, setOpen] = useState(false);
@@ -189,9 +189,9 @@ function WebsiteLanguageControl({ lang, onChange }) {
 }
 
 const deleteContent = {
-  en: { title: 'Delete your OneBill account', eyebrow: 'ACCOUNT & DATA DELETION', heading: <>Delete your <em>OneBill account.</em></>, intro: 'Use this page if you no longer have the app installed. For your protection, OneBill verifies that you control the account before deletion can be requested.', deletedTitle: 'What will be deleted', deleted1: 'When deletion is confirmed by the backend, OneBill permanently removes the verified account login and its associated cloud data: businesses and workspaces, customers and contacts, invoices and line items, payments, income and expense records, receipts, and sync records.', deleted2: 'Deletion is permanent and cannot be undone. The current deletion implementation does not retain these cloud records. Data that exists only on a device is not reachable from this website; remove the app or its local data on each device separately.', deleted3: 'Before publishing a different legal-retention statement, ensure any legally required retention process is implemented separately and described in the privacy policy.', howTitle: 'How it works', step1: 'Request a one-time secure verification link using your OneBill email address.', step2: 'Open the link to verify ownership of your own account.', step3: <>Review the warning, type <code>DELETE</code>, and confirm. The backend processes deletion in that confirmed request and this page only reports success after it receives the backend confirmation.</>, processing: <><strong>Processing time:</strong> after account verification and confirmation, the current backend processes the deletion synchronously. Keep this page open until it reports the result. If it reports an error, deletion is not confirmed.</>, requestTitle: 'Secure deletion request', loading: 'Checking secure verification status…', config: 'The secure online request form is not configured yet. Please use the in-app deletion option or contact OneBill support.', sessionError: 'We could not verify your verification session. Request a new secure verification link and try again.', verified: 'Your account ownership has been verified. Review the deletion warning before continuing.', ready: 'Enter the email address used for OneBill. We will send a one-time secure verification link.', sending: 'Sending your secure verification link…', verifyFailed: 'We could not start verification. Check the email address and try again, or contact support.', linkSent: 'If this email belongs to an existing OneBill account, a one-time secure verification link has been sent. Open it on this device to continue. No deletion has been requested or completed yet.', deleting: 'Deleting the verified account and its associated cloud data… Do not close this page.', deleteFailed: 'Deletion was not confirmed. Your account may still be available; do not submit again until you contact support or sign in to check.', success: 'Deletion is confirmed. The verified OneBill account and associated cloud data were permanently deleted. Data stored only on other devices is not remotely accessible and must be removed from those devices separately.', emailLabel: 'Email used for your OneBill account', emailPlaceholder: 'you@example.com', wait: 'Please wait…', resend: 'Send a new secure verification link', send: 'Send secure verification link', verifiedAccount: 'Verified account:', signedIn: 'signed-in OneBill account', confirmLabel: 'Type DELETE to enable account deletion', understand: 'I understand this permanently deletes the verified OneBill account and the cloud data described above.', cancel: 'Cancel', cancelled: 'Deletion cancelled. Nothing was deleted.', deletingButton: 'Deleting…', deleteButton: 'Delete verified account', help: 'Need help with an account deletion request? Contact', back: 'Back to website', footer: 'Account deletion and privacy support.' },
-  hi: { title: 'OneBill खाता हटाएं', eyebrow: 'खाता और डेटा हटाना', heading: <>अपना <em>OneBill खाता हटाएं।</em></>, intro: 'अगर आपके फ़ोन में ऐप इंस्टॉल नहीं है तो इस पेज का उपयोग करें। आपकी सुरक्षा के लिए अनुरोध से पहले OneBill आपके खाते का स्वामित्व सत्यापित करता है।', deletedTitle: 'क्या हटाया जाएगा', deleted1: 'बैकएंड पुष्टि के बाद OneBill सत्यापित खाते का लॉगिन और उससे जुड़ा क्लाउड डेटा स्थायी रूप से हटाता है: व्यवसाय, ग्राहक, इनवॉइस, आइटम, भुगतान, आय-व्यय, रसीदें और सिंक रिकॉर्ड।', deleted2: 'हटाना स्थायी है और इसे वापस नहीं किया जा सकता। इस प्रक्रिया में ये क्लाउड रिकॉर्ड सुरक्षित नहीं रखे जाते। केवल डिवाइस पर मौजूद डेटा इस वेबसाइट से नहीं हटाया जा सकता; हर डिवाइस से ऐप या उसका स्थानीय डेटा अलग से हटाएं।', deleted3: 'किसी अलग कानूनी प्रतिधारण नीति को प्रकाशित करने से पहले सुनिश्चित करें कि वह प्रक्रिया लागू है और गोपनीयता नीति में लिखी गई है।', howTitle: 'यह कैसे काम करता है', step1: 'अपने OneBill ईमेल पते से एक बार उपयोग होने वाला सुरक्षित सत्यापन लिंक मांगें।', step2: 'अपने खाते का सत्यापित सत्र शुरू करने के लिए लिंक खोलें।', step3: <>चेतावनी पढ़ें, <code>DELETE</code> लिखें और पुष्टि करें। यह पेज तभी सफलता दिखाता है जब बैकएंड पुष्टि करता है।</>, processing: <><strong>प्रक्रिया का समय:</strong> सत्यापन और पुष्टि के बाद मौजूदा बैकएंड हटाने की प्रक्रिया उसी अनुरोध में करता है। परिणाम आने तक पेज खुला रखें। त्रुटि आने पर हटाना पुष्टि नहीं हुआ है।</>, requestTitle: 'सुरक्षित हटाने का अनुरोध', loading: 'सुरक्षित साइन-इन स्थिति जांची जा रही है…', config: 'सुरक्षित ऑनलाइन अनुरोध फ़ॉर्म अभी कॉन्फ़िगर नहीं है। ऐप में हटाने का विकल्प इस्तेमाल करें या OneBill सहायता से संपर्क करें।', sessionError: 'सत्यापन सत्र सत्यापित नहीं हो सका। नया सुरक्षित सत्यापन लिंक मांगकर फिर कोशिश करें।', verified: 'आपके खाते का स्वामित्व सत्यापित है। आगे बढ़ने से पहले हटाने की चेतावनी पढ़ें।', ready: 'OneBill खाते का ईमेल पता डालें। हम एक बार उपयोग होने वाला सुरक्षित सत्यापन लिंक भेजेंगे।', sending: 'सुरक्षित सत्यापन लिंक भेजा जा रहा है…', verifyFailed: 'सत्यापन शुरू नहीं हो सका। ईमेल पता जांचें और फिर कोशिश करें या सहायता से संपर्क करें।', linkSent: 'अगर यह ईमेल किसी मौजूदा OneBill खाते का है, तो सुरक्षित सत्यापन लिंक भेज दिया गया है। आगे बढ़ने के लिए इसे इसी डिवाइस पर खोलें। अभी कोई हटाने का अनुरोध या पुष्टि नहीं हुई है।', deleting: 'सत्यापित खाता और उससे जुड़ा क्लाउड डेटा हटाया जा रहा है… यह पेज बंद न करें।', deleteFailed: 'हटाने की पुष्टि नहीं हुई। आपका खाता अभी उपलब्ध हो सकता है; सहायता से संपर्क या दोबारा साइन-इन करने से पहले फिर सबमिट न करें।', success: 'हटाने की पुष्टि हो गई। सत्यापित OneBill खाता और उससे जुड़ा क्लाउड डेटा स्थायी रूप से हटा दिया गया। केवल दूसरे डिवाइस पर मौजूद डेटा इस वेबसाइट से नहीं हटाया जा सकता।', emailLabel: 'OneBill खाते का ईमेल', emailPlaceholder: 'you@example.com', wait: 'कृपया प्रतीक्षा करें…', resend: 'नया सुरक्षित लिंक भेजें', send: 'सुरक्षित सत्यापन लिंक भेजें', verifiedAccount: 'सत्यापित खाता:', signedIn: 'साइन-इन OneBill खाता', confirmLabel: 'खाता हटाने के लिए DELETE लिखें', understand: 'मैं समझता/समझती हूँ कि इससे सत्यापित OneBill खाता और ऊपर बताया गया क्लाउड डेटा स्थायी रूप से हट जाएगा।', cancel: 'रद्द करें', cancelled: 'हटाना रद्द किया गया। कुछ भी नहीं हटाया गया।', deletingButton: 'हटाया जा रहा है…', deleteButton: 'सत्यापित खाता हटाएं', help: 'खाता हटाने में सहायता चाहिए? संपर्क करें', back: 'वेबसाइट पर वापस जाएं', footer: 'खाता हटाने और गोपनीयता सहायता।' },
-  te: { title: 'OneBill ఖాతాను తొలగించండి', eyebrow: 'ఖాతా మరియు డేటా తొలగింపు', heading: <>మీ <em>OneBill ఖాతాను తొలగించండి.</em></>, intro: 'యాప్ ఇన్‌స్టాల్ చేయకపోతే ఈ పేజీని ఉపయోగించండి. మీ భద్రత కోసం తొలగింపు అభ్యర్థనకు ముందు OneBill ఖాతా యాజమాన్యాన్ని ధృవీకరిస్తుంది.', deletedTitle: 'తొలగించబడే డేటా', deleted1: 'బ్యాకెండ్ నిర్ధారించిన తర్వాత OneBill ధృవీకరించిన ఖాతా లాగిన్ మరియు దానికి సంబంధించిన క్లౌడ్ డేటాను శాశ్వతంగా తొలగిస్తుంది: వ్యాపారాలు, కస్టమర్లు, ఇన్‌వాయిస్‌లు, చెల్లింపులు, ఆదాయం-ఖర్చులు, రసీదులు మరియు సింక్ రికార్డులు.', deleted2: 'తొలగింపు శాశ్వతం, తిరిగి మార్చలేరు. ఈ క్లౌడ్ రికార్డులు ప్రస్తుత ప్రక్రియలో నిల్వ చేయబడవు. పరికరంలో మాత్రమే ఉన్న డేటాను ఈ వెబ్‌సైట్ తొలగించలదు; ప్రతి పరికరంలోని యాప్ లేదా స్థానిక డేటాను విడిగా తొలగించండి.', deleted3: 'వేరే చట్టపరమైన నిల్వ విధానాన్ని ప్రచురించే ముందు అది అమలులో ఉందని, గోప్యతా విధానంలో వివరించబడిందని నిర్ధారించండి.', howTitle: 'ఇది ఎలా పనిచేస్తుంది', step1: 'మీ OneBill ఇమెయిల్‌తో ఒకసారి ఉపయోగించే సురక్షిత ధృవీకరణ లింక్‌ను అభ్యర్థించండి.', step2: 'మీ ఖాతా కోసం ధృవీకరించిన సెషన్‌ను ప్రారంభించడానికి లింక్‌ను తెరవండి.', step3: <>హెచ్చరికను చదివి <code>DELETE</code> అని టైప్ చేసి నిర్ధారించండి. బ్యాకెండ్ నిర్ధారించిన తర్వాత మాత్రమే ఈ పేజీ విజయాన్ని చూపుతుంది.</>, processing: <><strong>ప్రాసెసింగ్ సమయం:</strong> ఖాతా ధృవీకరణ మరియు నిర్ధారణ తర్వాత ప్రస్తుత బ్యాకెండ్ అదే అభ్యర్థనలో తొలగింపును పూర్తి చేస్తుంది. ఫలితం వచ్చే వరకు పేజీని మూసివేయకండి. లోపం వస్తే తొలగింపు నిర్ధారించబడలేదు.</>, requestTitle: 'సురక్షిత తొలగింపు అభ్యర్థన', loading: 'సురక్షిత సైన్-ఇన్ స్థితిని తనిఖీ చేస్తోంది…', config: 'సురక్షిత ఆన్‌లైన్ అభ్యర్థన ఫారమ్ ఇంకా కాన్ఫిగర్ కాలేదు. యాప్‌లోని తొలగింపు ఎంపికను ఉపయోగించండి లేదా OneBill సహాయాన్ని సంప్రదించండి.', sessionError: 'ధృవీకరణ సెషన్‌ను ధృవీకరించలేకపోయాం. కొత్త సురక్షిత ధృవీకరణ లింక్‌ను అభ్యర్థించి మళ్లీ ప్రయత్నించండి.', verified: 'మీ ఖాతా యాజమాన్యం ధృవీకరించబడింది. కొనసాగించే ముందు హెచ్చరికను చదవండి.', ready: 'OneBill ఖాతాతో ఉపయోగించిన ఇమెయిల్‌ను నమోదు చేయండి. మేము ఒకసారి ఉపయోగించే సురక్షిత ధృవీకరణ లింక్ పంపుతాము.', sending: 'సురక్షిత ధృవీకరణ లింక్ పంపుతోంది…', verifyFailed: 'ధృవీకరణ ప్రారంభించలేకపోయాం. ఇమెయిల్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి లేదా సహాయాన్ని సంప్రదించండి.', linkSent: 'ఈ ఇమెయిల్ ఇప్పటికే ఉన్న OneBill ఖాతాకు చెందినదైతే, సురక్షిత ధృవీకరణ లింక్ పంపబడింది. కొనసాగడానికి అదే పరికరంలో లింక్‌ను తెరవండి. ఇంకా తొలగింపు అభ్యర్థన లేదా నిర్ధారణ జరగలేదు.', deleting: 'ధృవీకరించిన ఖాతా మరియు దాని క్లౌడ్ డేటాను తొలగిస్తోంది… ఈ పేజీని మూసివేయకండి.', deleteFailed: 'తొలగింపు నిర్ధారించబడలేదు. మీ ఖాతా ఇంకా అందుబాటులో ఉండవచ్చు; సహాయాన్ని సంప్రదించే లేదా మళ్లీ సైన్-ఇన్ చేసే వరకు తిరిగి సమర్పించవద్దు.', success: 'తొలగింపు నిర్ధారించబడింది. ధృవీకరించిన OneBill ఖాతా మరియు దాని క్లౌడ్ డేటా శాశ్వతంగా తొలగించబడ్డాయి. ఇతర పరికరాల్లో మాత్రమే ఉన్న డేటాను ఈ వెబ్‌సైట్ తొలగించలదు.', emailLabel: 'OneBill ఖాతా ఇమెయిల్', emailPlaceholder: 'you@example.com', wait: 'దయచేసి వేచి ఉండండి…', resend: 'కొత్త సురక్షిత లింక్ పంపండి', send: 'సురక్షిత ధృవీకరణ లింక్ పంపండి', verifiedAccount: 'ధృవీకరించిన ఖాతా:', signedIn: 'సైన్-ఇన్ చేసిన OneBill ఖాతా', confirmLabel: 'ఖాతా తొలగింపును ప్రారంభించడానికి DELETE టైప్ చేయండి', understand: 'ఇది ధృవీకరించిన OneBill ఖాతా మరియు పైన తెలిపిన క్లౌడ్ డేటాను శాశ్వతంగా తొలగిస్తుందని అర్థం చేసుకున్నాను.', cancel: 'రద్దు', cancelled: 'తొలగింపు రద్దు చేయబడింది. ఏదీ తొలగించలేదు.', deletingButton: 'తొలగిస్తోంది…', deleteButton: 'ధృవీకరించిన ఖాతాను తొలగించండి', help: 'ఖాతా తొలగింపులో సహాయం కావాలా? సంప్రదించండి', back: 'వెబ్‌సైట్‌కు తిరిగి', footer: 'ఖాతా తొలగింపు మరియు గోప్యతా సహాయం.' },
+  en: { title: 'Delete your EkBill account', eyebrow: 'ACCOUNT & DATA DELETION', heading: <>Delete your <em>EkBill account.</em></>, intro: 'Use this page if you no longer have the app installed. For your protection, EkBill verifies that you control the account before deletion can be requested.', deletedTitle: 'What will be deleted', deleted1: 'When deletion is confirmed by the backend, EkBill permanently removes the verified account login and its associated cloud data: businesses and workspaces, customers and contacts, invoices and line items, payments, income and expense records, receipts, and sync records.', deleted2: 'Deletion is permanent and cannot be undone. The current deletion implementation does not retain these cloud records. Data that exists only on a device is not reachable from this website; remove the app or its local data on each device separately.', deleted3: 'Before publishing a different legal-retention statement, ensure any legally required retention process is implemented separately and described in the privacy policy.', howTitle: 'How it works', step1: 'Request a one-time secure verification link using your EkBill email address.', step2: 'Open the link to verify ownership of your own account.', step3: <>Review the warning, type <code>DELETE</code>, and confirm. The backend processes deletion in that confirmed request and this page only reports success after it receives the backend confirmation.</>, processing: <><strong>Processing time:</strong> after account verification and confirmation, the current backend processes the deletion synchronously. Keep this page open until it reports the result. If it reports an error, deletion is not confirmed.</>, requestTitle: 'Secure deletion request', loading: 'Checking secure verification status…', config: 'The secure online request form is not configured yet. Please use the in-app deletion option or contact EkBill support.', sessionError: 'We could not verify your verification session. Request a new secure verification link and try again.', verified: 'Your account ownership has been verified. Review the deletion warning before continuing.', ready: 'Enter the email address used for EkBill. We will send a one-time secure verification link.', sending: 'Sending your secure verification link…', verifyFailed: 'We could not start verification. Check the email address and try again, or contact support.', linkSent: 'If this email belongs to an existing EkBill account, a one-time secure verification link has been sent. Open it on this device to continue. No deletion has been requested or completed yet.', deleting: 'Deleting the verified account and its associated cloud data… Do not close this page.', deleteFailed: 'Deletion was not confirmed. Your account may still be available; do not submit again until you contact support or sign in to check.', success: 'Deletion is confirmed. The verified EkBill account and associated cloud data were permanently deleted. Data stored only on other devices is not remotely accessible and must be removed from those devices separately.', emailLabel: 'Email used for your EkBill account', emailPlaceholder: 'you@example.com', wait: 'Please wait…', resend: 'Send a new secure verification link', send: 'Send secure verification link', verifiedAccount: 'Verified account:', signedIn: 'signed-in EkBill account', confirmLabel: 'Type DELETE to enable account deletion', understand: 'I understand this permanently deletes the verified EkBill account and the cloud data described above.', cancel: 'Cancel', cancelled: 'Deletion cancelled. Nothing was deleted.', deletingButton: 'Deleting…', deleteButton: 'Delete verified account', help: 'Need help with an account deletion request? Contact', back: 'Back to website', footer: 'Account deletion and privacy support.' },
+  hi: { title: 'EkBill खाता हटाएं', eyebrow: 'खाता और डेटा हटाना', heading: <>अपना <em>EkBill खाता हटाएं।</em></>, intro: 'अगर आपके फ़ोन में ऐप इंस्टॉल नहीं है तो इस पेज का उपयोग करें। आपकी सुरक्षा के लिए अनुरोध से पहले EkBill आपके खाते का स्वामित्व सत्यापित करता है।', deletedTitle: 'क्या हटाया जाएगा', deleted1: 'बैकएंड पुष्टि के बाद EkBill सत्यापित खाते का लॉगिन और उससे जुड़ा क्लाउड डेटा स्थायी रूप से हटाता है: व्यवसाय, ग्राहक, इनवॉइस, आइटम, भुगतान, आय-व्यय, रसीदें और सिंक रिकॉर्ड।', deleted2: 'हटाना स्थायी है और इसे वापस नहीं किया जा सकता। इस प्रक्रिया में ये क्लाउड रिकॉर्ड सुरक्षित नहीं रखे जाते। केवल डिवाइस पर मौजूद डेटा इस वेबसाइट से नहीं हटाया जा सकता; हर डिवाइस से ऐप या उसका स्थानीय डेटा अलग से हटाएं।', deleted3: 'किसी अलग कानूनी प्रतिधारण नीति को प्रकाशित करने से पहले सुनिश्चित करें कि वह प्रक्रिया लागू है और गोपनीयता नीति में लिखी गई है।', howTitle: 'यह कैसे काम करता है', step1: 'अपने EkBill ईमेल पते से एक बार उपयोग होने वाला सुरक्षित सत्यापन लिंक मांगें।', step2: 'अपने खाते का सत्यापित सत्र शुरू करने के लिए लिंक खोलें।', step3: <>चेतावनी पढ़ें, <code>DELETE</code> लिखें और पुष्टि करें। यह पेज तभी सफलता दिखाता है जब बैकएंड पुष्टि करता है।</>, processing: <><strong>प्रक्रिया का समय:</strong> सत्यापन और पुष्टि के बाद मौजूदा बैकएंड हटाने की प्रक्रिया उसी अनुरोध में करता है। परिणाम आने तक पेज खुला रखें। त्रुटि आने पर हटाना पुष्टि नहीं हुआ है।</>, requestTitle: 'सुरक्षित हटाने का अनुरोध', loading: 'सुरक्षित साइन-इन स्थिति जांची जा रही है…', config: 'सुरक्षित ऑनलाइन अनुरोध फ़ॉर्म अभी कॉन्फ़िगर नहीं है। ऐप में हटाने का विकल्प इस्तेमाल करें या EkBill सहायता से संपर्क करें।', sessionError: 'सत्यापन सत्र सत्यापित नहीं हो सका। नया सुरक्षित सत्यापन लिंक मांगकर फिर कोशिश करें।', verified: 'आपके खाते का स्वामित्व सत्यापित है। आगे बढ़ने से पहले हटाने की चेतावनी पढ़ें।', ready: 'EkBill खाते का ईमेल पता डालें। हम एक बार उपयोग होने वाला सुरक्षित सत्यापन लिंक भेजेंगे।', sending: 'सुरक्षित सत्यापन लिंक भेजा जा रहा है…', verifyFailed: 'सत्यापन शुरू नहीं हो सका। ईमेल पता जांचें और फिर कोशिश करें या सहायता से संपर्क करें।', linkSent: 'अगर यह ईमेल किसी मौजूदा EkBill खाते का है, तो सुरक्षित सत्यापन लिंक भेज दिया गया है। आगे बढ़ने के लिए इसे इसी डिवाइस पर खोलें। अभी कोई हटाने का अनुरोध या पुष्टि नहीं हुई है।', deleting: 'सत्यापित खाता और उससे जुड़ा क्लाउड डेटा हटाया जा रहा है… यह पेज बंद न करें।', deleteFailed: 'हटाने की पुष्टि नहीं हुई। आपका खाता अभी उपलब्ध हो सकता है; सहायता से संपर्क या दोबारा साइन-इन करने से पहले फिर सबमिट न करें।', success: 'हटाने की पुष्टि हो गई। सत्यापित EkBill खाता और उससे जुड़ा क्लाउड डेटा स्थायी रूप से हटा दिया गया। केवल दूसरे डिवाइस पर मौजूद डेटा इस वेबसाइट से नहीं हटाया जा सकता।', emailLabel: 'EkBill खाते का ईमेल', emailPlaceholder: 'you@example.com', wait: 'कृपया प्रतीक्षा करें…', resend: 'नया सुरक्षित लिंक भेजें', send: 'सुरक्षित सत्यापन लिंक भेजें', verifiedAccount: 'सत्यापित खाता:', signedIn: 'साइन-इन EkBill खाता', confirmLabel: 'खाता हटाने के लिए DELETE लिखें', understand: 'मैं समझता/समझती हूँ कि इससे सत्यापित EkBill खाता और ऊपर बताया गया क्लाउड डेटा स्थायी रूप से हट जाएगा।', cancel: 'रद्द करें', cancelled: 'हटाना रद्द किया गया। कुछ भी नहीं हटाया गया।', deletingButton: 'हटाया जा रहा है…', deleteButton: 'सत्यापित खाता हटाएं', help: 'खाता हटाने में सहायता चाहिए? संपर्क करें', back: 'वेबसाइट पर वापस जाएं', footer: 'खाता हटाने और गोपनीयता सहायता।' },
+  te: { title: 'EkBill ఖాతాను తొలగించండి', eyebrow: 'ఖాతా మరియు డేటా తొలగింపు', heading: <>మీ <em>EkBill ఖాతాను తొలగించండి.</em></>, intro: 'యాప్ ఇన్‌స్టాల్ చేయకపోతే ఈ పేజీని ఉపయోగించండి. మీ భద్రత కోసం తొలగింపు అభ్యర్థనకు ముందు EkBill ఖాతా యాజమాన్యాన్ని ధృవీకరిస్తుంది.', deletedTitle: 'తొలగించబడే డేటా', deleted1: 'బ్యాకెండ్ నిర్ధారించిన తర్వాత EkBill ధృవీకరించిన ఖాతా లాగిన్ మరియు దానికి సంబంధించిన క్లౌడ్ డేటాను శాశ్వతంగా తొలగిస్తుంది: వ్యాపారాలు, కస్టమర్లు, ఇన్‌వాయిస్‌లు, చెల్లింపులు, ఆదాయం-ఖర్చులు, రసీదులు మరియు సింక్ రికార్డులు.', deleted2: 'తొలగింపు శాశ్వతం, తిరిగి మార్చలేరు. ఈ క్లౌడ్ రికార్డులు ప్రస్తుత ప్రక్రియలో నిల్వ చేయబడవు. పరికరంలో మాత్రమే ఉన్న డేటాను ఈ వెబ్‌సైట్ తొలగించలదు; ప్రతి పరికరంలోని యాప్ లేదా స్థానిక డేటాను విడిగా తొలగించండి.', deleted3: 'వేరే చట్టపరమైన నిల్వ విధానాన్ని ప్రచురించే ముందు అది అమలులో ఉందని, గోప్యతా విధానంలో వివరించబడిందని నిర్ధారించండి.', howTitle: 'ఇది ఎలా పనిచేస్తుంది', step1: 'మీ EkBill ఇమెయిల్‌తో ఒకసారి ఉపయోగించే సురక్షిత ధృవీకరణ లింక్‌ను అభ్యర్థించండి.', step2: 'మీ ఖాతా కోసం ధృవీకరించిన సెషన్‌ను ప్రారంభించడానికి లింక్‌ను తెరవండి.', step3: <>హెచ్చరికను చదివి <code>DELETE</code> అని టైప్ చేసి నిర్ధారించండి. బ్యాకెండ్ నిర్ధారించిన తర్వాత మాత్రమే ఈ పేజీ విజయాన్ని చూపుతుంది.</>, processing: <><strong>ప్రాసెసింగ్ సమయం:</strong> ఖాతా ధృవీకరణ మరియు నిర్ధారణ తర్వాత ప్రస్తుత బ్యాకెండ్ అదే అభ్యర్థనలో తొలగింపును పూర్తి చేస్తుంది. ఫలితం వచ్చే వరకు పేజీని మూసివేయకండి. లోపం వస్తే తొలగింపు నిర్ధారించబడలేదు.</>, requestTitle: 'సురక్షిత తొలగింపు అభ్యర్థన', loading: 'సురక్షిత సైన్-ఇన్ స్థితిని తనిఖీ చేస్తోంది…', config: 'సురక్షిత ఆన్‌లైన్ అభ్యర్థన ఫారమ్ ఇంకా కాన్ఫిగర్ కాలేదు. యాప్‌లోని తొలగింపు ఎంపికను ఉపయోగించండి లేదా EkBill సహాయాన్ని సంప్రదించండి.', sessionError: 'ధృవీకరణ సెషన్‌ను ధృవీకరించలేకపోయాం. కొత్త సురక్షిత ధృవీకరణ లింక్‌ను అభ్యర్థించి మళ్లీ ప్రయత్నించండి.', verified: 'మీ ఖాతా యాజమాన్యం ధృవీకరించబడింది. కొనసాగించే ముందు హెచ్చరికను చదవండి.', ready: 'EkBill ఖాతాతో ఉపయోగించిన ఇమెయిల్‌ను నమోదు చేయండి. మేము ఒకసారి ఉపయోగించే సురక్షిత ధృవీకరణ లింక్ పంపుతాము.', sending: 'సురక్షిత ధృవీకరణ లింక్ పంపుతోంది…', verifyFailed: 'ధృవీకరణ ప్రారంభించలేకపోయాం. ఇమెయిల్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి లేదా సహాయాన్ని సంప్రదించండి.', linkSent: 'ఈ ఇమెయిల్ ఇప్పటికే ఉన్న EkBill ఖాతాకు చెందినదైతే, సురక్షిత ధృవీకరణ లింక్ పంపబడింది. కొనసాగడానికి అదే పరికరంలో లింక్‌ను తెరవండి. ఇంకా తొలగింపు అభ్యర్థన లేదా నిర్ధారణ జరగలేదు.', deleting: 'ధృవీకరించిన ఖాతా మరియు దాని క్లౌడ్ డేటాను తొలగిస్తోంది… ఈ పేజీని మూసివేయకండి.', deleteFailed: 'తొలగింపు నిర్ధారించబడలేదు. మీ ఖాతా ఇంకా అందుబాటులో ఉండవచ్చు; సహాయాన్ని సంప్రదించే లేదా మళ్లీ సైన్-ఇన్ చేసే వరకు తిరిగి సమర్పించవద్దు.', success: 'తొలగింపు నిర్ధారించబడింది. ధృవీకరించిన EkBill ఖాతా మరియు దాని క్లౌడ్ డేటా శాశ్వతంగా తొలగించబడ్డాయి. ఇతర పరికరాల్లో మాత్రమే ఉన్న డేటాను ఈ వెబ్‌సైట్ తొలగించలదు.', emailLabel: 'EkBill ఖాతా ఇమెయిల్', emailPlaceholder: 'you@example.com', wait: 'దయచేసి వేచి ఉండండి…', resend: 'కొత్త సురక్షిత లింక్ పంపండి', send: 'సురక్షిత ధృవీకరణ లింక్ పంపండి', verifiedAccount: 'ధృవీకరించిన ఖాతా:', signedIn: 'సైన్-ఇన్ చేసిన EkBill ఖాతా', confirmLabel: 'ఖాతా తొలగింపును ప్రారంభించడానికి DELETE టైప్ చేయండి', understand: 'ఇది ధృవీకరించిన EkBill ఖాతా మరియు పైన తెలిపిన క్లౌడ్ డేటాను శాశ్వతంగా తొలగిస్తుందని అర్థం చేసుకున్నాను.', cancel: 'రద్దు', cancelled: 'తొలగింపు రద్దు చేయబడింది. ఏదీ తొలగించలేదు.', deletingButton: 'తొలగిస్తోంది…', deleteButton: 'ధృవీకరించిన ఖాతాను తొలగించండి', help: 'ఖాతా తొలగింపులో సహాయం కావాలా? సంప్రదించండి', back: 'వెబ్‌సైట్‌కు తిరిగి', footer: 'ఖాతా తొలగింపు మరియు గోప్యతా సహాయం.' },
 };
 
 function DeleteAccountPage() {
@@ -262,7 +262,7 @@ function DeleteAccountPage() {
   const canDelete = confirmation === 'DELETE' && acknowledged && !submitting;
   const statusClass = ['error', 'configuration-error'].includes(status) ? 'delete-status error' : status === 'success' ? 'delete-status success' : 'delete-status';
   return <>
-    <header className="header"><div className="nav wrap"><a className="brand" href="/" aria-label="OneBill home"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><div className="delete-header-actions"><WebsiteLanguageControl lang={lang} onChange={changeDeleteLanguage}/><a className="button button-dark" href="/">{copy.back}</a></div></div></header>
+    <header className="header"><div className="nav wrap"><a className="brand" href="/" aria-label="EkBill home"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><div className="delete-header-actions"><WebsiteLanguageControl lang={lang} onChange={changeDeleteLanguage}/><a className="button button-dark" href="/">{copy.back}</a></div></div></header>
     <main className="delete-page"><div className="wrap delete-wrap">
       <div className="delete-hero"><div className="eyebrow"><i/> {copy.eyebrow}</div><h1>{copy.heading}</h1><p>{copy.intro}</p></div>
       <section className="delete-card"><h2>{copy.deletedTitle}</h2><p>{copy.deleted1}</p><p>{copy.deleted2}</p><p>{copy.deleted3}</p></section>
@@ -273,22 +273,22 @@ function DeleteAccountPage() {
         <p className="delete-help">{copy.help} <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
       </section>
     </div></main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{copy.footer}</p><a href="/privacy-policy">Privacy policy</a><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><p>{copy.footer}</p><a href="/privacy-policy">Privacy policy</a><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
   </>;
 }
 
 
 const policyContent = {
   en: {
-    title: 'Privacy Policy — OneBill',
+    title: 'Privacy Policy — EkBill',
     eyebrow: 'LEGAL & PRIVACY DISCLOSURE',
-    heading: <>OneBill <em>Privacy Policy.</em></>,
+    heading: <>EkBill <em>Privacy Policy.</em></>,
     lastUpdated: 'Last updated: December 2026',
-    intro: 'OneBill is built around a simple principle: your financial and customer data belongs to you. This Privacy Policy explains how our mobile application and website handle information when you manage invoices, customer balances, income, and expenses.',
+    intro: 'EkBill is built around a simple principle: your financial and customer data belongs to you. This Privacy Policy explains how our mobile application and website handle information when you manage invoices, customer balances, income, and expenses.',
     sections: [
       {
         title: '1. Offline-First Architecture & Data Storage',
-        text: 'OneBill is an offline-first smart billing application. By default, your business details, customer information, invoices, receipts, items, and transactions are stored directly in a private SQLite database residing on your local device. We cannot access, view, or sell your local data.'
+        text: 'EkBill is an offline-first smart billing application. By default, your business details, customer information, invoices, receipts, items, and transactions are stored directly in a private SQLite database residing on your local device. We cannot access, view, or sell your local data.'
       },
       {
         title: '2. Cloud Synchronization (Optional)',
@@ -297,9 +297,9 @@ const policyContent = {
       {
         title: '3. Device Permissions & How They Are Used',
         items: [
-          ['Android Contact Picker', "OneBill does not scan, read, gather, or transmit your device address book. We invoke the standard Android Contact Picker only when you explicitly tap the contact button and choose a single contact's name and phone number to autofill customer details."],
-          ['Camera & Storage (RECEIPTS)', 'Permission to access the camera or media library is requested only when you choose to take a photo of a physical bill/receipt or attach an image to an invoice or expense. OneBill does not access any other personal media.'],
-          ['Biometric Hardware (USE_BIOMETRIC)', "App lock biometric authentication is performed exclusively on your device through the Android BiometricPrompt API. Your biometric samples (fingerprints/face scans) never leave your device's hardware security module (Secure Element/TEE) and are never accessible to OneBill."]
+          ['Android Contact Picker', "EkBill does not scan, read, gather, or transmit your device address book. We invoke the standard Android Contact Picker only when you explicitly tap the contact button and choose a single contact's name and phone number to autofill customer details."],
+          ['Camera & Storage (RECEIPTS)', 'Permission to access the camera or media library is requested only when you choose to take a photo of a physical bill/receipt or attach an image to an invoice or expense. EkBill does not access any other personal media.'],
+          ['Biometric Hardware (USE_BIOMETRIC)', "App lock biometric authentication is performed exclusively on your device through the Android BiometricPrompt API. Your biometric samples (fingerprints/face scans) never leave your device's hardware security module (Secure Element/TEE) and are never accessible to EkBill."]
         ]
       },
       {
@@ -310,18 +310,18 @@ const policyContent = {
         title: '5. Data Retention, Backups & Complete Account Deletion',
         text: 'You have total ownership and control over your data:',
         subItems: [
-          'Manual Backups: You can export a comprehensive, schema-validated JSON backup of your business records at any time from the app Settings. The exported file can contain sensitive business and customer information and is not encrypted by OneBill; protect it when storing or sharing it.',
+          'Manual Backups: You can export a comprehensive, schema-validated JSON backup of your business records at any time from the app Settings. The exported file can contain sensitive business and customer information and is not encrypted by EkBill; protect it when storing or sharing it.',
           'Account Deletion in App: You can delete your account and all associated cloud data at any time under Settings -> Delete Account.',
-          'Online Deletion Portal: If you uninstalled the app or lost your device, you can permanently delete your account and all associated cloud records via our self-service portal at https://onebill.pages.dev/delete-account.'
+          'Online Deletion Portal: If you uninstalled the app or lost your device, you can permanently delete your account and all associated cloud records via our self-service Delete account page.'
         ]
       },
       {
         title: '6. Children\'s Privacy',
-        text: 'OneBill is designed for merchants, shopkeepers, and business owners. It is not intended for or directed toward children under 13 years of age.'
+        text: 'EkBill is designed for merchants, shopkeepers, and business owners. It is not intended for or directed toward children under 13 years of age.'
       },
       {
         title: '7. Policy Updates & Support Contact',
-        text: 'OneBill is maintained by the OneBill developer team. If we make changes to this policy, we will update the date above and post the revised version on this page. If you have questions regarding this Privacy Policy or your data protection, contact our privacy team at:'
+        text: 'EkBill is maintained by the EkBill developer team. If we make changes to this policy, we will update the date above and post the revised version on this page. If you have questions regarding this Privacy Policy or your data protection, contact our privacy team at:'
       }
     ],
     back: 'Back to website',
@@ -329,15 +329,15 @@ const policyContent = {
     footer: 'Privacy policy and security documentation.'
   },
   hi: {
-    title: 'गोपनीयता नीति — OneBill',
+    title: 'गोपनीयता नीति — EkBill',
     eyebrow: 'कानूनी और गोपनीयता विवरण',
-    heading: <>OneBill <em>गोपनीयता नीति।</em></>,
+    heading: <>EkBill <em>गोपनीयता नीति।</em></>,
     lastUpdated: 'अंतिम अपडेट: दिसंबर 2026',
-    intro: 'OneBill एक सरल सिद्धांत पर आधारित है: आपका वित्तीय और ग्राहक डेटा केवल आपका है। यह गोपनीयता नीति बताती है कि जब आप इनवॉइस, ग्राहक बकाया और आय-व्यय का प्रबंधन करते हैं तो हमारा ऐप और वेबसाइट आपकी जानकारी को कैसे सुरक्षित रखते हैं।',
+    intro: 'EkBill एक सरल सिद्धांत पर आधारित है: आपका वित्तीय और ग्राहक डेटा केवल आपका है। यह गोपनीयता नीति बताती है कि जब आप इनवॉइस, ग्राहक बकाया और आय-व्यय का प्रबंधन करते हैं तो हमारा ऐप और वेबसाइट आपकी जानकारी को कैसे सुरक्षित रखते हैं।',
     sections: [
       {
         title: '1. ऑफ़लाइन-प्रथम संरचना और डेटा सुरक्षा',
-        text: 'OneBill एक ऑफ़लाइन-प्रथम बिलिंग ऐप है। डिफ़ॉल्ट रूप से आपके व्यवसाय का विवरण, ग्राहक, बिल, रसीदें और लेनदेन आपके डिवाइस के स्थानीय SQLite डेटाबेस में सुरक्षित रहते हैं। हम आपके स्थानीय डेटा को न तो देख सकते हैं और न ही बेच सकते हैं।'
+        text: 'EkBill एक ऑफ़लाइन-प्रथम बिलिंग ऐप है। डिफ़ॉल्ट रूप से आपके व्यवसाय का विवरण, ग्राहक, बिल, रसीदें और लेनदेन आपके डिवाइस के स्थानीय SQLite डेटाबेस में सुरक्षित रहते हैं। हम आपके स्थानीय डेटा को न तो देख सकते हैं और न ही बेच सकते हैं।'
       },
       {
         title: '2. क्लाउड सिंक (वैकल्पिक)',
@@ -346,7 +346,7 @@ const policyContent = {
       {
         title: '3. डिवाइस अनुमतियाँ और उनका उपयोग',
         items: [
-          ['Android संपर्क पिकर', 'OneBill आपकी संपर्क सूची को कभी स्कैन, एकत्र या अपलोड नहीं करता। जब आप किसी ग्राहक का विवरण जोड़ने के लिए संपर्क आइकन पर टैप करते हैं, केवल तभी सिस्टम पिकर से चुना गया एक नाम और नंबर उपयोग होता है।'],
+          ['Android संपर्क पिकर', 'EkBill आपकी संपर्क सूची को कभी स्कैन, एकत्र या अपलोड नहीं करता। जब आप किसी ग्राहक का विवरण जोड़ने के लिए संपर्क आइकन पर टैप करते हैं, केवल तभी सिस्टम पिकर से चुना गया एक नाम और नंबर उपयोग होता है।'],
           ['कैमरा और स्टोरेज (रसीदें)', 'कैमरा या गैलरी अनुमति केवल तभी ली जाती है जब आप इनवॉइस या खर्च के साथ रसीद की तस्वीर जोड़ना चाहते हैं।'],
           ['बायोमेट्रिक हार्डवेयर', 'ऐप लॉक के लिए बायोमेट्रिक सत्यापन पूरी तरह से आपके फ़ोन के हार्डवेयर (Android BiometricPrompt) द्वारा होता है। आपका बायोमेट्रिक डेटा फ़ोन से बाहर कभी नहीं जाता।']
         ]
@@ -359,18 +359,18 @@ const policyContent = {
         title: '5. डेटा बैकअप और खाता हटाना',
         text: 'आपका अपने डेटा पर पूरा नियंत्रण है:',
         subItems: [
-          'मैन्युअल बैकअप: आप सेटिंग्स से JSON बैकअप एक्सपोर्ट कर सकते हैं। इसमें संवेदनशील जानकारी हो सकती है और OneBill इसे एन्क्रिप्ट नहीं करता; इसे सुरक्षित रखें।',
+          'मैन्युअल बैकअप: आप सेटिंग्स से JSON बैकअप एक्सपोर्ट कर सकते हैं। इसमें संवेदनशील जानकारी हो सकती है और EkBill इसे एन्क्रिप्ट नहीं करता; इसे सुरक्षित रखें।',
           'ऐप में खाता हटाना: आप सेटिंग्स -> खाता हटाएं से अपना खाता और क्लाउड डेटा कभी भी स्थायी रूप से हटा सकते हैं।',
-          'ऑनलाइन खाता हटाना: यदि ऐप इंस्टॉल नहीं है, तो आप https://onebill.pages.dev/delete-account पर जाकर सीधे अपना खाता हटा सकते हैं।'
+          'ऑनलाइन खाता हटाना: यदि ऐप इंस्टॉल नहीं है, तो आप Delete account पेज से सीधे अपना खाता हटा सकते हैं।'
         ]
       },
       {
         title: '6. बच्चों की गोपनीयता',
-        text: 'OneBill व्यावसायिक उपयोग और दुकानदारों के लिए है और 13 वर्ष से कम उम्र के बच्चों के लिए निर्देशित नहीं है।'
+        text: 'EkBill व्यावसायिक उपयोग और दुकानदारों के लिए है और 13 वर्ष से कम उम्र के बच्चों के लिए निर्देशित नहीं है।'
       },
       {
         title: '7. संपर्क',
-        text: 'OneBill का रखरखाव OneBill डेवलपर टीम करती है। गोपनीयता नीति या डेटा सुरक्षा से संबंधित किसी भी प्रश्न के लिए हमारी सहायता टीम से संपर्क करें:'
+        text: 'EkBill का रखरखाव EkBill डेवलपर टीम करती है। गोपनीयता नीति या डेटा सुरक्षा से संबंधित किसी भी प्रश्न के लिए हमारी सहायता टीम से संपर्क करें:'
       }
     ],
     back: 'वेबसाइट पर वापस जाएं',
@@ -378,15 +378,15 @@ const policyContent = {
     footer: 'गोपनीयता नीति और सुरक्षा विवरण।'
   },
   te: {
-    title: 'గోప్యతా విధానం — OneBill',
+    title: 'గోప్యతా విధానం — EkBill',
     eyebrow: 'చట్టపరమైన మరియు గోప్యతా వివరాలు',
-    heading: <>OneBill <em>గోప్యతా విధానం.</em></>,
+    heading: <>EkBill <em>గోప్యతా విధానం.</em></>,
     lastUpdated: 'చివరి నవీకరణ: డిసెంబర్ 2026',
-    intro: 'OneBill ఒక స్పష్టమైన సూత్రంపై నిర్మించబడింది: మీ ఆర్థిక మరియు కస్టమర్ డేటా పూర్తిగా మీదే. మీరు ఇన్‌వాయిస్‌లు, బకాయిలు మరియు ఆదాయ-ఖర్చులను నిర్వహించేటప్పుడు మా యాప్ మరియు వెబ్‌సైట్ సమాచారాన్ని ఎలా భద్రపరుస్తాయో ఈ విధానం వివరిస్తుంది.',
+    intro: 'EkBill ఒక స్పష్టమైన సూత్రంపై నిర్మించబడింది: మీ ఆర్థిక మరియు కస్టమర్ డేటా పూర్తిగా మీదే. మీరు ఇన్‌వాయిస్‌లు, బకాయిలు మరియు ఆదాయ-ఖర్చులను నిర్వహించేటప్పుడు మా యాప్ మరియు వెబ్‌సైట్ సమాచారాన్ని ఎలా భద్రపరుస్తాయో ఈ విధానం వివరిస్తుంది.',
     sections: [
       {
         title: '1. ఆఫ్‌లైన్-ఫస్ట్ విధానం & డేటా నిల్వ',
-        text: 'OneBill ఒక ఆఫ్‌లైన్-ఫస్ట్ బిల్లింగ్ యాప్. మీ వ్యాపార వివరాలు, కస్టమర్లు, బిల్లులు మరియు లావాదేవీలు మీ పరికరంలోని స్థానిక SQLite డేటాబేస్‌లో సురక్షితంగా నిల్వ చేయబడతాయి. మేము మీ స్థానిక డేటాను చూడలేము లేదా విక్రయించలేము.'
+        text: 'EkBill ఒక ఆఫ్‌లైన్-ఫస్ట్ బిల్లింగ్ యాప్. మీ వ్యాపార వివరాలు, కస్టమర్లు, బిల్లులు మరియు లావాదేవీలు మీ పరికరంలోని స్థానిక SQLite డేటాబేస్‌లో సురక్షితంగా నిల్వ చేయబడతాయి. మేము మీ స్థానిక డేటాను చూడలేము లేదా విక్రయించలేము.'
       },
       {
         title: '2. క్లౌడ్ సింక్ (ఐచ్ఛికం)',
@@ -395,7 +395,7 @@ const policyContent = {
       {
         title: '3. పరికర అనుమతులు మరియు వాటి ఉపయోగం',
         items: [
-          ['Android కాంటాక్ట్ పికర్', 'OneBill మీ పరిచయాల జాబితాను ఎప్పుడూ స్కాన్ చేయదు లేదా సేకరించదు. కస్టమర్ వివరాలను నింపడానికి మీరు కాంటాక్ట్ బటన్‌ను నొక్కి ఒక కాంటాక్ట్‌ను ఎంచుకున్నప్పుడు మాత్రమే ఆ పేరు మరియు నంబర్ ఉపయోగించబడుతుంది.'],
+          ['Android కాంటాక్ట్ పికర్', 'EkBill మీ పరిచయాల జాబితాను ఎప్పుడూ స్కాన్ చేయదు లేదా సేకరించదు. కస్టమర్ వివరాలను నింపడానికి మీరు కాంటాక్ట్ బటన్‌ను నొక్కి ఒక కాంటాక్ట్‌ను ఎంచుకున్నప్పుడు మాత్రమే ఆ పేరు మరియు నంబర్ ఉపయోగించబడుతుంది.'],
           ['కెమెరా & స్టోరేజ్ (రసీదులు)', 'ఇన్‌వాయిస్ లేదా ఖర్చులకు పేపర్ రసీదుల ఫోటోలను జోడించడానికి ఎంచుకున్నప్పుడు మాత్రమే కెమెరా లేదా మీడియా అనుమతి కోరబడుతుంది.'],
           ['బయోమెట్రిక్ హార్డ్‌వేర్', 'యాప్ లాక్ బయోమెట్రిక్ అన్‌లాక్ పూర్తిగా మీ ఫోన్ హార్డ్‌వేర్ (Android BiometricPrompt) ద్వారా నిర్వహించబడుతుంది. బయోమెట్రిక్ సమాచారం మీ పరికరం వెలుపలకు ఎప్పటికీ వెళ్లదు.']
         ]
@@ -408,18 +408,18 @@ const policyContent = {
         title: '5. డేటా బ్యాకప్ మరియు ఖాతా తొలగింపు',
         text: 'మీ డేటాపై మీకు పూర్తి యాజమాన్యం మరియు నియంత్రణ ఉన్నాయి:',
         subItems: [
-          'మాన్యువల్ బ్యాకప్‌లు: యాప్ సెట్టింగ్‌ల నుండి మీరు JSON బ్యాకప్‌ను ఎగుమతి చేసుకోవచ్చు. ఇందులో సున్నితమైన సమాచారం ఉండవచ్చు; OneBill దీన్ని ఎన్‌క్రిప్ట్ చేయదు కాబట్టి సురక్షితంగా ఉంచండి.',
+          'మాన్యువల్ బ్యాకప్‌లు: యాప్ సెట్టింగ్‌ల నుండి మీరు JSON బ్యాకప్‌ను ఎగుమతి చేసుకోవచ్చు. ఇందులో సున్నితమైన సమాచారం ఉండవచ్చు; EkBill దీన్ని ఎన్‌క్రిప్ట్ చేయదు కాబట్టి సురక్షితంగా ఉంచండి.',
           'యాప్‌లో ఖాతా తొలగింపు: సెట్టింగ్‌లు -> ఖాతాను తొలగించండి ద్వారా మీ క్లౌడ్ డేటాను ఎప్పుడైనా శాశ్వతంగా తొలగించవచ్చు.',
-          'ఆన్‌లైన్ తొలగింపు పోర్టల్: యాప్ అన్‌ఇన్‌స్టాల్ చేసిన సందర్భంలో https://onebill.pages.dev/delete-account ద్వారా మీ ఖాతాను నేరుగా తొలగించవచ్చు.'
+          'ఆన్‌లైన్ తొలగింపు పోర్టల్: యాప్ అన్‌ఇన్‌స్టాల్ చేసిన సందర్భంలో Delete account పేజీ ద్వారా మీ ఖాతాను నేరుగా తొలగించవచ్చు.'
         ]
       },
       {
         title: '6. పిల్లల గోప్యత',
-        text: 'OneBill వ్యాపారులు మరియు దుకాణదారుల కోసం రూపొందించబడింది మరియు 13 సంవత్సరాల లోపు పిల్లల కోసం ఉద్దేశించినది కాదు.'
+        text: 'EkBill వ్యాపారులు మరియు దుకాణదారుల కోసం రూపొందించబడింది మరియు 13 సంవత్సరాల లోపు పిల్లల కోసం ఉద్దేశించినది కాదు.'
       },
       {
         title: '7. సంప్రదింపు వివరాలు',
-        text: 'OneBill‌ను OneBill డెవలపర్ బృందం నిర్వహిస్తుంది. గోప్యతా విధానం లేదా డేటా రక్షణకు సంబంధించి ఏవైనా ప్రశ్నలు ఉంటే మా మద్దతు బృందాన్ని సంప్రదించండి:'
+        text: 'EkBill‌ను EkBill డెవలపర్ బృందం నిర్వహిస్తుంది. గోప్యతా విధానం లేదా డేటా రక్షణకు సంబంధించి ఏవైనా ప్రశ్నలు ఉంటే మా మద్దతు బృందాన్ని సంప్రదించండి:'
       }
     ],
     back: 'వెబ్‌సైట్‌కు తిరిగి',
@@ -446,7 +446,7 @@ function PrivacyPolicyPage() {
 
   return <>
     <header className="header"><div className="nav wrap">
-      <a className="brand" href="/" aria-label="OneBill home"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
+      <a className="brand" href="/" aria-label="EkBill home"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
       <div className="delete-header-actions">
         <WebsiteLanguageControl lang={lang} onChange={changePolicyLanguage}/>
         <a className="button button-dark" href="/">{copy.back}</a>
@@ -495,11 +495,11 @@ function PrivacyPolicyPage() {
       </section>
     </div></main>
     <footer className="footer"><div className="wrap footer-inner">
-      <a className="brand" href="/"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
+      <a className="brand" href="/"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
       <p>{copy.footer}</p>
       <a href="/delete-account">Delete account</a>
       <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
-      <small>© {new Date().getFullYear()} OneBill</small>
+      <small>© {new Date().getFullYear()} EkBill</small>
     </div></footer>
   </>;
 }
@@ -516,7 +516,7 @@ function App() {
   const t = content[lang] || content.en;
   useEffect(() => {
     document.documentElement.lang = lang;
-    setPageSEO({ title: lang === 'hi' ? 'OneBill — आसान बिलिंग' : lang === 'te' ? 'OneBill — సులభమైన బిల్లింగ్' : 'OneBill — Clear billing for everyday business', description: lang === 'hi' ? 'OneBill एक ऑफ़लाइन Android बिलिंग ऐप है जो इनवॉइस, ग्राहक बकाया, भुगतान, आय और खर्च संभालने में मदद करता है।' : lang === 'te' ? 'OneBill ఆఫ్‌లైన్ Android బిల్లింగ్ యాప్. ఇన్‌వాయిస్‌లు, కస్టమర్ బకాయిలు, చెల్లింపులు, ఆదాయం మరియు ఖర్చులను నిర్వహించండి.' : 'OneBill is an offline Android billing app for invoice management, customer balances, payment tracking, income, expenses, and everyday small-business management.', path: '/' });
+    setPageSEO({ title: lang === 'hi' ? 'EkBill — आसान बिलिंग' : lang === 'te' ? 'EkBill — సులభమైన బిల్లింగ్' : 'EkBill — Clear billing for everyday business', description: lang === 'hi' ? 'EkBill एक ऑफ़लाइन Android बिलिंग ऐप है जो इनवॉइस, ग्राहक बकाया, भुगतान, आय और खर्च संभालने में मदद करता है।' : lang === 'te' ? 'EkBill ఆఫ్‌లైన్ Android బిల్లింగ్ యాప్. ఇన్‌వాయిస్‌లు, కస్టమర్ బకాయిలు, చెల్లింపులు, ఆదాయం మరియు ఖర్చులను నిర్వహించండి.' : 'EkBill is an offline Android billing app for invoice management, customer balances, payment tracking, income, expenses, and everyday small-business management.', path: '/' });
   }, [lang]);
   useEffect(() => {
     function closeLanguageMenu(event) { if (languageMenuRef.current && !languageMenuRef.current.contains(event.target)) setLanguageMenuOpen(false); }
@@ -526,12 +526,12 @@ function App() {
     document.addEventListener('keydown', closeOnEscape);
     return () => { document.removeEventListener('mousedown', closeLanguageMenu); document.removeEventListener('touchstart', closeLanguageMenu); document.removeEventListener('keydown', closeOnEscape); };
   }, []);
-  const navIds = ['#features', '#how', '#invoice', '#contact', '#faq'];
+  const navIds = ['#features', '#how', '#invoice', '#contact', '/privacy-policy', '#faq'];
   function changeLanguage(value) { setLang(value); localStorage.setItem('onebill-site-language', value); setLanguageMenuOpen(false); }
   function submitContact(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const subject = `[OneBill customer care] ${form.get('topic')}: ${form.get('name')}`;
+    const subject = `[EkBill customer care] ${form.get('topic')}: ${form.get('name')}`;
     const body = `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nTopic: ${form.get('topic')}\n\nMessage:\n${form.get('message')}`;
     window.location.href = `mailto:onebill.support@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setContactNotice(t.contactNotice);
@@ -539,12 +539,12 @@ function App() {
   }
   return <>
     <header className="header"><div className="nav wrap">
-      <a className="brand" href="#top" aria-label="OneBill"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a>
-      <nav className={menu?'nav-links show':'nav-links'}>{t.nav.map((label,i)=><a key={navIds[i]} href={navIds[i]} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-delete-link" href="/privacy-policy" onClick={()=>setMenu(false)}>Privacy policy</a><a className="nav-delete-link" href="/delete-account" onClick={()=>setMenu(false)}>Delete account</a></nav>
+      <a className="brand" href="#top" aria-label="EkBill"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
+      <nav className={menu?'nav-links show':'nav-links'}>{t.nav.map((label,i)=><a key={navIds[i]} href={navIds[i]} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-delete-link" href="/delete-account" onClick={()=>setMenu(false)}>Delete account</a></nav>
       <div className="nav-actions"><div className="language-control" ref={languageMenuRef}><button className="language-trigger" type="button" aria-label="Choose website language" aria-haspopup="listbox" aria-expanded={languageMenuOpen} onClick={()=>setLanguageMenuOpen(!languageMenuOpen)}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>{lang==='en'?'English':lang==='hi'?'हिन्दी':'తెలుగు'}</span><svg className="language-caret" aria-hidden="true" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>{languageMenuOpen&&<div className="language-popover" role="listbox" aria-label="Website language"><div className="language-popover-title">{lang==='en'?'Website language':lang==='hi'?'वेबसाइट की भाषा':'వెబ్‌సైట్ భాష'}</div>{[['en','English','EN'],['hi','हिन्दी','HI'],['te','తెలుగు','TE']].map(([code,label,short])=><button type="button" role="option" aria-selected={lang===code} className={lang===code?'language-option selected':'language-option'} key={code} onClick={()=>changeLanguage(code)}><span className="language-option-name"><b>{label}</b><small>{short}</small></span><span className="language-check">{lang===code?'✓':''}</span></button>)}</div>}</div><DownloadLink label={t.download} className="button button-dark"/><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label={lang==='en'?'Toggle navigation':lang==='hi'?'मेन्यू खोलें':'మెనూ తెరవండి'}>{menu?'×':'☰'}</button></div>
     </div></header>
     <main id="top">
-      <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><i/> {t.heroEyebrow}</div><h1>{t.heroTitle}</h1><p>{t.heroText}</p><div className="hero-buttons"><DownloadLink label={t.download}/><a className="button button-outline" href="#features">{t.explore} <span>↘</span></a></div><div className="hero-notes">{t.heroNotes.map((x,i)=><span key={x}>{['◉','⌁','₹'][i]} {x}</span>)}</div></div><div className="hero-visual"><img className="hero-screenshot" src="/assets/business-overview.png" alt={lang==='en'?'OneBill business overview app screen':lang==='hi'?'OneBill व्यवसाय ओवरव्यू ऐप स्क्रीन':'OneBill వ్యాపార అవలోకనం యాప్ స్క్రీన్'} /></div></div></section>
+      <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><i/> {t.heroEyebrow}</div><h1>{t.heroTitle}</h1><p>{t.heroText}</p><div className="hero-buttons"><DownloadLink label={t.download}/><a className="button button-outline" href="#features">{t.explore} <span>↘</span></a></div><div className="hero-notes">{t.heroNotes.map((x,i)=><span key={x}>{['◉','⌁','₹'][i]} {x}</span>)}</div></div><div className="hero-visual"><img className="hero-screenshot" src="/assets/business-overview.png" alt={lang==='en'?'EkBill business overview app screen':lang==='hi'?'EkBill व्यवसाय ओवरव्यू ऐप स्क्रीन':'EkBill వ్యాపార అవలోకనం యాప్ స్క్రీన్'} /></div></div></section>
       <section className="trust-strip"><div className="wrap trust-inner">{t.strip.map((x,i)=>i===0?<span key={x}>{x}</span>:<b key={x}>{x}</b>)}</div></section>
       <section className="section wrap" id="features"><div className="section-heading"><div><div className="eyebrow">{t.featureEyebrow}</div><h2>{t.featureTitle}</h2></div><p>{t.featureIntro}</p></div><div className="feature-layout"><div className="feature-tabs">{t.features.map((f,i)=><button key={i} className={activeFeature===i?'feature-tab selected':'feature-tab'} onClick={()=>setActiveFeature(i)}><span>{['▤','◎','↗','⌁','Aa','⌑'][i]}</span><b>{f[0]}</b><i>↗</i></button>)}</div><article className="feature-detail"><div className="detail-icon">{['▤','◎','↗','⌁','Aa','⌑'][activeFeature]}</div><div className="eyebrow">{String(activeFeature+1).padStart(2,'0')} / 06</div><h3>{t.features[activeFeature][0]}</h3><p>{t.features[activeFeature][1]}</p><div className="detail-more">{t.features[activeFeature][2]}</div><a href="#how">{t.featureLink} <span>→</span></a></article></div></section>
       <section className="workflow" id="how"><div className="wrap workflow-grid"><div><div className="eyebrow">{t.flowEyebrow}</div><h2>{t.flowTitle}</h2><p>{t.flowText}</p><ol className="steps">{t.steps.map(([title,desc],i)=><li key={title}><b>0{i+1}</b><span><strong>{title}</strong><small>{desc}</small></span></li>)}</ol></div><div className="phone-wrap"><div className="phone"><div className="phone-top"><span>HARVEST</span><span>⌁　▣　♧</span></div><div className="search">⌕　 {t.phoneSearch}</div><small className="count">6 {t.phoneCustomers}</small><div className="customer-list">{customers.slice(0,4).map(([initial,name,phone,balance])=><div className="customer" key={name}><span className="initial">{initial}</span><span className="customer-name"><b>{name}</b><small>{phone}</small></span><span className={balance?'due':'clear'}>{balance||t.clear}</span></div>)}</div><div className="phone-tabs">{t.tabs.map((label,i)=><span className={i===1?'on':''} key={label}>{['▦','♙','₹','▣'][i]}<small>{label}</small></span>)}</div></div><div className="phone-caption">{t.phoneCaption}</div></div></div></section>
@@ -554,7 +554,7 @@ function App() {
       <section className="faq-section wrap" id="faq"><div className="section-heading"><div><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div><p>{t.faqIntro}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setFaq(faq===i?-1:i)}><b>{q}</b><span>{faq===i?'−':'+'}</span></button>{faq===i&&<p>{a}</p>}</div>)}</div></section>
       <section className="download-section" id="download"><div className="wrap download-inner"><div><div className="eyebrow">{t.ready}</div><h2>{t.readyTitle}</h2><p>{t.readyText}</p></div><div className="download-action"><DownloadLink label={t.download}/><small>{t.installNote}</small><span>{t.waiting}</span></div></div></section>
     </main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img src="/assets/onebill-logo.png" alt=""/><span>OneBill</span></a><p>{t.footer}</p><a href="/privacy-policy">Privacy policy</a><a href="/delete-account">Delete account</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} OneBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><p>{t.footer}</p><a href="/privacy-policy">Privacy policy</a><a href="/delete-account">Delete account</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
   </>;
 }
 
@@ -574,21 +574,21 @@ function ResetPasswordRedirectPage() {
 
   const copy = {
     en: {
-      title: 'Open OneBill to Reset Password',
-      desc: 'Opening the OneBill app to complete your password reset. If it does not open automatically, tap the button below.',
-      btn: 'Open in OneBill App',
+      title: 'Open EkBill to Reset Password',
+      desc: 'Opening the EkBill app to complete your password reset. If it does not open automatically, tap the button below.',
+      btn: 'Open in EkBill App',
       back: 'Back to Home',
     },
     hi: {
-      title: 'पासवर्ड रीसेट करने के लिए OneBill खोलें',
-      desc: 'आपका पासवर्ड रीसेट पूरा करने के लिए OneBill ऐप खुल रहा है। यदि ऐप अपने आप नहीं खुलता है, तो नीचे दिए गए बटन पर टैप करें।',
-      btn: 'OneBill ऐप में खोलें',
+      title: 'पासवर्ड रीसेट करने के लिए EkBill खोलें',
+      desc: 'आपका पासवर्ड रीसेट पूरा करने के लिए EkBill ऐप खुल रहा है। यदि ऐप अपने आप नहीं खुलता है, तो नीचे दिए गए बटन पर टैप करें।',
+      btn: 'EkBill ऐप में खोलें',
       back: 'होम पर वापस जाएं',
     },
     te: {
-      title: 'పాస్‌వర్డ్ రీసెట్ చేయడానికి OneBill తెరవండి',
-      desc: 'మీ పాస్‌వర్డ్ రీసెట్ పూర్తి చేయడానికి OneBill యాప్ తెరవబడుతోంది. ఆటోమేటిక్‌గా తెరవబడకపోతే క్రింది బటన్‌పై నొక్కండి.',
-      btn: 'OneBill యాప్‌లో తెరవండి',
+      title: 'పాస్‌వర్డ్ రీసెట్ చేయడానికి EkBill తెరవండి',
+      desc: 'మీ పాస్‌వర్డ్ రీసెట్ పూర్తి చేయడానికి EkBill యాప్ తెరవబడుతోంది. ఆటోమేటిక్‌గా తెరవబడకపోతే క్రింది బటన్‌పై నొక్కండి.',
+      btn: 'EkBill యాప్‌లో తెరవండి',
       back: 'హోమ్‌కు తిరిగి వెళ్ళండి',
     },
   }[lang];
@@ -609,7 +609,7 @@ function ResetPasswordRedirectPage() {
             </button>
           ))}
         </div>
-        <img src="/assets/onebill-logo.png" alt="OneBill" style={{ width: 56, height: 56, margin: '0 auto 16px' }} />
+        <img src="/assets/ekbill-logo.png" alt="EkBill" style={{ width: 56, height: 56, margin: '0 auto 16px' }} />
         <h1 style={{ fontSize: 22, marginBottom: 10 }}>{copy.title}</h1>
         <p style={{ opacity: 0.8, lineHeight: 1.5, marginBottom: 22 }}>{copy.desc}</p>
         <a className="button" href={appDeepLink} style={{ display: 'inline-block', marginBottom: 14 }}>
@@ -632,7 +632,7 @@ function TermsOfServicePage() {
     en: {
       title: 'Terms of Service',
       updated: 'Last updated: December 2026',
-      p1: 'OneBill is a billing, customer ledger, and business record-keeping app. By using OneBill, you agree to use the app lawfully and maintain accurate backups of your business records.',
+      p1: 'EkBill is a billing, customer ledger, and business record-keeping app. By using EkBill, you agree to use the app lawfully and maintain accurate backups of your business records.',
       p2: 'You retain full ownership of your business data. Cloud sync and backup features are provided on a best-effort basis; you are responsible for keeping your account credentials secure.',
       p3: 'For questions or support, contact onebill.support@gmail.com.',
       back: 'Back to Home',
@@ -640,7 +640,7 @@ function TermsOfServicePage() {
     hi: {
       title: 'सेवा की शर्तें',
       updated: 'अंतिम अपडेट: दिसंबर 2026',
-      p1: 'OneBill एक बिलिंग, ग्राहक खाता और व्यापार रिकॉर्ड ऐप है। OneBill का उपयोग करके, आप ऐप का वैध उपयोग करने और अपने व्यापार रिकॉर्ड का बैकअप रखने के लिए सहमत होते हैं।',
+      p1: 'EkBill एक बिलिंग, ग्राहक खाता और व्यापार रिकॉर्ड ऐप है। EkBill का उपयोग करके, आप ऐप का वैध उपयोग करने और अपने व्यापार रिकॉर्ड का बैकअप रखने के लिए सहमत होते हैं।',
       p2: 'आपके व्यापार डेटा का पूर्ण स्वामित्व आपका है। क्लाउड सिंक और बैकअप सुविधाएं सर्वोत्तम प्रयास के आधार पर दी जाती हैं; अपने खाते की सुरक्षा की जिम्मेदारी आपकी है।',
       p3: 'सहायता या प्रश्नों के लिए onebill.support@gmail.com पर संपर्क करें।',
       back: 'होम पर वापस जाएं',
@@ -648,7 +648,7 @@ function TermsOfServicePage() {
     te: {
       title: 'సేవా నిబంధనలు',
       updated: 'చివరిగా నవీకరించబడింది: డిసెంబర్ 2026',
-      p1: 'OneBill ఒక బిల్లింగ్, కస్టమర్ లెడ్జర్ మరియు వ్యాపార రికార్డుల యాప్. OneBill ఉపయోగించడం ద్వారా, మీరు యాప్‌ను చట్టబద్ధంగా ఉపయోగించడానికి మరియు మీ వ్యాపార రికార్డుల బ్యాకప్ ఉంచుకోవడానికి అంగీకరిస్తున్నారు.',
+      p1: 'EkBill ఒక బిల్లింగ్, కస్టమర్ లెడ్జర్ మరియు వ్యాపార రికార్డుల యాప్. EkBill ఉపయోగించడం ద్వారా, మీరు యాప్‌ను చట్టబద్ధంగా ఉపయోగించడానికి మరియు మీ వ్యాపార రికార్డుల బ్యాకప్ ఉంచుకోవడానికి అంగీకరిస్తున్నారు.',
       p2: 'మీ వ్యాపార డేటాపై పూర్తి యాజమాన్యం మీదే. క్లౌడ్ సింక్ మరియు బ్యాకప్ ఫీచర్లు ఉత్తమ ప్రయత్న ప్రాతిపదికన అందించబడతాయి; మీ ఖాతా భద్రతకు మీరే బాధ్యత వహిస్తారు.',
       p3: 'సహాయం లేదా ప్రశ్నల కోసం onebill.support@gmail.com కు సంప్రదించండి.',
       back: 'హోమ్‌కు తిరిగి వెళ్ళండి',
