@@ -27,7 +27,7 @@ function setConsent(value) {
 }
 
 function loadGoogleTag() {
-  if (!document.querySelector(`script[data-ekbill-ga4="${GA_MEASUREMENT_ID}"]`)) {
+  if (!document.querySelector(`script[data-onebill-ga4="${GA_MEASUREMENT_ID}"]`)) {
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
