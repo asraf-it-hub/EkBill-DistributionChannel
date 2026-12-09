@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createClient } from '@supabase/supabase-js';
 import { enableAnalytics, getAnalyticsConsent, recordAnalyticsConsent, trackDownloadClick, trackPageView } from './analytics';
 import './styles.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
 const siteUrl = 'https://ekbill.pages.dev';
+
+function LogoImage({ alt = '', ...props }) {
+  return <picture className="logo-picture" style={{ display: 'contents' }}><source srcSet="/assets/ekbill-logo.webp" type="image/webp"/><img src="/assets/ekbill-logo.png" alt={alt} {...props}/></picture>;
+}
 
 const consentCopy = {
   en: { message: 'We use Google Analytics to understand visits and improve this website. It does not receive form contents, customer details, invoices, or other business records.', accept: 'Allow analytics', decline: 'Decline', privacy: 'Privacy policy' },
@@ -82,9 +85,17 @@ const isLocalRedirect = configuredDeleteRedirectUrl && /^(https?:\/\/)?(localhos
 const deleteRedirectUrl = !isLocalRedirect && configuredDeleteRedirectUrl
   ? configuredDeleteRedirectUrl
   : `${window.location.origin}/delete-account`;
-const supabase = supabaseUrl && supabaseAnonKey
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+let supabase = null;
+let supabaseClientPromise = null;
+function loadSupabaseClient() {
+  if (supabase) return Promise.resolve(supabase);
+  if (!supabaseUrl || !supabaseAnonKey) return Promise.resolve(null);
+  supabaseClientPromise ??= import('@supabase/supabase-js').then(({ createClient }) => {
+    supabase = createClient(supabaseUrl, supabaseAnonKey);
+    return supabase;
+  });
+  return supabaseClientPromise;
+}
 const content = {
   en: {
     nav: ['Features', 'How it works', 'Sample invoice', 'Customer care', 'Privacy policy', 'FAQ'],
@@ -218,33 +229,39 @@ function DeleteAccountPage() {
     if (status === 'verified') setMessage(copy.verified);
   }, [lang]);
   useEffect(() => {
-    if (!supabase) { setStatus('configuration-error'); setMessage(copyRef.current.config); return; }
     let active = true;
+    let subscription;
     // A Supabase session can remain in browser storage after the email link
     // was used. It must not by itself unlock account deletion on a later page
     // visit. Only a fresh callback from the one-time email link does that.
     const callbackUrl = `${window.location.search}${window.location.hash}`;
     const hasVerificationCallback = /(?:[?&#](?:code|access_token|refresh_token)=)/i.test(callbackUrl);
-    supabase.auth.getSession().then(async ({ data, error }) => {
+    loadSupabaseClient().then(async (client) => {
       if (!active) return;
-      if (error) { setStatus('error'); setMessage(copyRef.current.sessionError); return; }
-      if (data.session && hasVerificationCallback) {
-        setSession(data.session); setVerificationActive(true); setStatus('verified'); setMessage(copyRef.current.verified);
+      if (!client) { setStatus('configuration-error'); setMessage(copyRef.current.config); return; }
+      const sessionResult = await client.auth.getSession();
+      if (!active) return;
+      if (sessionResult.error) { setStatus('error'); setMessage(copyRef.current.sessionError); return; }
+      if (sessionResult.data.session && hasVerificationCallback) {
+        setSession(sessionResult.data.session); setVerificationActive(true); setStatus('verified'); setMessage(copyRef.current.verified);
         window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash.includes('lang=') ? window.location.hash : ''}`);
       } else {
-        if (data.session) await supabase.auth.signOut();
+        if (sessionResult.data.session) await client.auth.signOut();
         setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copyRef.current.ready);
       }
+      const authState = client.auth.onAuthStateChange((event, nextSession) => {
+        if (!active) return;
+        if (nextSession && event === 'SIGNED_IN' && hasVerificationCallback) {
+          setSession(nextSession); setVerificationActive(true); setStatus('verified'); setMessage(copyRef.current.verified);
+        } else if (!nextSession) {
+          setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copyRef.current.ready);
+        }
+      });
+      subscription = authState.data.subscription;
+    }).catch(() => {
+      if (active) { setStatus('configuration-error'); setMessage(copyRef.current.config); }
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
-      if (!active) return;
-      if (nextSession && event === 'SIGNED_IN' && hasVerificationCallback) {
-        setSession(nextSession); setVerificationActive(true); setStatus('verified'); setMessage(copyRef.current.verified);
-      } else if (!nextSession) {
-        setSession(null); setVerificationActive(false); setStatus('ready'); setMessage(copyRef.current.ready);
-      }
-    });
-    return () => { active = false; subscription.unsubscribe(); };
+    return () => { active = false; subscription?.unsubscribe(); };
   }, []);
 
   async function sendVerification(event) {
@@ -264,7 +281,7 @@ function DeleteAccountPage() {
   const canDelete = confirmation === 'DELETE' && acknowledged && !submitting;
   const statusClass = ['error', 'configuration-error'].includes(status) ? 'delete-status error' : status === 'success' ? 'delete-status success' : 'delete-status';
   return <>
-    <header className="header"><div className="nav wrap"><a className="brand" href="/" aria-label="EkBill home"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><div className="delete-header-actions"><WebsiteLanguageControl lang={lang} onChange={changeDeleteLanguage}/><a className="button button-dark" href="/">{copy.back}</a></div></div></header>
+    <header className="header"><div className="nav wrap"><a className="brand" href="/" aria-label="EkBill home"><LogoImage/><span>EkBill</span></a><div className="delete-header-actions"><WebsiteLanguageControl lang={lang} onChange={changeDeleteLanguage}/><a className="button button-dark" href="/">{copy.back}</a></div></div></header>
     <main className="delete-page"><div className="wrap delete-wrap">
       <div className="delete-hero"><div className="eyebrow"><i/> {copy.eyebrow}</div><h1>{copy.heading}</h1><p>{copy.intro}</p></div>
       <section className="delete-card"><h2>{copy.deletedTitle}</h2><p>{copy.deleted1}</p><p>{copy.deleted2}</p><p>{copy.deleted3}</p></section>
@@ -275,7 +292,7 @@ function DeleteAccountPage() {
         <p className="delete-help">{copy.help} <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
       </section>
     </div></main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><p>{copy.footer}</p><a href="/privacy-policy">{copy.privacyLink}</a><a href="/terms-of-service">{lang === 'hi' ? 'सेवा की शर्तें' : lang === 'te' ? 'సేవా నిబంధనలు' : 'Terms of Service'}</a><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="/"><LogoImage/><span>EkBill</span></a><p>{copy.footer}</p><a href="/privacy-policy">{copy.privacyLink}</a><a href="/terms-of-service">{lang === 'hi' ? 'सेवा की शर्तें' : lang === 'te' ? 'సేవా నిబంధనలు' : 'Terms of Service'}</a><a href={`mailto:${supportEmail}`}>{supportEmail}</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
   </>;
 }
 
@@ -448,7 +465,7 @@ function PrivacyPolicyPage() {
 
   return <>
     <header className="header"><div className="nav wrap">
-      <a className="brand" href="/" aria-label="EkBill home"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
+      <a className="brand" href="/" aria-label="EkBill home"><LogoImage/><span>EkBill</span></a>
       <div className="delete-header-actions">
         <WebsiteLanguageControl lang={lang} onChange={changePolicyLanguage}/>
         <a className="button button-dark" href="/">{copy.back}</a>
@@ -497,7 +514,7 @@ function PrivacyPolicyPage() {
       </section>
     </div></main>
     <footer className="footer"><div className="wrap footer-inner">
-      <a className="brand" href="/"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
+      <a className="brand" href="/"><LogoImage/><span>EkBill</span></a>
       <p>{copy.footer}</p>
       <a href="/delete-account">{copy.deleteLink}</a>
       <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
@@ -541,22 +558,22 @@ function App() {
   }
   return <>
     <header className="header"><div className="nav wrap">
-      <a className="brand" href="#top" aria-label="EkBill"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a>
+      <a className="brand" href="#top" aria-label="EkBill"><LogoImage/><span>EkBill</span></a>
       <nav className={menu?'nav-links show':'nav-links'}>{t.nav.map((label,i)=><a key={navIds[i]} href={navIds[i]} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-delete-link" href="/delete-account" onClick={()=>setMenu(false)}>{lang==='hi'?'खाता हटाएं':lang==='te'?'ఖాతాను తొలగించండి':'Delete account'}</a></nav>
       <div className="nav-actions"><div className="language-control" ref={languageMenuRef}><button className="language-trigger" type="button" aria-label="Choose website language" aria-haspopup="listbox" aria-expanded={languageMenuOpen} onClick={()=>setLanguageMenuOpen(!languageMenuOpen)}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>{lang==='en'?'English':lang==='hi'?'हिन्दी':'తెలుగు'}</span><svg className="language-caret" aria-hidden="true" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>{languageMenuOpen&&<div className="language-popover" role="listbox" aria-label="Website language"><div className="language-popover-title">{lang==='en'?'Website language':lang==='hi'?'वेबसाइट की भाषा':'వెబ్‌సైట్ భాష'}</div>{[['en','English','EN'],['hi','हिन्दी','HI'],['te','తెలుగు','TE']].map(([code,label,short])=><button type="button" role="option" aria-selected={lang===code} className={lang===code?'language-option selected':'language-option'} key={code} onClick={()=>changeLanguage(code)}><span className="language-option-name"><b>{label}</b><small>{short}</small></span><span className="language-check">{lang===code?'✓':''}</span></button>)}</div>}</div><DownloadLink label={t.download} className="button button-dark"/><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label={lang==='en'?'Toggle navigation':lang==='hi'?'मेन्यू खोलें':'మెనూ తెరవండి'}>{menu?'×':'☰'}</button></div>
     </div></header>
     <main id="top">
-      <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><i/> {t.heroEyebrow}</div><h1>{t.heroTitle}</h1><p>{t.heroText}</p><div className="hero-buttons"><DownloadLink label={t.download}/><a className="button button-outline" href="#features">{t.explore} <span>↘</span></a></div><div className="hero-notes">{t.heroNotes.map((x,i)=><span key={x}>{['◉','⌁','₹'][i]} {x}</span>)}</div></div><div className="hero-visual"><img className="hero-screenshot" src="/assets/business-overview.png" alt={lang==='en'?'EkBill business overview app screen':lang==='hi'?'EkBill व्यवसाय ओवरव्यू ऐप स्क्रीन':'EkBill వ్యాపార అవలోకనం యాప్ స్క్రీన్'} /></div></div></section>
+ <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><i/> {t.heroEyebrow}</div><h1>{t.heroTitle}</h1><p>{t.heroText}</p><div className="hero-buttons"><DownloadLink label={t.download}/><a className="button button-outline" href="#features">{t.explore} <span>↘</span></a></div><div className="hero-notes">{t.heroNotes.map((x,i)=><span key={x}>{['◉','⌁','₹'][i]} {x}</span>)}</div></div><div className="hero-visual"><picture className="hero-picture"><source srcSet="/assets/business-overview.webp" type="image/webp"/><img className="hero-screenshot" src="/assets/business-overview.png" width="1024" height="1536" decoding="async" alt={lang==='en'?'EkBill business overview app screen':lang==='hi'?'EkBill व्यवसाय ओवरव्यू ऐप स्क्रीन':'EkBill వ్యాపార అవలోకనం యాప్ స్క్రీన్'} /></picture></div></div></section>
       <section className="trust-strip"><div className="wrap trust-inner">{t.strip.map((x,i)=>i===0?<span key={x}>{x}</span>:<b key={x}>{x}</b>)}</div></section>
       <section className="section wrap" id="features"><div className="section-heading"><div><div className="eyebrow">{t.featureEyebrow}</div><h2>{t.featureTitle}</h2></div><p>{t.featureIntro}</p></div><div className="feature-layout"><div className="feature-tabs">{t.features.map((f,i)=><button key={i} className={activeFeature===i?'feature-tab selected':'feature-tab'} onClick={()=>setActiveFeature(i)}><span>{['▤','◎','↗','⌁','Aa','⌑'][i]}</span><b>{f[0]}</b><i>↗</i></button>)}</div><article className="feature-detail"><div className="detail-icon">{['▤','◎','↗','⌁','Aa','⌑'][activeFeature]}</div><div className="eyebrow">{String(activeFeature+1).padStart(2,'0')} / 06</div><h3>{t.features[activeFeature][0]}</h3><p>{t.features[activeFeature][1]}</p><div className="detail-more">{t.features[activeFeature][2]}</div><a href="#how">{t.featureLink} <span>→</span></a></article></div></section>
       <section className="workflow" id="how"><div className="wrap workflow-grid"><div><div className="eyebrow">{t.flowEyebrow}</div><h2>{t.flowTitle}</h2><p>{t.flowText}</p><ol className="steps">{t.steps.map(([title,desc],i)=><li key={title}><b>0{i+1}</b><span><strong>{title}</strong><small>{desc}</small></span></li>)}</ol></div><div className="phone-wrap"><div className="phone"><div className="phone-top"><span>HARVEST</span><span>⌁　▣　♧</span></div><div className="search">⌕　 {t.phoneSearch}</div><small className="count">6 {t.phoneCustomers}</small><div className="customer-list">{customers.slice(0,4).map(([initial,name,phone,balance])=><div className="customer" key={name}><span className="initial">{initial}</span><span className="customer-name"><b>{name}</b><small>{phone}</small></span><span className={balance?'due':'clear'}>{balance||t.clear}</span></div>)}</div><div className="phone-tabs">{t.tabs.map((label,i)=><span className={i===1?'on':''} key={label}>{['▦','♙','₹','▣'][i]}<small>{label}</small></span>)}</div></div><div className="phone-caption">{t.phoneCaption}</div></div></div></section>
       <section className="invoice-section" id="invoice"><div className="wrap invoice-grid"><div className="invoice-copy"><div className="eyebrow">{t.invoiceEyebrow}</div><h2>{t.invoiceTitle}</h2><p>{t.invoiceIntro}</p><div className="invoice-points">{t.invoicePoints.map(x=><span key={x}>✓ {x}</span>)}</div><button className="text-button" onClick={()=>setInvoiceOpen(!invoiceOpen)}>{invoiceOpen?t.hideDetails:t.showDetails} <span>{invoiceOpen?'−':'+'}</span></button>{invoiceOpen&&<div className="invoice-explainer">{t.invoiceExplain}</div>}</div><article className="invoice-paper"><div className="invoice-top"><div><div className="shop-mark">H</div><h3>HARVEST grocer</h3><small>{t.quality}</small><p>987654321 · example123@gmail.com<br/>shop 4, #Main, Hyderabad<br/><b>GSTIN: 36AAAAA0000A1Z0</b></p></div><div className="invoice-id"><span>{lang==='en'?'INVOICE':lang==='hi'?'इनवॉइस':'ఇన్‌వాయిస్'}</span><b>OB-000001</b><small>{t.date}: 09/10/2026</small><small>{t.dueDate}: 10/10/2026</small><i>{t.unpaid}</i></div></div><div className="note-line"><b>{t.note}</b> {t.thankYou}</div><div className="billto"><small>{t.billTo}</small><b>Aadesh (Room Mate)</b><span>Phone: 7972000826</span></div><div className="items"><div className="item-row item-head"><span>{t.item}</span><span>{t.qty}</span><span>{t.unitPrice}</span><span>{t.amount}</span></div><div className="item-row"><span>Oxy Pesticides</span><span>1</span><span>₹580.00</span><span>₹580.00</span></div><div className="item-row"><span>Nitro Fertilizers</span><span>1</span><span>₹850.00</span><span>₹850.00</span></div><div className="item-row"><span>Seeds</span><span>1</span><span>₹550.00</span><span>₹550.00</span></div><div className="item-row"><span>Multigrain chemicals</span><span>12</span><span>₹547.00</span><span>₹6,564.00</span></div></div><div className="invoice-totals"><div><span>{t.subtotal}</span><b>₹8,544.00</b></div><div><span>{t.discount}</span><b>− ₹20.00</b></div><div><span>{t.interest}</span><b>₹6.00</b></div><div className="total"><span>{t.total}</span><b>₹8,530.00</b></div><div className="balance"><span>{t.balance}</span><b>₹8,530.00</b></div></div><div className="upi-box"><div className="qr">▦</div><div><b>{t.payUpi}</b><span>{t.scan}</span><strong>UPI ID: 987654321@upi</strong><small>{t.account}: Asraf</small></div></div></article></div></section>
       <section className="customer-section" id="customers"><div className="wrap customer-grid"><div><div className="eyebrow">{t.customerEyebrow}</div><h2>{t.customerTitle}</h2><p>{t.customerIntro}</p><a className="text-button" href="#how">{t.customerLink} <span>→</span></a></div><div className="ledger-card"><div className="ledger-head"><div><b>{t.customerList}</b><small>{t.customerSubtitle}</small></div><span>⌕</span></div>{customers.map(([initial,name,phone,balance])=><div className="ledger-row" key={name}><span className="initial">{initial}</span><span className="customer-name"><b>{name}</b><small>{phone}</small></span><span className={balance?'due':'clear'}>{balance||t.clear}</span></div>)}</div></div></section>
       <section className="contact-section" id="contact"><div className="wrap contact-grid"><div><div className="eyebrow">{t.careEyebrow}</div><h2>{t.careTitle}</h2><p>{t.careText}</p><a className="support-email" href="mailto:onebill.support@gmail.com">onebill.support@gmail.com ↗</a><div className="contact-note">{t.careNote}</div></div><form className="contact-form" onSubmit={submitContact}><label>{t.name}<input name="name" autoComplete="name" required maxLength="100" placeholder={t.namePlaceholder}/></label><label>{t.email}<input name="email" type="email" autoComplete="email" required maxLength="200" placeholder={t.emailPlaceholder}/></label><label>{t.topic}<select name="topic" required>{t.topics.map(x=><option key={x}>{x}</option>)}</select></label><label>{t.message}<textarea name="message" required minLength="10" maxLength="4000" rows="5" placeholder={t.messagePlaceholder}/></label><button className="button button-primary" type="submit">{t.continueEmail} <span>→</span></button>{contactNotice&&<p className="contact-notice" role="status">{contactNotice}</p>}</form></div></section>
-      <section className="faq-section wrap" id="faq"><div className="section-heading"><div><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div><p>{t.faqIntro}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setFaq(faq===i?-1:i)}><b>{q}</b><span>{faq===i?'−':'+'}</span></button>{faq===i&&<p>{a}</p>}</div>)}</div></section>
+      <section className="faq-section wrap" id="faq"><div className="section-heading"><div><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div><p>{t.faqIntro}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><div className="faq-row" key={q}><button aria-expanded={faq===i} aria-controls={`faq-answer-${i}`} onClick={()=>setFaq(faq===i?-1:i)}><b>{q}</b><span aria-hidden="true">{faq===i?'−':'+'}</span></button>{faq===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></section>
       <section className="download-section" id="download"><div className="wrap download-inner"><div><div className="eyebrow">{t.ready}</div><h2>{t.readyTitle}</h2><p>{t.readyText}</p></div><div className="download-action"><DownloadLink label={t.download}/><small>{t.installNote}</small><span>{t.waiting}</span></div></div></section>
     </main>
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img src="/assets/ekbill-logo.png" alt=""/><span>EkBill</span></a><p>{t.footer}</p><a href="/privacy-policy">{lang==='hi'?'गोपनीयता नीति':lang==='te'?'గోప్యతా విధానం':'Privacy policy'}</a><a href="/terms-of-service">{lang==='hi'?'सेवा की शर्तें':lang==='te'?'సేవా నిబంధనలు':'Terms of Service'}</a><a href="/delete-account">{lang==='hi'?'खाता हटाएं':lang==='te'?'ఖాతాను తొలగించండి':'Delete account'}</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><LogoImage/><span>EkBill</span></a><p>{t.footer}</p><a href="/privacy-policy">{lang==='hi'?'गोपनीयता नीति':lang==='te'?'గోప్యతా విధానం':'Privacy policy'}</a><a href="/terms-of-service">{lang==='hi'?'सेवा की शर्तें':lang==='te'?'సేవా నిబంధనలు':'Terms of Service'}</a><a href="/delete-account">{lang==='hi'?'खाता हटाएं':lang==='te'?'ఖాతాను తొలగించండి':'Delete account'}</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
   </>;
 }
 
@@ -611,7 +628,7 @@ function ResetPasswordRedirectPage() {
             </button>
           ))}
         </div>
-        <img src="/assets/ekbill-logo.png" alt="EkBill" style={{ width: 56, height: 56, margin: '0 auto 16px' }} />
+        <LogoImage alt="EkBill" style={{ width: 56, height: 56, margin: '0 auto 16px' }} />
         <h1 style={{ fontSize: 22, marginBottom: 10 }}>{copy.title}</h1>
         <p style={{ opacity: 0.8, lineHeight: 1.5, marginBottom: 22 }}>{copy.desc}</p>
         <a className="button" href={appDeepLink} style={{ display: 'inline-block', marginBottom: 14 }}>
