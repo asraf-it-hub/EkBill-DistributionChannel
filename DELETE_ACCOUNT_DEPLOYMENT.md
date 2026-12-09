@@ -18,7 +18,7 @@ Do **not** set `SUPABASE_SERVICE_ROLE_KEY`, a database password, or any other pr
 ## Supabase configuration
 
 1. Ensure the Email provider is enabled and can send magic-link emails.
-2. Add `https://ekbill.app/delete-account` to Supabase Auth's allowed Redirect URLs. Add the corresponding Cloudflare preview URL only if testing there.
+2. Add `https://ekbill.pages.dev/delete-account` to Supabase Auth's allowed Redirect URLs. Add the corresponding Cloudflare preview URL only if testing there.
 3. Deploy the already-audited function and its migration if they are not deployed:
 
    ```sh
