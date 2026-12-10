@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { enableAnalytics, getAnalyticsConsent, recordAnalyticsConsent, trackDownloadClick, trackPageView } from './analytics';
 import './styles.css';
+import './support.css';
 
 const apkFile = 'https://github.com/asraf-it-hub/OneBill-DistributionChannel/releases/download/v1.0.0/app-arm64-v8a-release.apk';
 const supportEmail = 'onebill.support@gmail.com';
@@ -119,7 +120,7 @@ const content = {
     invoiceEyebrow: 'A BILL YOUR CUSTOMER CAN READ', invoiceTitle: <>Every number,<br/><em>in its place.</em></>, invoiceIntro: 'A good invoice answers the important questions quickly: what was supplied, what it cost, and what remains to pay.', invoicePoints: ['Itemized products', 'Discount and interest', 'Balance due', 'UPI payment details'], showDetails: 'Explore invoice details', hideDetails: 'Hide invoice details', invoiceExplain: 'The sample below is based on the invoice layout and fields shown in your app screenshot. Shop, customer, item and payment values are illustrative examples from the supplied sample.',
     quality: 'Quality groceries', billTo: 'BILL TO', note: 'NOTE:', thankYou: 'Thank you', date: 'Date', dueDate: 'Due', unpaid: 'UNPAID', item: 'Item', qty: 'Qty', unitPrice: 'Unit price', amount: 'Amount', subtotal: 'Subtotal', discount: 'Discount', interest: 'Interest', total: 'Total', balance: 'BALANCE DUE', payUpi: 'PAY VIA UPI', scan: 'Scan with any UPI app to pay', account: 'Account holder',
     customerEyebrow: 'CUSTOMER LEDGER', customerTitle: <>Know who’s clear<br/>and who’s <em>due.</em></>, customerIntro: 'The customer list makes outstanding balances easy to spot. Open a customer to review their bills and payment history.', customerLink: 'Explore the daily flow', customerList: 'Customers', customerSubtitle: 'Your customer list', clear: 'Clear',
-    careEyebrow: 'HERE TO HELP', careTitle: <>Talk to <em>EkBill.</em></>, careText: 'Questions, feedback or a problem with the app? Send our customer care team a message. We’ll open a ready-to-send email addressed to our support inbox.', careNote: 'Your email app will ask you to send the message. Nothing is sent until you confirm.', name: 'Your name', email: 'Email address', topic: 'What can we help with?', topics: ['App question', 'Billing or invoice issue', 'Customer account issue', 'Feedback or suggestion', 'Other'], message: 'Message', namePlaceholder: 'Name', emailPlaceholder: 'you@example.com', messagePlaceholder: 'Tell us a little about what you need…', continueEmail: 'Continue to email', contactNotice: 'Your email app should open with the message ready. Review it and tap Send to contact EkBill support.',
+    careEyebrow: 'HERE TO HELP', careTitle: <>Talk to <em>EkBill.</em></>, careText: 'Questions, feedback or a problem with the app? Send our customer care team a secure support request directly from this website.', careNote: 'Include enough detail for our team to understand and investigate your request.', name: 'Your name', email: 'Email address', topic: 'What can we help with?', topics: ['App question', 'Billing or invoice issue', 'Customer account issue', 'Feedback or suggestion', 'Other'], message: 'Message', namePlaceholder: 'Name', emailPlaceholder: 'you@example.com', messagePlaceholder: 'Tell us a little about what you need…', continueEmail: 'Open support form', contactNotice: '',
     faqEyebrow: 'GOOD TO KNOW', faqTitle: <>Questions, <em>answered.</em></>, faqIntro: 'A few useful details about using EkBill on your Android phone.', faqs: [
       ['Can I use EkBill without internet?', 'Yes. Billing data is stored locally with SQLite, so core workflows work offline. Cloud sync depends on the app’s Supabase configuration and an internet connection.'],
       ['Can I share an invoice with a customer?', 'Invoices can be previewed or exported as PDF and shared from the app. The invoice can also show a UPI QR when payment details are set up.'],
@@ -143,7 +144,7 @@ const content = {
     flowEyebrow: 'रोज़ का आसान तरीका', flowTitle: <>ग्राहक से लेकर<br/><em>भुगतान तक।</em></>, flowText: 'पूरा काम एक ही जगह रखें: बिल बनाएँ, साझा करें और भुगतान मिलने पर दर्ज करें।', steps: [['ग्राहक जोड़ें', 'संपर्क जानकारी और बकाया साथ रखें।'], ['बिल बनाएँ और साझा करें', 'स्पष्ट कुल राशि वाला PDF देखें या साझा करें।'], ['भुगतान दर्ज करें', 'ग्राहक खाते में बची राशि देखें।']], phoneSearch: 'ग्राहक खोजें', phoneCustomers: 'ग्राहक', phoneCaption: 'ग्राहक सूची · ऐप का नमूना', tabs: ['डैशबोर्ड', 'ग्राहक', 'आय', 'खर्च'],
     invoiceEyebrow: 'ग्राहक के लिए स्पष्ट बिल', invoiceTitle: <>हर राशि,<br/><em>साफ़-साफ़।</em></>, invoiceIntro: 'अच्छा इनवॉइस तुरंत बताता है कि क्या दिया गया, उसकी कीमत क्या है और कितना भुगतान बाकी है।', invoicePoints: ['आइटम का विवरण', 'छूट और ब्याज', 'बाकी राशि', 'UPI भुगतान विवरण'], showDetails: 'इनवॉइस विवरण देखें', hideDetails: 'विवरण छिपाएँ', invoiceExplain: 'यह नमूना आपके ऐप स्क्रीनशॉट के इनवॉइस लेआउट पर आधारित है। दुकान, ग्राहक, आइटम और भुगतान की जानकारी दिए गए उदाहरण से ली गई है।', quality: 'अच्छी किराना सामग्री', billTo: 'ग्राहक', note: 'नोट:', thankYou: 'धन्यवाद', date: 'तारीख', dueDate: 'देय तिथि', unpaid: 'बकाया', item: 'आइटम', qty: 'मात्रा', unitPrice: 'प्रति इकाई मूल्य', amount: 'राशि', subtotal: 'उप-योग', discount: 'छूट', interest: 'ब्याज', total: 'कुल', balance: 'बाकी राशि', payUpi: 'UPI से भुगतान करें', scan: 'किसी भी UPI ऐप से स्कैन करें', account: 'खाताधारक',
     customerEyebrow: 'ग्राहक खाता', customerTitle: <>जानें किसका खाता<br/><em>साफ़ है, किसका बाकी।</em></>, customerIntro: 'ग्राहक सूची में बकाया राशि आसानी से देखें। बिल और भुगतान इतिहास देखने के लिए ग्राहक खोलें।', customerLink: 'रोज़ का तरीका देखें', customerList: 'ग्राहक', customerSubtitle: 'आपकी ग्राहक सूची', clear: 'बाकी नहीं',
-    careEyebrow: 'हम मदद के लिए हैं', careTitle: <><em>EkBill से</em> बात करें।</>, careText: 'ऐप के बारे में सवाल, सुझाव या कोई समस्या है? हमारी ग्राहक सहायता टीम को संदेश भेजें। आपके ईमेल ऐप में सहायता पते के साथ तैयार ईमेल खुलेगा।', careNote: 'ईमेल भेजने के लिए आपके ईमेल ऐप में पुष्टि करनी होगी। आपकी पुष्टि के बिना कुछ नहीं भेजा जाएगा।', name: 'आपका नाम', email: 'ईमेल पता', topic: 'हम किसमें मदद करें?', topics: ['ऐप से जुड़ा सवाल', 'बिलिंग या इनवॉइस समस्या', 'ग्राहक खाते की समस्या', 'सुझाव या प्रतिक्रिया', 'अन्य'], message: 'संदेश', namePlaceholder: 'नाम', emailPlaceholder: 'you@example.com', messagePlaceholder: 'बताएँ कि आपको किस चीज़ में मदद चाहिए…', continueEmail: 'ईमेल पर आगे बढ़ें', contactNotice: 'आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। EkBill सहायता से संपर्क करने के लिए संदेश देखें और भेजें पर टैप करें।',
+    careEyebrow: 'हम मदद के लिए हैं', careTitle: <><em>EkBill से</em> बात करें।</>, careText: 'ऐप के बारे में सवाल, सुझाव या कोई समस्या है? इस वेबसाइट से सीधे सुरक्षित सहायता रिक्वेस्ट भेजें।', careNote: 'अपनी समस्या समझने और जांचने में मदद के लिए पर्याप्त जानकारी दें।', name: 'आपका नाम', email: 'ईमेल पता', topic: 'हम किसमें मदद करें?', topics: ['ऐप से जुड़ा सवाल', 'बिलिंग या इनवॉइस समस्या', 'ग्राहक खाते की समस्या', 'सुझाव या प्रतिक्रिया', 'अन्य'], message: 'संदेश', namePlaceholder: 'नाम', emailPlaceholder: 'बताएँ कि आपको किस चीज़ में मदद चाहिए…', continueEmail: 'सहायता फ़ॉर्म खोलें', contactNotice: '',
     faqEyebrow: 'जानने योग्य बातें', faqTitle: <><em>सवालों के जवाब।</em></>, faqIntro: 'Android पर EkBill इस्तेमाल करने की कुछ उपयोगी जानकारी।', faqs: [
       ['क्या EkBill बिना इंटरनेट चलता है?', 'हाँ। बिलिंग डेटा SQLite के साथ डिवाइस पर रहता है, इसलिए मुख्य सुविधाएँ ऑफ़लाइन काम करती हैं। क्लाउड सिंक के लिए Supabase कॉन्फ़िगरेशन और इंटरनेट कनेक्शन ज़रूरी है।'],
       ['क्या मैं ग्राहक को इनवॉइस भेज सकता हूँ?', 'ऐप से इनवॉइस का PDF प्रीव्यू, एक्सपोर्ट और साझा किया जा सकता है। भुगतान विवरण सेट होने पर इनवॉइस में UPI QR भी दिख सकता है।'],
@@ -182,6 +183,77 @@ const customers = [
   ['A', 'Ananya Pandey', '8653256899', '₹2,580'], ['K', 'Khaja Hussain', '9080705060', ''],
   ['R', 'Ramesh kumar', '9876543210', '₹1,500'], ['S', 'Suraj', '9638692558', ''],
 ];
+const supportCopy = {
+  en: {
+    title: 'Contact EkBill support', intro: 'Tell us what happened and our support team will receive your request securely.', name: 'Full name', email: 'Email address', category: 'Issue category', subject: 'Subject', description: 'Detailed description', namePlaceholder: 'Your name', emailPlaceholder: 'you@example.com', subjectPlaceholder: 'Briefly describe the issue', descriptionPlaceholder: 'Include the steps, device, and any details that may help us understand the issue.', submit: 'Submit support request', cancel: 'Cancel', close: 'Close', submitting: 'Submitting…', successTitle: 'Your support request was submitted', successText: 'Our support team received your request. Keep this ticket ID for reference.', ticket: 'Ticket ID:', emailNote: 'A confirmation email may be sent if email delivery is configured.', error: 'We could not submit your request. Please try again later.', categories: [['account_login', 'Account & Login'], ['app_issues_bugs', 'App Issues / Bugs'], ['data_sync', 'Data Sync'], ['invoice_billing', 'Invoice / Billing'], ['feature_request', 'Feature Request'], ['security_privacy', 'Security & Privacy'], ['general_support', 'General Support'], ['other', 'Other']], choose: 'Choose a category', maxDescription: 'Maximum 5,000 characters.',
+  },
+  hi: {
+    title: 'EkBill सहायता से संपर्क करें', intro: 'अपनी समस्या बताएं। आपकी सहायता रिक्वेस्ट सुरक्षित रूप से हमारी टीम तक पहुंचेगी।', name: 'पूरा नाम', email: 'ईमेल पता', category: 'समस्या की श्रेणी', subject: 'विषय', description: 'समस्या का विवरण', namePlaceholder: 'आपका नाम', emailPlaceholder: 'you@example.com', subjectPlaceholder: 'समस्या संक्षेप में लिखें', descriptionPlaceholder: 'समस्या समझने में मदद के लिए चरण, डिवाइस और अन्य जानकारी लिखें।', submit: 'सहायता रिक्वेस्ट भेजें', cancel: 'रद्द करें', close: 'बंद करें', submitting: 'भेजा जा रहा है…', successTitle: 'आपकी सहायता रिक्वेस्ट भेज दी गई', successText: 'हमारी सहायता टीम को आपकी रिक्वेस्ट मिल गई है। इस टिकट आईडी को सुरक्षित रखें।', ticket: 'टिकट आईडी:', emailNote: 'ईमेल सुविधा कॉन्फ़िगर होने पर पुष्टि ईमेल भेजा जा सकता है।', error: 'रिक्वेस्ट भेजी नहीं जा सकी। कृपया बाद में फिर कोशिश करें।', categories: [['account_login', 'खाता और साइन-इन'], ['app_issues_bugs', 'ऐप समस्या / बग'], ['data_sync', 'डेटा सिंक'], ['invoice_billing', 'इनवॉइस / बिलिंग'], ['feature_request', 'फीचर रिक्वेस्ट'], ['security_privacy', 'सुरक्षा और गोपनीयता'], ['general_support', 'सामान्य सहायता'], ['other', 'अन्य']], choose: 'श्रेणी चुनें', maxDescription: 'अधिकतम 5,000 अक्षर।',
+  },
+  te: {
+    title: 'EkBill సహాయాన్ని సంప్రదించండి', intro: 'మీ సమస్యను వివరించండి. మీ సహాయ అభ్యర్థన మా బృందానికి సురక్షితంగా చేరుతుంది.', name: 'పూర్తి పేరు', email: 'ఇమెయిల్ చిరునామా', category: 'సమస్య వర్గం', subject: 'విషయం', description: 'సమస్య వివరాలు', namePlaceholder: 'మీ పేరు', emailPlaceholder: 'you@example.com', subjectPlaceholder: 'సమస్యను సంక్షిప్తంగా రాయండి', descriptionPlaceholder: 'సమస్యను అర్థం చేసుకోవడానికి దశలు, పరికరం మరియు ఇతర వివరాలను ఇవ్వండి.', submit: 'సహాయ అభ్యర్థన పంపండి', cancel: 'రద్దు', close: 'మూసివేయండి', submitting: 'పంపుతోంది…', successTitle: 'మీ సహాయ అభ్యర్థన పంపబడింది', successText: 'మా సహాయ బృందానికి మీ అభ్యర్థన అందింది. ఈ టికెట్ IDని భద్రపరచండి.', ticket: 'టికెట్ ID:', emailNote: 'ఇమెయిల్ డెలివరీ కాన్ఫిగర్ చేసి ఉంటే నిర్ధారణ ఇమెయిల్ పంపబడవచ్చు.', error: 'మీ అభ్యర్థనను పంపలేకపోయాం. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.', categories: [['account_login', 'ఖాతా & సైన్-ఇన్'], ['app_issues_bugs', 'యాప్ సమస్య / బగ్'], ['data_sync', 'డేటా సింక్'], ['invoice_billing', 'ఇన్‌వాయిస్ / బిల్లింగ్'], ['feature_request', 'ఫీచర్ అభ్యర్థన'], ['security_privacy', 'భద్రత & గోప్యత'], ['general_support', 'సాధారణ సహాయం'], ['other', 'ఇతర']], choose: 'వర్గాన్ని ఎంచుకోండి', maxDescription: 'గరిష్టంగా 5,000 అక్షరాలు.',
+  },
+};
+
+function SupportTicketDialog({ lang, onClose }) {
+  const copy = supportCopy[lang] || supportCopy.en;
+  const submissionKey = useRef(globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
+  const [form, setForm] = useState({ name: '', email: '', category: '', subject: '', description: '' });
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const [ticketNumber, setTicketNumber] = useState('');
+
+  useEffect(() => {
+    function closeOnEscape(event) { if (event.key === 'Escape' && status !== 'submitting') onClose(); }
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [onClose, status]);
+
+  function updateField(event) {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    setError('');
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    if (status === 'submitting') return;
+    setStatus('submitting');
+    setError('');
+    try {
+      const response = await fetch(`${supabaseUrl}/functions/v1/submit-support-ticket`, {
+        method: 'POST',
+        headers: { apikey: supabaseAnonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, submissionKey: submissionKey.current }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success !== true || !result.ticketNumber) throw new Error(result.error || copy.error);
+      setTicketNumber(result.ticketNumber);
+      setStatus('success');
+    } catch (_) {
+      setStatus('error');
+      setError(copy.error);
+    }
+  }
+
+  return <div className="support-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && status !== 'submitting') onClose(); }}>
+    <section className="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-dialog-title">
+      <button className="support-modal-close" type="button" aria-label={copy.close} onClick={onClose} disabled={status === 'submitting'}>×</button>
+      {status === 'success' ? <div className="support-success"><div className="support-success-icon">✓</div><h2 id="support-dialog-title">{copy.successTitle}</h2><p>{copy.successText}</p><p className="support-ticket-number"><span>{copy.ticket}</span> <strong>{ticketNumber}</strong></p><p className="support-email-note">{copy.emailNote}</p><button className="button button-primary" type="button" onClick={onClose}>{copy.close}</button></div> : <>
+        <div className="support-modal-heading"><div className="eyebrow"><i/> EkBill support</div><h2 id="support-dialog-title">{copy.title}</h2><p>{copy.intro}</p></div>
+        <form className="support-ticket-form" onSubmit={submit}>
+          <label>{copy.name}<input name="name" value={form.name} onChange={updateField} required maxLength={100} autoComplete="name" placeholder={copy.namePlaceholder}/></label>
+          <label>{copy.email}<input name="email" type="email" value={form.email} onChange={updateField} required maxLength={254} autoComplete="email" placeholder={copy.emailPlaceholder}/></label>
+          <label>{copy.category}<select name="category" value={form.category} onChange={updateField} required><option value="">{copy.choose}</option>{copy.categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label>{copy.subject}<input name="subject" value={form.subject} onChange={updateField} required maxLength={200} placeholder={copy.subjectPlaceholder}/></label>
+          <label className="support-ticket-wide">{copy.description}<textarea name="description" value={form.description} onChange={updateField} required maxLength={5000} rows={6} placeholder={copy.descriptionPlaceholder}/><small>{copy.maxDescription}</small></label>
+          {error && <p className="support-form-error" role="alert">{error}</p>}
+          <div className="support-modal-actions"><button className="button button-outline" type="button" onClick={onClose} disabled={status === 'submitting'}>{copy.cancel}</button><button className="button button-primary" type="submit" disabled={status === 'submitting'}>{status === 'submitting' ? copy.submitting : copy.submit}</button></div>
+        </form>
+      </>}
+    </section>
+  </div>;
+}
+
 function DownloadLink({ label, className = 'button button-primary' }) { return <a className={className} href={apkFile} download="EkBill.apk" onClick={() => trackDownloadClick(label, apkFile)}><span>↓</span> {label}</a>; }
 
 function WebsiteLanguageControl({ lang, onChange }) {
@@ -531,7 +603,7 @@ function App() {
   const [activeFeature, setActiveFeature] = useState(0);
   const [invoiceOpen, setInvoiceOpen] = useState(false);
   const [faq, setFaq] = useState(-1);
-  const [contactNotice, setContactNotice] = useState('');
+  const [supportOpen, setSupportOpen] = useState(false);
   const t = content[lang] || content.en;
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -547,15 +619,6 @@ function App() {
   }, []);
   const navIds = ['#features', '#how', '#invoice', '#contact', '/privacy-policy', '#faq'];
   function changeLanguage(value) { setLang(value); localStorage.setItem('onebill-site-language', value); setLanguageMenuOpen(false); }
-  function submitContact(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = `[EkBill customer care] ${form.get('topic')}: ${form.get('name')}`;
-    const body = `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nTopic: ${form.get('topic')}\n\nMessage:\n${form.get('message')}`;
-    window.location.href = `mailto:onebill.support@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setContactNotice(t.contactNotice);
-    event.currentTarget.reset();
-  }
   return <>
     <header className="header"><div className="nav wrap">
       <a className="brand" href="#top" aria-label="EkBill"><LogoImage/><span>EkBill</span></a>
@@ -569,11 +632,12 @@ function App() {
       <section className="workflow" id="how"><div className="wrap workflow-grid"><div><div className="eyebrow">{t.flowEyebrow}</div><h2>{t.flowTitle}</h2><p>{t.flowText}</p><ol className="steps">{t.steps.map(([title,desc],i)=><li key={title}><b>0{i+1}</b><span><strong>{title}</strong><small>{desc}</small></span></li>)}</ol></div><div className="phone-wrap"><div className="phone"><div className="phone-top"><span>HARVEST</span><span>⌁　▣　♧</span></div><div className="search">⌕　 {t.phoneSearch}</div><small className="count">6 {t.phoneCustomers}</small><div className="customer-list">{customers.slice(0,4).map(([initial,name,phone,balance])=><div className="customer" key={name}><span className="initial">{initial}</span><span className="customer-name"><b>{name}</b><small>{phone}</small></span><span className={balance?'due':'clear'}>{balance||t.clear}</span></div>)}</div><div className="phone-tabs">{t.tabs.map((label,i)=><span className={i===1?'on':''} key={label}>{['▦','♙','₹','▣'][i]}<small>{label}</small></span>)}</div></div><div className="phone-caption">{t.phoneCaption}</div></div></div></section>
       <section className="invoice-section" id="invoice"><div className="wrap invoice-grid"><div className="invoice-copy"><div className="eyebrow">{t.invoiceEyebrow}</div><h2>{t.invoiceTitle}</h2><p>{t.invoiceIntro}</p><div className="invoice-points">{t.invoicePoints.map(x=><span key={x}>✓ {x}</span>)}</div><button className="text-button" onClick={()=>setInvoiceOpen(!invoiceOpen)}>{invoiceOpen?t.hideDetails:t.showDetails} <span>{invoiceOpen?'−':'+'}</span></button>{invoiceOpen&&<div className="invoice-explainer">{t.invoiceExplain}</div>}</div><article className="invoice-paper"><div className="invoice-top"><div><div className="shop-mark">H</div><h3>HARVEST grocer</h3><small>{t.quality}</small><p>987654321 · example123@gmail.com<br/>shop 4, #Main, Hyderabad<br/><b>GSTIN: 36AAAAA0000A1Z0</b></p></div><div className="invoice-id"><span>{lang==='en'?'INVOICE':lang==='hi'?'इनवॉइस':'ఇన్‌వాయిస్'}</span><b>OB-000001</b><small>{t.date}: 09/10/2026</small><small>{t.dueDate}: 10/10/2026</small><i>{t.unpaid}</i></div></div><div className="note-line"><b>{t.note}</b> {t.thankYou}</div><div className="billto"><small>{t.billTo}</small><b>Aadesh (Room Mate)</b><span>Phone: 7972000826</span></div><div className="items"><div className="item-row item-head"><span>{t.item}</span><span>{t.qty}</span><span>{t.unitPrice}</span><span>{t.amount}</span></div><div className="item-row"><span>Oxy Pesticides</span><span>1</span><span>₹580.00</span><span>₹580.00</span></div><div className="item-row"><span>Nitro Fertilizers</span><span>1</span><span>₹850.00</span><span>₹850.00</span></div><div className="item-row"><span>Seeds</span><span>1</span><span>₹550.00</span><span>₹550.00</span></div><div className="item-row"><span>Multigrain chemicals</span><span>12</span><span>₹547.00</span><span>₹6,564.00</span></div></div><div className="invoice-totals"><div><span>{t.subtotal}</span><b>₹8,544.00</b></div><div><span>{t.discount}</span><b>− ₹20.00</b></div><div><span>{t.interest}</span><b>₹6.00</b></div><div className="total"><span>{t.total}</span><b>₹8,530.00</b></div><div className="balance"><span>{t.balance}</span><b>₹8,530.00</b></div></div><div className="upi-box"><div className="qr">▦</div><div><b>{t.payUpi}</b><span>{t.scan}</span><strong>UPI ID: 987654321@upi</strong><small>{t.account}: Asraf</small></div></div></article></div></section>
       <section className="customer-section" id="customers"><div className="wrap customer-grid"><div><div className="eyebrow">{t.customerEyebrow}</div><h2>{t.customerTitle}</h2><p>{t.customerIntro}</p><a className="text-button" href="#how">{t.customerLink} <span>→</span></a></div><div className="ledger-card"><div className="ledger-head"><div><b>{t.customerList}</b><small>{t.customerSubtitle}</small></div><span>⌕</span></div>{customers.map(([initial,name,phone,balance])=><div className="ledger-row" key={name}><span className="initial">{initial}</span><span className="customer-name"><b>{name}</b><small>{phone}</small></span><span className={balance?'due':'clear'}>{balance||t.clear}</span></div>)}</div></div></section>
-      <section className="contact-section" id="contact"><div className="wrap contact-grid"><div><div className="eyebrow">{t.careEyebrow}</div><h2>{t.careTitle}</h2><p>{t.careText}</p><a className="support-email" href="mailto:onebill.support@gmail.com">onebill.support@gmail.com ↗</a><div className="contact-note">{t.careNote}</div></div><form className="contact-form" onSubmit={submitContact}><label>{t.name}<input name="name" autoComplete="name" required maxLength="100" placeholder={t.namePlaceholder}/></label><label>{t.email}<input name="email" type="email" autoComplete="email" required maxLength="200" placeholder={t.emailPlaceholder}/></label><label>{t.topic}<select name="topic" required>{t.topics.map(x=><option key={x}>{x}</option>)}</select></label><label>{t.message}<textarea name="message" required minLength="10" maxLength="4000" rows="5" placeholder={t.messagePlaceholder}/></label><button className="button button-primary" type="submit">{t.continueEmail} <span>→</span></button>{contactNotice&&<p className="contact-notice" role="status">{contactNotice}</p>}</form></div></section>
+      <section className="contact-section" id="contact"><div className="wrap contact-grid"><div><div className="eyebrow">{t.careEyebrow}</div><h2>{t.careTitle}</h2><p>{supportCopy[lang].intro}</p><div className="contact-note">{supportCopy[lang].emailNote}</div></div><div className="support-options"><article className="support-option"><div className="support-option-icon" aria-hidden="true">✉</div><div><h3>{lang==='hi'?'ईमेल सहायता':lang==='te'?'ఇమెయిల్ సహాయం':'Email support'}</h3><p>{lang==='hi'?'अपने डिफ़ॉल्ट मेल ऐप से हमें सीधे ईमेल भेजें।':lang==='te'?'మీ డిఫాల్ట్ మెయిల్ యాప్ నుండి మాకు నేరుగా ఇమెయిల్ పంపండి.':'Send us an email directly from your default mail app.'}</p><a className="button button-outline" href={`mailto:${supportEmail}`}>{lang==='hi'?'ईमेल सहायता':lang==='te'?'ఇమెయిల్ సహాయం':'Email support'} <span>→</span></a></div></article><article className="support-option support-option-primary"><div className="support-option-icon" aria-hidden="true">✦</div><div><h3>{lang==='hi'?'सहायता टिकट भेजें':lang==='te'?'సహాయ టికెట్ పంపండి':'Submit a support ticket'}</h3><p>{lang==='hi'?'जानकारी सुरक्षित रूप से साझा करें और टिकट आईडी पाएं।':lang==='te'?'వివరాలను సురక్షితంగా పంపి టికెట్ ID పొందండి.':'Share the details securely and receive a ticket ID for reference.'}</p><button className="button button-primary" type="button" onClick={() => setSupportOpen(true)}>{lang==='hi'?'टिकट भेजें':lang==='te'?'టికెట్ పంపండి':'Submit a ticket'} <span>→</span></button></div></article></div></div></section>
       <section className="faq-section wrap" id="faq"><div className="section-heading"><div><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div><p>{t.faqIntro}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><div className="faq-row" key={q}><button aria-expanded={faq===i} aria-controls={`faq-answer-${i}`} onClick={()=>setFaq(faq===i?-1:i)}><b>{q}</b><span aria-hidden="true">{faq===i?'−':'+'}</span></button>{faq===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></section>
       <section className="download-section" id="download"><div className="wrap download-inner"><div><div className="eyebrow">{t.ready}</div><h2>{t.readyTitle}</h2><p>{t.readyText}</p></div><div className="download-action"><DownloadLink label={t.download}/><small>{t.installNote}</small><span>{t.waiting}</span></div></div></section>
     </main>
     <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><LogoImage/><span>EkBill</span></a><p>{t.footer}</p><a href="/privacy-policy">{lang==='hi'?'गोपनीयता नीति':lang==='te'?'గోప్యతా విధానం':'Privacy policy'}</a><a href="/terms-of-service">{lang==='hi'?'सेवा की शर्तें':lang==='te'?'సేవా నిబంధనలు':'Terms of Service'}</a><a href="/delete-account">{lang==='hi'?'खाता हटाएं':lang==='te'?'ఖాతాను తొలగించండి':'Delete account'}</a><a href="#download">{t.getApp} ↗</a><small>© {new Date().getFullYear()} EkBill</small></div></footer>
+    {supportOpen && <SupportTicketDialog lang={lang} onClose={() => setSupportOpen(false)} />}
   </>;
 }
 
